@@ -5,9 +5,9 @@
   "baseDate": "2026-12-11",
   "basePrice": 1165000,
   "call": "상승",
-  "final": 78,
-  "probUp": 73,
-  "madeAt": "2026-12-13T01:54:39.052Z"
+  "final": 76,
+  "probUp": 72,
+  "madeAt": "2026-12-13T02:25:26.314Z"
  },
  {
   "symbol": "005930.KS",
@@ -15,9 +15,9 @@
   "baseDate": "2026-12-11",
   "basePrice": 175900,
   "call": "상승",
-  "final": 76,
-  "probUp": 72,
-  "madeAt": "2026-12-13T01:54:39.052Z"
+  "final": 73,
+  "probUp": 71,
+  "madeAt": "2026-12-13T02:25:26.314Z"
  },
  {
   "symbol": "SPCX",
@@ -25,9 +25,9 @@
   "baseDate": "2026-12-11",
   "basePrice": 144.75999450683594,
   "call": "관망",
-  "final": 14,
+  "final": 13,
   "probUp": 51,
-  "madeAt": "2026-12-13T01:54:39.052Z"
+  "madeAt": "2026-12-13T02:25:26.314Z"
  },
  {
   "symbol": "TSLA",
@@ -35,9 +35,9 @@
   "baseDate": "2026-12-11",
   "basePrice": 349.1700134277344,
   "call": "관망",
-  "final": -12,
-  "probUp": 47,
-  "madeAt": "2026-12-13T01:54:39.052Z"
+  "final": -13,
+  "probUp": 46,
+  "madeAt": "2026-12-13T02:25:26.314Z"
  },
  {
   "symbol": "GC=F",
@@ -45,9 +45,9 @@
   "baseDate": "2026-12-11",
   "basePrice": 3743.699951171875,
   "call": "관망",
-  "final": -26,
+  "final": -28,
   "probUp": 48,
-  "madeAt": "2026-12-13T01:54:39.052Z"
+  "madeAt": "2026-12-13T02:25:26.314Z"
  },
  {
   "symbol": "SI=F",
@@ -55,9 +55,9 @@
   "baseDate": "2026-12-11",
   "basePrice": 43.29199981689453,
   "call": "관망",
-  "final": -19,
+  "final": -20,
   "probUp": 46,
-  "madeAt": "2026-12-13T01:54:39.052Z"
+  "madeAt": "2026-12-13T02:25:26.314Z"
  },
  {
   "symbol": "ANT",
@@ -65,9 +65,9 @@
   "baseDate": "2026-12-11",
   "basePrice": 121.63999938964844,
   "call": "관망",
-  "final": 2,
+  "final": 1,
   "probUp": 50,
-  "madeAt": "2026-12-13T01:54:39.052Z"
+  "madeAt": "2026-12-13T02:25:26.314Z"
  },
  {
   "symbol": "491010.KS",
@@ -75,8 +75,8 @@
   "baseDate": "2026-12-11",
   "basePrice": 16530,
   "call": "관망",
-  "final": -14,
+  "final": -15,
   "probUp": 46,
-  "madeAt": "2026-12-13T01:54:39.052Z"
+  "madeAt": "2026-12-13T02:25:26.314Z"
  }
 ]
