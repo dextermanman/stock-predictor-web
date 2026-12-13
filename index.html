@@ -4,30 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e1116">
-<title>주가 예측기</title>
+<title>뱁새 주가 예보</title>
 <style>
   :root {
     --bg: #0e1116; --panel: #161b22; --panel2: #0f141a; --line: #262d36; --text: #e6e8eb; --dim: #8b949e;
     --up: #f0484e; --down: #3d8bfd; --flat: #a0a7b1; --ma20: #f2c94c; --ma60: #b07cf2; --ok: #3fb950; --mid: #d29922;
+    --btn: #21262d; --line2: #222a33; --hover: #3a434e; --band: rgba(255,255,255,.05); color-scheme: dark;
+  }
+  [data-theme="light"] {
+    --bg: #f5f6f8; --panel: #ffffff; --panel2: #f2f4f7; --line: #e3e6eb; --text: #1b1f24; --dim: #667280;
+    --up: #e03a3e; --down: #2d6fe0; --flat: #7b8590; --ma20: #d9a400; --ma60: #8b5cf6; --ok: #1f9d55; --mid: #b7791f;
+    --btn: #ffffff; --line2: #eceff3; --hover: #c9ced6; --band: rgba(0,0,0,.05); color-scheme: light;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 -apple-system, "Apple SD Gothic Neo", "Pretendard", system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 18px 18px 40px; }
+  html, body { margin: 0; transition: background .2s, color .2s; background: var(--bg); color: var(--text); font: 14px/1.5 -apple-system, "Apple SD Gothic Neo", "Pretendard", system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 18px 18px 40px; }
   header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+  .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+  .brand .bird { width: 44px; height: 44px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.18)); transition: transform .2s; }
+  .brand:hover .bird { transform: rotate(-6deg) scale(1.05); }
+  .brand.hop .bird { animation: hop .6s ease; }
+  .brand.loading .bird .eyes { animation: blink 1s infinite; transform-origin: 32px 36px; }
+  @keyframes hop { 0% { transform: translateY(0) } 30% { transform: translateY(-9px) rotate(-8deg) } 55% { transform: translateY(0) } 75% { transform: translateY(-3px) rotate(4deg) } 100% { transform: none } }
+  @keyframes blink { 0%, 85%, 100% { transform: scaleY(1) } 92% { transform: scaleY(.1) } }
+  .brand small { display: block; color: var(--dim); font-size: 11px; font-weight: 400; margin-top: -2px; }
+  .icon-btn { width: 36px; height: 36px; padding: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; }
   h1 { font-size: 20px; margin: 0; letter-spacing: -0.3px; }
   .sub, .src { color: var(--dim); font-size: 12px; }
   .spacer { flex: 1; }
-  button { background: #21262d; color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; font: inherit; font-size: 13px; cursor: pointer; }
-  button:hover { border-color: #3a434e; }
+  button { background: var(--btn); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+  button:hover { border-color: var(--hover); }
+  .card { box-shadow: 0 1px 2px rgba(0,0,0,.04); }
   .up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--flat); }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; min-width: 0; }
   a.tile { display: block; color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
-  a.tile:hover { border-color: #3a434e; transform: translateY(-1px); }
+  a.tile:hover { border-color: var(--hover); transform: translateY(-1px); }
   .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; padding: 1px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--dim); white-space: nowrap; }
   .badge.high { color: var(--ok); border-color: #23863655; } .badge.mid { color: var(--mid); border-color: #9e6a0355; } .badge.low { color: #f85149; border-color: #da363355; }
 
   /* 요약 화면 */
-  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+  @media (max-width: 1100px) { .tiles { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 960px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 560px) { .tiles { grid-template-columns: 1fr; } .wrap { padding: 14px 12px 32px; } }
   .t-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
@@ -72,17 +89,17 @@
   .part { display: grid; grid-template-columns: 128px 1fr 40px; gap: 8px; align-items: center; font-size: 12px; margin: 6px 0; }
   .bar { position: relative; height: 6px; background: var(--panel2); border-radius: 99px; }
   .bar > div { position: absolute; top: 0; height: 100%; border-radius: 99px; }
-  .bar::after { content: ""; position: absolute; left: 50%; top: -2px; width: 1px; height: 10px; background: #3a434e; }
+  .bar::after { content: ""; position: absolute; left: 50%; top: -2px; width: 1px; height: 10px; background: var(--hover); }
   .why { grid-column: 1 / -1; color: var(--dim); font-size: 11px; margin-top: -4px; }
   .news { list-style: none; padding: 0; margin: 0; }
-  .news li { display: flex; gap: 8px; font-size: 12.5px; padding: 6px 0; border-bottom: 1px dashed #222a33; }
+  .news li { display: flex; gap: 8px; font-size: 12.5px; padding: 6px 0; border-bottom: 1px dashed var(--line2); }
   .news a { color: var(--text); text-decoration: none; } .news a:hover { text-decoration: underline; }
   .tag { flex: none; font-size: 10px; padding: 1px 6px; border-radius: 4px; height: fit-content; margin-top: 2px; }
-  .tag.p { background: #f0484e22; color: var(--up); } .tag.n { background: #3d8bfd22; color: var(--down); } .tag.z { background: #ffffff10; color: var(--dim); }
+  .tag.p { background: #f0484e22; color: var(--up); } .tag.n { background: #3d8bfd22; color: var(--down); } .tag.z { background: var(--band); color: var(--dim); }
   table { width: 100%; border-collapse: collapse; font-size: 12px; }
-  td, th { padding: 5px 6px; border-bottom: 1px solid #222a33; text-align: left; font-variant-numeric: tabular-nums; }
+  td, th { padding: 5px 6px; border-bottom: 1px solid var(--line2); text-align: left; font-variant-numeric: tabular-nums; }
   th { color: var(--dim); font-weight: 400; }
-  .gi { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; padding: 6px 0; border-bottom: 1px dashed #222a33; }
+  .gi { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; padding: 6px 0; border-bottom: 1px dashed var(--line2); }
   .note { color: var(--dim); font-size: 12px; margin-top: 18px; line-height: 1.6; }
   .loading { padding: 80px 20px; text-align: center; color: var(--dim); }
   .err { color: var(--up); }
@@ -91,9 +108,9 @@
 <body>
 <div class="wrap">
   <header>
-    <h1><a href="#/" style="color:inherit;text-decoration:none">주가 예측기</a></h1>
-    <span class="sub" id="stamp">불러오는 중...</span>
+    <div class="brand" id="brand" title="누르면 새로고침"><svg class="bird" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="bb" cx="50%" cy="62%" r="62%"><stop offset="0" stop-color="#fbe8d6"/><stop offset=".55" stop-color="#f0cfb2"/><stop offset="1" stop-color="#c98b63"/></radialGradient></defs><path d="M46 49 Q57 53 62.5 62 Q53 60 44 54 Z" fill="#9a603c"/><path d="M47 51 Q55 55 59 61" stroke="#7d4b2e" stroke-width="1" fill="none" opacity=".6"/><circle cx="32" cy="36" r="25" fill="url(#bb)"/><path d="M7.6 31.5 C8.5 18 19 11 32 11 C45 11 55.5 18 56.4 31.5 C53 29 51 30.5 48.5 28.5 C46 30 43 27.5 40.5 28.5 C38 26.6 35 27.8 32 26.8 C29 27.8 26 26.6 23.5 28.5 C21 27.5 18 30 15.5 28.5 C13 30.5 11 29 7.6 31.5 Z" fill="#b06a40"/><path d="M30.5 11.5 C29.5 6.5 32 4 35.5 4.6 C33.2 5.8 32.6 8 33.6 11.4 Z" fill="#b06a40"/><path d="M33.2 11.4 C34 7.6 36.6 6.4 39 7.4 C37 8 35.8 9.6 35.6 11.8 Z" fill="#b06a40"/><ellipse cx="10.5" cy="45" rx="4" ry="7.5" fill="#c68459" transform="rotate(18 10.5 45)"/><ellipse cx="53.5" cy="45" rx="4" ry="7.5" fill="#c68459" transform="rotate(-18 53.5 45)"/><g class="eyes"><circle cx="23.5" cy="36" r="3.7" fill="#1f1712"/><circle cx="40.5" cy="36" r="3.7" fill="#1f1712"/><circle cx="24.8" cy="34.6" r="1.35" fill="#fff"/><circle cx="41.8" cy="34.6" r="1.35" fill="#fff"/></g><ellipse cx="17.5" cy="42.5" rx="3.8" ry="2.2" fill="#f4898f" opacity=".7"/><ellipse cx="46.5" cy="42.5" rx="3.8" ry="2.2" fill="#f4898f" opacity=".7"/><path d="M30 39.4 Q32 38.5 34 39.4 L32 42.2 Z" fill="#5b3e2b"/></svg><div><h1>뱁새 주가 예보</h1><small id="stamp">불러오는 중...</small></div></div>
     <span class="spacer"></span>
+    <button class="icon-btn" id="theme" title="다크/라이트 모드"></button>
     <button id="refresh">새로고침</button>
   </header>
   <div id="view"><div class="loading">데이터를 불러오는 중이에요...</div></div>
@@ -144,7 +161,7 @@ function topReasons(s) {
 function tile(s) {
   if (s.error) return `<div class="card"><div class="t-name">${esc(s.name)}</div><p class="err src">불러오기 실패</p></div>`;
   return `<a class="card tile" href="#/${s.id}">
-    <div class="t-head"><div class="t-name">${esc(s.name)}<span class="t-kind">${esc(s.symbol)}</span></div><span class="badge ${confCls(s.confidence)}">신뢰도 ${s.confidence}</span></div>
+    <div class="t-head"><div class="t-name">${esc(s.short || s.name)}<span class="t-kind">${esc(s.kind === 'ETF' ? 'ETF' : s.symbol)}</span></div><span class="badge ${confCls(s.confidence)}">신뢰도 ${s.confidence}</span></div>
     <div class="t-mid">
       <div><div class="t-price">${fmt(s.price, s)}</div><div class="${sgn(s.changePct)}" style="font-size:12.5px">${plus(s.changePct)}%</div></div>
       <div class="t-call"><span class="src">다음 거래일</span><b class="${cls(s.call)}">${s.call}</b></div>
@@ -190,11 +207,11 @@ function chartSVG(d) {
   }).join('');
   const last = d[d.length - 1];
   return `<svg class="chart" viewBox="0 0 ${W} ${H + VH + 8}" preserveAspectRatio="none" style="height:min(300px,55vw)">
-    <polygon points="${bandPath}" fill="#ffffff" opacity="0.04"/>${candles}
+    <polygon points="${bandPath}" fill="var(--band)"/>${candles}
     <polyline points="${line('ma20')}" fill="none" stroke="var(--ma20)" stroke-width="1.2"/>
     <polyline points="${line('ma60')}" fill="none" stroke="var(--ma60)" stroke-width="1.2"/>
-    <line x1="0" x2="${W}" y1="${y(last.close)}" y2="${y(last.close)}" stroke="#fff" stroke-dasharray="3 3" opacity="0.25"/></svg>
-  <div class="legend"><span><i style="background:var(--ma20)"></i>20일선</span><span><i style="background:var(--ma60)"></i>60일선</span><span><i style="background:#ffffff30;height:8px"></i>볼린저밴드</span><span>최근 6개월 · 아래는 거래량</span></div>`;
+    <line x1="0" x2="${W}" y1="${y(last.close)}" y2="${y(last.close)}" stroke="var(--dim)" stroke-dasharray="3 3" opacity="0.5"/></svg>
+  <div class="legend"><span><i style="background:var(--ma20)"></i>20일선</span><span><i style="background:var(--ma60)"></i>60일선</span><span><i style="background:var(--band);height:8px;outline:1px solid var(--line)"></i>볼린저밴드</span><span>최근 6개월 · 아래는 거래량</span></div>`;
 }
 function partRow(p) {
   const r = p.val / p.max, w = Math.abs(r) * 50, left = r >= 0 ? 50 : 50 - w;
@@ -276,11 +293,11 @@ function render() {
   const id = location.hash.replace(/^#\/?/, '');
   const st = DATA.stocks.find((s) => s.id === id);
   $('#view').innerHTML = id === 'global' ? globalView(DATA) : st ? detailView(st, DATA) : summaryView(DATA);
-  document.title = (st ? st.name + ' · ' : id === 'global' ? '국제 정세 · ' : '') + '주가 예측기';
+  document.title = (st ? st.name + ' · ' : id === 'global' ? '국제 정세 · ' : '') + '뱁새 주가 예보';
   window.scrollTo(0, 0);
 }
 async function load(refresh) {
-  $('#refresh').disabled = true; $('#stamp').textContent = '불러오는 중...';
+  $('#refresh').disabled = true; $('#stamp').textContent = '불러오는 중...'; $('#brand').classList.add('loading');
   try {
     let r = null;
     if (SOURCE !== 'static') { try { r = await fetch('/api/predict' + (refresh ? '?refresh=1' : '')); if (!r.ok) r = null; else SOURCE = 'api'; } catch { r = null; } }
@@ -291,8 +308,26 @@ async function load(refresh) {
       ${SOURCE === 'static' ? '웹 버전은 1시간마다 자동으로 다시 분석해요.' : '내 컴퓨터에서 실행 중이에요. 새로고침을 누르면 바로 다시 분석해요.'}${inKorea ? '' : ` 시간은 지금 계신 곳(${esc(myTz)}) 기준이에요.`}`;
     render();
   } catch (e) { $('#view').innerHTML = `<div class="loading err">불러오기 실패: ${esc(e.message)}</div>`; }
-  $('#refresh').disabled = false;
+  $('#refresh').disabled = false; $('#brand').classList.remove('loading');
 }
+// 다크/라이트 모드: 처음엔 기기 설정을 따르고, 누르면 바꿔서 기억
+const themeBtn = $('#theme');
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  themeBtn.textContent = t === 'light' ? '☾' : '☀';
+  themeBtn.title = t === 'light' ? '다크 모드로' : '라이트 모드로';
+  document.querySelector('meta[name=theme-color]').content = t === 'light' ? '#f5f6f8' : '#0e1116';
+}
+applyTheme(localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+themeBtn.onclick = () => { const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; localStorage.setItem('theme', t); applyTheme(t); };
+// 뱁새 로고 누르면: 홈으로 + 새로고침 + 콩 뛰기
+$('#brand').onclick = () => {
+  const b = $('#brand'); b.classList.remove('hop'); void b.offsetWidth; b.classList.add('hop');
+  if (location.hash && location.hash !== '#/') history.pushState(null, '', '#/');
+  load(true);
+};
+// 파비콘도 뱁새로
+(() => { const l = document.createElement('link'); l.rel = 'icon'; l.href = 'data:image/svg+xml,' + encodeURIComponent(document.querySelector('.brand .bird').outerHTML.replace('class="bird" ', '')); document.head.appendChild(l); })();
 window.addEventListener('hashchange', render);
 $('#refresh').onclick = () => load(true);
 load(false);

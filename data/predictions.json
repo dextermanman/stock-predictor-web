@@ -5,9 +5,9 @@
   "baseDate": "2026-12-11",
   "basePrice": 1165000,
   "call": "상승",
-  "final": 62,
-  "probUp": 68,
-  "madeAt": "2026-12-13T01:38:34.357Z"
+  "final": 78,
+  "probUp": 73,
+  "madeAt": "2026-12-13T01:49:28.078Z"
  },
  {
   "symbol": "005930.KS",
@@ -15,9 +15,9 @@
   "baseDate": "2026-12-11",
   "basePrice": 175900,
   "call": "상승",
-  "final": 63,
-  "probUp": 68,
-  "madeAt": "2026-12-13T01:38:34.357Z"
+  "final": 75,
+  "probUp": 72,
+  "madeAt": "2026-12-13T01:49:28.078Z"
  },
  {
   "symbol": "SPCX",
@@ -27,17 +27,17 @@
   "call": "관망",
   "final": 15,
   "probUp": 52,
-  "madeAt": "2026-12-13T01:38:34.357Z"
+  "madeAt": "2026-12-13T01:49:28.078Z"
  },
  {
   "symbol": "TSLA",
   "name": "테슬라",
   "baseDate": "2026-12-11",
   "basePrice": 349.1700134277344,
-  "call": "하락",
-  "final": -15,
-  "probUp": 45,
-  "madeAt": "2026-12-13T01:38:34.357Z"
+  "call": "관망",
+  "final": -12,
+  "probUp": 46,
+  "madeAt": "2026-12-13T01:49:28.078Z"
  },
  {
   "symbol": "GC=F",
@@ -45,9 +45,9 @@
   "baseDate": "2026-12-11",
   "basePrice": 3743.699951171875,
   "call": "관망",
-  "final": -27,
+  "final": -26,
   "probUp": 48,
-  "madeAt": "2026-12-13T01:38:34.357Z"
+  "madeAt": "2026-12-13T01:49:28.078Z"
  },
  {
   "symbol": "SI=F",
@@ -57,6 +57,26 @@
   "call": "관망",
   "final": -19,
   "probUp": 46,
-  "madeAt": "2026-12-13T01:38:34.357Z"
+  "madeAt": "2026-12-13T01:49:28.078Z"
+ },
+ {
+  "symbol": "ANT",
+  "name": "앤트로픽",
+  "baseDate": "2026-12-11",
+  "basePrice": 121.63999938964844,
+  "call": "관망",
+  "final": 3,
+  "probUp": 50,
+  "madeAt": "2026-12-13T01:49:28.078Z"
+ },
+ {
+  "symbol": "491010.KS",
+  "name": "TIGER 글로벌AI전력인프라",
+  "baseDate": "2026-12-11",
+  "basePrice": 16530,
+  "call": "관망",
+  "final": -14,
+  "probUp": 46,
+  "madeAt": "2026-12-13T01:49:28.078Z"
  }
 ]
