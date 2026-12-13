@@ -5,9 +5,9 @@
   "baseDate": "2026-12-11",
   "basePrice": 1165000,
   "call": "상승",
-  "final": 61,
+  "final": 62,
   "probUp": 68,
-  "madeAt": "2026-12-13T01:36:55.066Z"
+  "madeAt": "2026-12-13T01:38:34.357Z"
  },
  {
   "symbol": "005930.KS",
@@ -15,9 +15,9 @@
   "baseDate": "2026-12-11",
   "basePrice": 175900,
   "call": "상승",
-  "final": 62,
+  "final": 63,
   "probUp": 68,
-  "madeAt": "2026-12-13T01:36:55.066Z"
+  "madeAt": "2026-12-13T01:38:34.357Z"
  },
  {
   "symbol": "SPCX",
@@ -26,18 +26,18 @@
   "basePrice": 144.75999450683594,
   "call": "관망",
   "final": 15,
-  "probUp": 51,
-  "madeAt": "2026-12-13T01:36:55.066Z"
+  "probUp": 52,
+  "madeAt": "2026-12-13T01:38:34.357Z"
  },
  {
   "symbol": "TSLA",
   "name": "테슬라",
   "baseDate": "2026-12-11",
   "basePrice": 349.1700134277344,
-  "call": "관망",
+  "call": "하락",
   "final": -15,
-  "probUp": 46,
-  "madeAt": "2026-12-13T01:36:55.066Z"
+  "probUp": 45,
+  "madeAt": "2026-12-13T01:38:34.357Z"
  },
  {
   "symbol": "GC=F",
@@ -47,7 +47,7 @@
   "call": "관망",
   "final": -27,
   "probUp": 48,
-  "madeAt": "2026-12-13T01:36:55.066Z"
+  "madeAt": "2026-12-13T01:38:34.357Z"
  },
  {
   "symbol": "SI=F",
@@ -55,8 +55,8 @@
   "baseDate": "2026-12-11",
   "basePrice": 43.29199981689453,
   "call": "관망",
-  "final": -20,
+  "final": -19,
   "probUp": 46,
-  "madeAt": "2026-12-13T01:36:55.066Z"
+  "madeAt": "2026-12-13T01:38:34.357Z"
  }
 ]

@@ -43,7 +43,8 @@
   .t-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 12px; color: var(--dim); }
   .t-why { font-size: 12px; color: var(--dim); margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   a.gtile { display: grid; grid-template-columns: 170px 1fr; gap: 16px; align-items: center; }
-  @media (max-width: 560px) { .gtile { grid-template-columns: 1fr; gap: 6px; } }
+  a.gtile > div { min-width: 0; }
+  @media (max-width: 560px) { a.gtile { grid-template-columns: 1fr; gap: 6px; } }
   .gscore { font-size: 30px; font-weight: 800; line-height: 1.1; }
   .gline { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 2px 0; }
   .more { color: var(--dim); font-size: 12px; text-align: right; }
@@ -122,6 +123,7 @@ function marketStatus(s) {
   const tp = s.tradingPeriod; if (!tp) return '';
   const now = Date.now();
   const local = (t) => new Date(t).toLocaleTimeString('ko-KR', { timeZone: inKorea ? 'Asia/Seoul' : myTz, hour: '2-digit', minute: '2-digit' });
+  if (tp.end - tp.start > 20 * 3600000) return `<span class="badge">거의 24시간 거래</span>`;
   if (now >= tp.start && now <= tp.end) return `<span class="badge high">● 장 열림</span>`;
   return `<span class="badge">장 닫힘 · 정규장 ${local(tp.start)}~${local(tp.end)}${inKorea ? '' : ' (내 시간)'}</span>`;
 }
