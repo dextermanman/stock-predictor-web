@@ -137,7 +137,8 @@ const tzName = (tz, t) => new Intl.DateTimeFormat('ko-KR', { timeZone: tz, timeZ
 const fmtTime = (t, tz) => new Date(t).toLocaleString('ko-KR', { timeZone: tz, month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 const when = (t) => (inKorea ? fmtTime(t, 'Asia/Seoul') : `${fmtTime(t, myTz)} (${tzName(myTz, t)}) · 한국 ${fmtTime(t, 'Asia/Seoul')}`);
 function marketStatus(s) {
-  const tp = s.tradingPeriod; if (!tp) return '';
+  let tp = s.tradingPeriod; if (!tp) return '';
+  if (/\.KS$/.test(s.symbol)) tp = { ...tp, end: tp.start + 6.5 * 3600000 }; // 한국 정규장 09:00~15:30
   const now = Date.now();
   const local = (t) => new Date(t).toLocaleTimeString('ko-KR', { timeZone: inKorea ? 'Asia/Seoul' : myTz, hour: '2-digit', minute: '2-digit' });
   if (tp.end - tp.start > 20 * 3600000) return `<span class="badge">거의 24시간 거래</span>`;
