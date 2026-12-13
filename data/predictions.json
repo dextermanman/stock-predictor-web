@@ -7,7 +7,7 @@
   "call": "상승",
   "final": 78,
   "probUp": 73,
-  "madeAt": "2026-12-13T14:28:15.159Z"
+  "madeAt": "2026-12-13T15:48:25.893Z"
  },
  {
   "symbol": "005930.KS",
@@ -15,9 +15,9 @@
   "baseDate": "2026-12-11",
   "basePrice": 175900,
   "call": "상승",
-  "final": 78,
-  "probUp": 73,
-  "madeAt": "2026-12-13T14:28:15.159Z"
+  "final": 77,
+  "probUp": 72,
+  "madeAt": "2026-12-13T15:48:25.893Z"
  },
  {
   "symbol": "SPCX",
@@ -27,7 +27,7 @@
   "call": "관망",
   "final": 14,
   "probUp": 51,
-  "madeAt": "2026-12-13T14:28:15.159Z"
+  "madeAt": "2026-12-13T15:48:25.893Z"
  },
  {
   "symbol": "TSLA",
@@ -37,7 +37,7 @@
   "call": "관망",
   "final": -10,
   "probUp": 47,
-  "madeAt": "2026-12-13T14:28:15.159Z"
+  "madeAt": "2026-12-13T15:48:25.893Z"
  },
  {
   "symbol": "GC=F",
@@ -45,9 +45,9 @@
   "baseDate": "2026-12-11",
   "basePrice": 3743.699951171875,
   "call": "관망",
-  "final": -18,
+  "final": -14,
   "probUp": 49,
-  "madeAt": "2026-12-13T14:28:15.159Z"
+  "madeAt": "2026-12-13T15:48:25.893Z"
  },
  {
   "symbol": "SI=F",
@@ -55,9 +55,9 @@
   "baseDate": "2026-12-11",
   "basePrice": 43.68199920654297,
   "call": "관망",
-  "final": 11,
+  "final": 13,
   "probUp": 52,
-  "madeAt": "2026-12-13T14:28:15.159Z"
+  "madeAt": "2026-12-13T15:48:25.893Z"
  },
  {
   "symbol": "ANT",
@@ -65,18 +65,18 @@
   "baseDate": "2026-12-11",
   "basePrice": 121.63999938964844,
   "call": "관망",
-  "final": 10,
+  "final": 11,
   "probUp": 51,
-  "madeAt": "2026-12-13T14:28:15.159Z"
+  "madeAt": "2026-12-13T15:48:25.893Z"
  },
  {
   "symbol": "491010.KS",
   "name": "TIGER 글로벌AI전력인프라",
   "baseDate": "2026-12-11",
   "basePrice": 16530,
-  "call": "하락",
+  "call": "관망",
   "final": -15,
-  "probUp": 45,
-  "madeAt": "2026-12-13T14:28:15.159Z"
+  "probUp": 46,
+  "madeAt": "2026-12-13T15:48:25.893Z"
  }
 ]
