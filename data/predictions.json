@@ -39,9 +39,9 @@
   "baseDate": "2026-12-11",
   "basePrice": 144.75999450683594,
   "call": "관망",
-  "final": 18,
+  "final": 17,
   "probUp": 52,
-  "madeAt": "2026-12-14T11:29:22.712Z"
+  "madeAt": "2026-12-14T12:49:27.272Z"
  },
  {
   "symbol": "TSLA",
@@ -49,9 +49,9 @@
   "baseDate": "2026-12-11",
   "basePrice": 349.1700134277344,
   "call": "상승",
-  "final": 27,
+  "final": 26,
   "probUp": 58,
-  "madeAt": "2026-12-14T11:29:22.712Z"
+  "madeAt": "2026-12-14T12:49:27.272Z"
  },
  {
   "symbol": "GC=F",
@@ -93,9 +93,9 @@
   "baseDate": "2026-12-11",
   "basePrice": 121.63999938964844,
   "call": "관망",
-  "final": 6,
+  "final": 7,
   "probUp": 51,
-  "madeAt": "2026-12-14T11:29:22.712Z"
+  "madeAt": "2026-12-14T12:49:27.272Z"
  },
  {
   "symbol": "491010.KS",
@@ -139,10 +139,10 @@
   "name": "SK하이닉스",
   "baseDate": "2026-12-14",
   "basePrice": 1191000,
-  "call": "상승",
-  "final": 17,
-  "probUp": 55,
-  "madeAt": "2026-12-14T11:29:22.712Z"
+  "call": "관망",
+  "final": 14,
+  "probUp": 54,
+  "madeAt": "2026-12-14T12:49:27.272Z"
  },
  {
   "symbol": "005930.KS",
@@ -150,9 +150,9 @@
   "baseDate": "2026-12-14",
   "basePrice": 175500,
   "call": "상승",
-  "final": 18,
+  "final": 16,
   "probUp": 55,
-  "madeAt": "2026-12-14T11:29:22.712Z"
+  "madeAt": "2026-12-14T12:49:27.272Z"
  },
  {
   "symbol": "491010.KS",
@@ -160,28 +160,28 @@
   "baseDate": "2026-12-14",
   "basePrice": 16825,
   "call": "관망",
-  "final": -4,
+  "final": -3,
   "probUp": 49,
-  "madeAt": "2026-12-14T11:29:22.712Z"
+  "madeAt": "2026-12-14T12:49:27.272Z"
  },
  {
   "symbol": "GC=F",
   "name": "금",
   "baseDate": "2026-12-14",
-  "basePrice": 3707.699951171875,
+  "basePrice": 3727.10009765625,
   "call": "관망",
-  "final": -32,
-  "probUp": 48,
-  "madeAt": "2026-12-14T11:29:22.712Z"
+  "final": -21,
+  "probUp": 49,
+  "madeAt": "2026-12-14T12:49:27.272Z"
  },
  {
   "symbol": "SI=F",
   "name": "은",
   "baseDate": "2026-12-14",
-  "basePrice": 42.85499954223633,
+  "basePrice": 43.255001068115234,
   "call": "관망",
-  "final": 12,
-  "probUp": 52,
-  "madeAt": "2026-12-14T11:29:22.712Z"
+  "final": 17,
+  "probUp": 53,
+  "madeAt": "2026-12-14T12:49:27.272Z"
  }
 ]
