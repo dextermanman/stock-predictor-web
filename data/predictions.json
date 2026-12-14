@@ -39,9 +39,9 @@
   "baseDate": "2026-12-11",
   "basePrice": 144.75999450683594,
   "call": "관망",
-  "final": 21,
+  "final": 23,
   "probUp": 52,
-  "madeAt": "2026-12-14T06:22:47.712Z"
+  "madeAt": "2026-12-14T07:10:30.905Z"
  },
  {
   "symbol": "TSLA",
@@ -49,9 +49,9 @@
   "baseDate": "2026-12-11",
   "basePrice": 349.1700134277344,
   "call": "상승",
-  "final": 30,
-  "probUp": 59,
-  "madeAt": "2026-12-14T06:22:47.712Z"
+  "final": 32,
+  "probUp": 60,
+  "madeAt": "2026-12-14T07:10:30.905Z"
  },
  {
   "symbol": "GC=F",
@@ -93,9 +93,9 @@
   "baseDate": "2026-12-11",
   "basePrice": 121.63999938964844,
   "call": "관망",
-  "final": 6,
+  "final": 8,
   "probUp": 51,
-  "madeAt": "2026-12-14T06:22:47.712Z"
+  "madeAt": "2026-12-14T07:10:30.905Z"
  },
  {
   "symbol": "491010.KS",
@@ -138,50 +138,50 @@
   "symbol": "000660.KS",
   "name": "SK하이닉스",
   "baseDate": "2026-12-14",
-  "basePrice": 1190000,
+  "basePrice": 1191000,
   "call": "상승",
-  "final": 19,
-  "probUp": 55,
-  "madeAt": "2026-12-14T06:22:47.712Z"
+  "final": 20,
+  "probUp": 56,
+  "madeAt": "2026-12-14T07:10:30.905Z"
  },
  {
   "symbol": "005930.KS",
   "name": "삼성전자",
   "baseDate": "2026-12-14",
-  "basePrice": 175300,
+  "basePrice": 175500,
   "call": "상승",
-  "final": 21,
-  "probUp": 56,
-  "madeAt": "2026-12-14T06:22:47.712Z"
+  "final": 22,
+  "probUp": 57,
+  "madeAt": "2026-12-14T07:10:30.905Z"
  },
  {
   "symbol": "491010.KS",
   "name": "TIGER 글로벌AI전력인프라",
   "baseDate": "2026-12-14",
-  "basePrice": 16815,
+  "basePrice": 16825,
   "call": "관망",
   "final": -5,
   "probUp": 48,
-  "madeAt": "2026-12-14T06:22:47.712Z"
+  "madeAt": "2026-12-14T07:10:30.905Z"
  },
  {
   "symbol": "GC=F",
   "name": "금",
   "baseDate": "2026-12-14",
-  "basePrice": 3728.39990234375,
+  "basePrice": 3729,
   "call": "관망",
-  "final": -15,
+  "final": -13,
   "probUp": 49,
-  "madeAt": "2026-12-14T06:22:47.712Z"
+  "madeAt": "2026-12-14T07:10:30.905Z"
  },
  {
   "symbol": "SI=F",
   "name": "은",
   "baseDate": "2026-12-14",
-  "basePrice": 43.310001373291016,
+  "basePrice": 43.29999923706055,
   "call": "하락",
   "final": -34,
   "probUp": 44,
-  "madeAt": "2026-12-14T06:22:47.712Z"
+  "madeAt": "2026-12-14T07:10:30.905Z"
  }
 ]
