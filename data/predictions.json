@@ -160,79 +160,79 @@
   "name": "SK하이닉스",
   "baseDate": "2026-12-14",
   "basePrice": 1191000,
-  "call": "상승",
-  "final": 17,
-  "probUp": 55,
-  "madeAt": "2026-12-14T14:09:25.469Z"
+  "call": "하락",
+  "final": -56,
+  "probUp": 34,
+  "madeAt": "2026-12-14T22:09:53.794Z"
  },
  {
   "symbol": "005930.KS",
   "name": "삼성전자",
   "baseDate": "2026-12-14",
   "basePrice": 175500,
-  "call": "관망",
-  "final": 15,
-  "probUp": 54,
-  "madeAt": "2026-12-14T14:09:25.469Z"
+  "call": "하락",
+  "final": -59,
+  "probUp": 32,
+  "madeAt": "2026-12-14T22:09:53.794Z"
  },
  {
   "symbol": "491010.KS",
   "name": "TIGER 글로벌AI전력인프라",
   "baseDate": "2026-12-14",
   "basePrice": 16825,
-  "call": "상승",
-  "final": 47,
-  "probUp": 64,
-  "madeAt": "2026-12-14T20:49:53.682Z"
+  "call": "관망",
+  "final": 5,
+  "probUp": 51,
+  "madeAt": "2026-12-14T22:09:53.794Z"
  },
  {
   "symbol": "GC=F",
   "name": "금",
   "baseDate": "2026-12-14",
-  "basePrice": 3688.10009765625,
+  "basePrice": 3686.800048828125,
   "call": "관망",
-  "final": -30,
+  "final": -33,
   "probUp": 48,
-  "madeAt": "2026-12-14T20:49:53.682Z"
+  "madeAt": "2026-12-14T22:09:53.794Z"
  },
  {
   "symbol": "SI=F",
   "name": "은",
   "baseDate": "2026-12-14",
-  "basePrice": 42.119998931884766,
+  "basePrice": 42.04499816894531,
   "call": "관망",
-  "final": -3,
-  "probUp": 50,
-  "madeAt": "2026-12-14T20:49:53.682Z"
+  "final": -13,
+  "probUp": 48,
+  "madeAt": "2026-12-14T22:09:53.794Z"
  },
  {
   "symbol": "SPCX",
   "name": "스페이스X",
   "baseDate": "2026-12-14",
-  "basePrice": 147.13999938964844,
+  "basePrice": 146.9499969482422,
   "call": "관망",
-  "final": 26,
-  "probUp": 53,
-  "madeAt": "2026-12-14T20:49:53.682Z"
+  "final": 22,
+  "probUp": 52,
+  "madeAt": "2026-12-14T22:09:53.794Z"
  },
  {
   "symbol": "TSLA",
   "name": "테슬라",
   "baseDate": "2026-12-14",
-  "basePrice": 363.9599914550781,
+  "basePrice": 362.57000732421875,
   "call": "상승",
-  "final": 16,
+  "final": 17,
   "probUp": 55,
-  "madeAt": "2026-12-14T20:49:53.682Z"
+  "madeAt": "2026-12-14T22:09:53.794Z"
  },
  {
   "symbol": "ANT",
   "name": "앤트로픽",
   "baseDate": "2026-12-14",
-  "basePrice": 125.3499984741211,
+  "basePrice": 123.20999908447266,
   "call": "관망",
-  "final": 41,
-  "probUp": 54,
-  "madeAt": "2026-12-14T20:49:53.682Z"
+  "final": 21,
+  "probUp": 52,
+  "madeAt": "2026-12-14T22:09:53.794Z"
  }
 ]
