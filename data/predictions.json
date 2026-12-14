@@ -39,9 +39,9 @@
   "baseDate": "2026-12-11",
   "basePrice": 144.75999450683594,
   "call": "관망",
-  "final": 17,
+  "final": 19,
   "probUp": 52,
-  "madeAt": "2026-12-14T12:49:27.272Z"
+  "madeAt": "2026-12-14T14:09:25.469Z"
  },
  {
   "symbol": "TSLA",
@@ -49,9 +49,9 @@
   "baseDate": "2026-12-11",
   "basePrice": 349.1700134277344,
   "call": "상승",
-  "final": 26,
+  "final": 27,
   "probUp": 58,
-  "madeAt": "2026-12-14T12:49:27.272Z"
+  "madeAt": "2026-12-14T14:09:25.470Z"
  },
  {
   "symbol": "GC=F",
@@ -95,7 +95,7 @@
   "call": "관망",
   "final": 7,
   "probUp": 51,
-  "madeAt": "2026-12-14T12:49:27.272Z"
+  "madeAt": "2026-12-14T14:09:25.470Z"
  },
  {
   "symbol": "491010.KS",
@@ -139,20 +139,20 @@
   "name": "SK하이닉스",
   "baseDate": "2026-12-14",
   "basePrice": 1191000,
-  "call": "관망",
-  "final": 14,
-  "probUp": 54,
-  "madeAt": "2026-12-14T12:49:27.272Z"
+  "call": "상승",
+  "final": 17,
+  "probUp": 55,
+  "madeAt": "2026-12-14T14:09:25.469Z"
  },
  {
   "symbol": "005930.KS",
   "name": "삼성전자",
   "baseDate": "2026-12-14",
   "basePrice": 175500,
-  "call": "상승",
-  "final": 16,
-  "probUp": 55,
-  "madeAt": "2026-12-14T12:49:27.272Z"
+  "call": "관망",
+  "final": 15,
+  "probUp": 54,
+  "madeAt": "2026-12-14T14:09:25.469Z"
  },
  {
   "symbol": "491010.KS",
@@ -162,26 +162,26 @@
   "call": "관망",
   "final": -3,
   "probUp": 49,
-  "madeAt": "2026-12-14T12:49:27.272Z"
+  "madeAt": "2026-12-14T14:09:25.470Z"
  },
  {
   "symbol": "GC=F",
   "name": "금",
   "baseDate": "2026-12-14",
-  "basePrice": 3727.10009765625,
+  "basePrice": 3731.89990234375,
   "call": "관망",
-  "final": -21,
+  "final": -20,
   "probUp": 49,
-  "madeAt": "2026-12-14T12:49:27.272Z"
+  "madeAt": "2026-12-14T14:09:25.470Z"
  },
  {
   "symbol": "SI=F",
   "name": "은",
   "baseDate": "2026-12-14",
-  "basePrice": 43.255001068115234,
-  "call": "관망",
-  "final": 17,
-  "probUp": 53,
-  "madeAt": "2026-12-14T12:49:27.272Z"
+  "basePrice": 43.31999969482422,
+  "call": "하락",
+  "final": -39,
+  "probUp": 44,
+  "madeAt": "2026-12-14T14:09:25.470Z"
  }
 ]
