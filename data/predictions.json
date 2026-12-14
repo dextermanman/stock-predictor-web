@@ -39,9 +39,9 @@
   "baseDate": "2026-12-11",
   "basePrice": 144.75999450683594,
   "call": "관망",
-  "final": 18,
-  "probUp": 52,
-  "madeAt": "2026-12-14T00:48:42.530Z"
+  "final": 14,
+  "probUp": 51,
+  "madeAt": "2026-12-14T02:08:44.264Z"
  },
  {
   "symbol": "TSLA",
@@ -49,9 +49,9 @@
   "baseDate": "2026-12-11",
   "basePrice": 349.1700134277344,
   "call": "상승",
-  "final": 24,
-  "probUp": 57,
-  "madeAt": "2026-12-14T00:48:42.530Z"
+  "final": 31,
+  "probUp": 59,
+  "madeAt": "2026-12-14T02:08:44.264Z"
  },
  {
   "symbol": "GC=F",
@@ -93,9 +93,9 @@
   "baseDate": "2026-12-11",
   "basePrice": 121.63999938964844,
   "call": "관망",
-  "final": 14,
+  "final": 13,
   "probUp": 51,
-  "madeAt": "2026-12-14T00:48:42.530Z"
+  "madeAt": "2026-12-14T02:08:44.264Z"
  },
  {
   "symbol": "491010.KS",
@@ -118,50 +118,50 @@
   "symbol": "GC=F",
   "name": "금",
   "baseDate": "2026-12-13",
-  "basePrice": 3760.300048828125,
+  "basePrice": 3735.60009765625,
   "call": "관망",
-  "final": -8,
-  "probUp": 50,
-  "madeAt": "2026-12-14T00:48:42.530Z"
+  "final": -14,
+  "probUp": 49,
+  "madeAt": "2026-12-14T02:08:44.264Z"
  },
  {
   "symbol": "SI=F",
   "name": "은",
   "baseDate": "2026-12-13",
-  "basePrice": 44.07500076293945,
+  "basePrice": 43.560001373291016,
   "call": "관망",
-  "final": 7,
-  "probUp": 51,
-  "madeAt": "2026-12-14T00:48:42.530Z"
+  "final": 2,
+  "probUp": 50,
+  "madeAt": "2026-12-14T02:08:44.264Z"
  },
  {
   "symbol": "000660.KS",
   "name": "SK하이닉스",
   "baseDate": "2026-12-14",
-  "basePrice": 1204000,
+  "basePrice": 1197000,
   "call": "상승",
   "final": 24,
   "probUp": 57,
-  "madeAt": "2026-12-14T00:48:42.530Z"
+  "madeAt": "2026-12-14T02:08:44.264Z"
  },
  {
   "symbol": "005930.KS",
   "name": "삼성전자",
   "baseDate": "2026-12-14",
-  "basePrice": 177800,
+  "basePrice": 177100,
   "call": "상승",
-  "final": 23,
-  "probUp": 57,
-  "madeAt": "2026-12-14T00:48:42.530Z"
+  "final": 28,
+  "probUp": 59,
+  "madeAt": "2026-12-14T02:08:44.264Z"
  },
  {
   "symbol": "491010.KS",
   "name": "TIGER 글로벌AI전력인프라",
   "baseDate": "2026-12-14",
-  "basePrice": 16925,
+  "basePrice": 16880,
   "call": "관망",
-  "final": -8,
+  "final": -7,
   "probUp": 48,
-  "madeAt": "2026-12-14T00:48:42.530Z"
+  "madeAt": "2026-12-14T02:08:44.264Z"
  }
 ]
