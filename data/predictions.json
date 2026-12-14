@@ -39,9 +39,9 @@
   "baseDate": "2026-12-11",
   "basePrice": 144.75999450683594,
   "call": "관망",
-  "final": 26,
-  "probUp": 53,
-  "madeAt": "2026-12-14T08:29:16.301Z"
+  "final": 23,
+  "probUp": 52,
+  "madeAt": "2026-12-14T09:49:13.240Z"
  },
  {
   "symbol": "TSLA",
@@ -49,9 +49,9 @@
   "baseDate": "2026-12-11",
   "basePrice": 349.1700134277344,
   "call": "상승",
-  "final": 34,
+  "final": 32,
   "probUp": 60,
-  "madeAt": "2026-12-14T08:29:16.301Z"
+  "madeAt": "2026-12-14T09:49:13.240Z"
  },
  {
   "symbol": "GC=F",
@@ -93,9 +93,9 @@
   "baseDate": "2026-12-11",
   "basePrice": 121.63999938964844,
   "call": "관망",
-  "final": 10,
+  "final": 6,
   "probUp": 51,
-  "madeAt": "2026-12-14T08:29:16.301Z"
+  "madeAt": "2026-12-14T09:49:13.240Z"
  },
  {
   "symbol": "491010.KS",
@@ -140,9 +140,9 @@
   "baseDate": "2026-12-14",
   "basePrice": 1191000,
   "call": "상승",
-  "final": 19,
-  "probUp": 55,
-  "madeAt": "2026-12-14T08:29:16.301Z"
+  "final": 21,
+  "probUp": 56,
+  "madeAt": "2026-12-14T09:49:13.240Z"
  },
  {
   "symbol": "005930.KS",
@@ -150,9 +150,9 @@
   "baseDate": "2026-12-14",
   "basePrice": 175500,
   "call": "상승",
-  "final": 21,
+  "final": 20,
   "probUp": 56,
-  "madeAt": "2026-12-14T08:29:16.301Z"
+  "madeAt": "2026-12-14T09:49:13.240Z"
  },
  {
   "symbol": "491010.KS",
@@ -162,26 +162,26 @@
   "call": "관망",
   "final": -3,
   "probUp": 49,
-  "madeAt": "2026-12-14T08:29:16.301Z"
+  "madeAt": "2026-12-14T09:49:13.240Z"
  },
  {
   "symbol": "GC=F",
   "name": "금",
   "baseDate": "2026-12-14",
-  "basePrice": 3709.300048828125,
+  "basePrice": 3716.800048828125,
   "call": "관망",
-  "final": -20,
+  "final": -19,
   "probUp": 49,
-  "madeAt": "2026-12-14T08:29:16.301Z"
+  "madeAt": "2026-12-14T09:49:13.240Z"
  },
  {
   "symbol": "SI=F",
   "name": "은",
   "baseDate": "2026-12-14",
-  "basePrice": 42.82500076293945,
+  "basePrice": 42.9900016784668,
   "call": "관망",
-  "final": 15,
-  "probUp": 53,
-  "madeAt": "2026-12-14T08:29:16.301Z"
+  "final": 9,
+  "probUp": 52,
+  "madeAt": "2026-12-14T09:49:13.240Z"
  }
 ]
