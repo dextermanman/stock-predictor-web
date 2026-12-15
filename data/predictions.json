@@ -210,21 +210,21 @@
   "symbol": "GC=F",
   "name": "금",
   "baseDate": "2026-12-14",
-  "basePrice": 3691.699951171875,
+  "basePrice": 3717.60009765625,
   "call": "관망",
-  "final": -38,
-  "probUp": 48,
-  "madeAt": "2026-12-15T02:10:09.745Z"
+  "final": -22,
+  "probUp": 49,
+  "madeAt": "2026-12-15T03:30:04.556Z"
  },
  {
   "symbol": "SI=F",
   "name": "은",
   "baseDate": "2026-12-14",
-  "basePrice": 42.005001068115234,
+  "basePrice": 42.599998474121094,
   "call": "하락",
-  "final": -43,
-  "probUp": 42,
-  "madeAt": "2026-12-15T02:10:09.745Z"
+  "final": -38,
+  "probUp": 43,
+  "madeAt": "2026-12-15T03:30:04.556Z"
  },
  {
   "symbol": "SPCX",
@@ -232,19 +232,19 @@
   "baseDate": "2026-12-14",
   "basePrice": 146.9499969482422,
   "call": "관망",
-  "final": 20,
+  "final": 18,
   "probUp": 52,
-  "madeAt": "2026-12-15T00:50:07.343Z"
+  "madeAt": "2026-12-15T03:30:04.556Z"
  },
  {
   "symbol": "TSLA",
   "name": "테슬라",
   "baseDate": "2026-12-14",
   "basePrice": 362.57000732421875,
-  "call": "상승",
-  "final": 47,
-  "probUp": 64,
-  "madeAt": "2026-12-15T00:50:07.343Z"
+  "call": "관망",
+  "final": -2,
+  "probUp": 49,
+  "madeAt": "2026-12-15T03:30:04.556Z"
  },
  {
   "symbol": "ANT",
@@ -252,9 +252,9 @@
   "baseDate": "2026-12-14",
   "basePrice": 123.20999908447266,
   "call": "관망",
-  "final": 22,
+  "final": 17,
   "probUp": 52,
-  "madeAt": "2026-12-15T00:50:07.343Z"
+  "madeAt": "2026-12-15T03:30:04.556Z"
  },
  {
   "symbol": "000660.KS",
@@ -262,28 +262,28 @@
   "baseDate": "2026-12-15",
   "basePrice": 1135000,
   "call": "관망",
-  "final": 13,
+  "final": 12,
   "probUp": 54,
-  "madeAt": "2026-12-15T02:10:09.745Z"
+  "madeAt": "2026-12-15T03:30:04.556Z"
  },
  {
   "symbol": "005930.KS",
   "name": "삼성전자",
   "baseDate": "2026-12-15",
-  "basePrice": 172250,
+  "basePrice": 171300,
   "call": "상승",
-  "final": 22,
-  "probUp": 56,
-  "madeAt": "2026-12-15T02:10:09.745Z"
+  "final": 38,
+  "probUp": 61,
+  "madeAt": "2026-12-15T03:30:04.556Z"
  },
  {
   "symbol": "491010.KS",
   "name": "TIGER 글로벌AI전력인프라",
   "baseDate": "2026-12-15",
-  "basePrice": 16940,
+  "basePrice": 16990,
   "call": "관망",
-  "final": -7,
-  "probUp": 48,
-  "madeAt": "2026-12-15T02:10:09.745Z"
+  "final": -8,
+  "probUp": 47,
+  "madeAt": "2026-12-15T03:30:04.556Z"
  }
 ]
