@@ -316,59 +316,59 @@
   "name": "TIGER 글로벌AI전력인프라",
   "baseDate": "2026-12-15",
   "basePrice": 17100,
-  "call": "상승",
-  "final": 35,
-  "probUp": 61,
-  "madeAt": "2026-12-15T20:11:00.642Z"
+  "call": "하락",
+  "final": -26,
+  "probUp": 42,
+  "madeAt": "2026-12-15T21:31:03.650Z"
  },
  {
   "symbol": "GC=F",
   "name": "금",
   "baseDate": "2026-12-15",
-  "basePrice": 3737.800048828125,
+  "basePrice": 3729.89990234375,
   "call": "관망",
-  "final": 3,
+  "final": 1,
   "probUp": 50,
-  "madeAt": "2026-12-15T20:11:00.642Z"
+  "madeAt": "2026-12-15T21:31:03.650Z"
  },
  {
   "symbol": "SI=F",
   "name": "은",
   "baseDate": "2026-12-15",
-  "basePrice": 43.3650016784668,
+  "basePrice": 43.03499984741211,
   "call": "하락",
-  "final": -68,
-  "probUp": 40,
-  "madeAt": "2026-12-15T20:11:00.642Z"
+  "final": -42,
+  "probUp": 44,
+  "madeAt": "2026-12-15T21:31:03.650Z"
  },
  {
   "symbol": "SPCX",
   "name": "스페이스X",
   "baseDate": "2026-12-15",
-  "basePrice": 148.39999389648438,
+  "basePrice": 149.25,
   "call": "관망",
-  "final": 26,
+  "final": 25,
   "probUp": 53,
-  "madeAt": "2026-12-15T20:11:00.642Z"
+  "madeAt": "2026-12-15T21:31:03.650Z"
  },
  {
   "symbol": "TSLA",
   "name": "테슬라",
   "baseDate": "2026-12-15",
-  "basePrice": 367.1600036621094,
-  "call": "관망",
-  "final": 15,
-  "probUp": 54,
-  "madeAt": "2026-12-15T20:11:00.642Z"
+  "basePrice": 366.17999267578125,
+  "call": "상승",
+  "final": 19,
+  "probUp": 56,
+  "madeAt": "2026-12-15T21:31:03.650Z"
  },
  {
   "symbol": "ANT",
   "name": "앤트로픽",
   "baseDate": "2026-12-15",
-  "basePrice": 130.75999450683594,
-  "call": "상승",
-  "final": 47,
-  "probUp": 55,
-  "madeAt": "2026-12-15T20:11:00.642Z"
+  "basePrice": 129.22000122070312,
+  "call": "관망",
+  "final": 44,
+  "probUp": 54,
+  "madeAt": "2026-12-15T21:31:03.650Z"
  }
 ]
