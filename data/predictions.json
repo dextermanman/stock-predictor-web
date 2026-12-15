@@ -317,58 +317,58 @@
   "baseDate": "2026-12-15",
   "basePrice": 17100,
   "call": "상승",
-  "final": 36,
+  "final": 35,
   "probUp": 61,
-  "madeAt": "2026-12-15T18:51:00.225Z"
+  "madeAt": "2026-12-15T20:11:00.642Z"
  },
  {
   "symbol": "GC=F",
   "name": "금",
   "baseDate": "2026-12-15",
-  "basePrice": 3737.5,
+  "basePrice": 3737.800048828125,
   "call": "관망",
-  "final": 2,
+  "final": 3,
   "probUp": 50,
-  "madeAt": "2026-12-15T18:51:00.225Z"
+  "madeAt": "2026-12-15T20:11:00.642Z"
  },
  {
   "symbol": "SI=F",
   "name": "은",
   "baseDate": "2026-12-15",
-  "basePrice": 43.29499816894531,
+  "basePrice": 43.3650016784668,
   "call": "하락",
-  "final": -32,
-  "probUp": 45,
-  "madeAt": "2026-12-15T18:51:00.225Z"
+  "final": -68,
+  "probUp": 40,
+  "madeAt": "2026-12-15T20:11:00.642Z"
  },
  {
   "symbol": "SPCX",
   "name": "스페이스X",
   "baseDate": "2026-12-15",
-  "basePrice": 148.08349609375,
+  "basePrice": 148.39999389648438,
   "call": "관망",
-  "final": 32,
+  "final": 26,
   "probUp": 53,
-  "madeAt": "2026-12-15T18:51:00.225Z"
+  "madeAt": "2026-12-15T20:11:00.642Z"
  },
  {
   "symbol": "TSLA",
   "name": "테슬라",
   "baseDate": "2026-12-15",
-  "basePrice": 366.48748779296875,
-  "call": "상승",
-  "final": 18,
-  "probUp": 55,
-  "madeAt": "2026-12-15T18:51:00.225Z"
+  "basePrice": 367.1600036621094,
+  "call": "관망",
+  "final": 15,
+  "probUp": 54,
+  "madeAt": "2026-12-15T20:11:00.642Z"
  },
  {
   "symbol": "ANT",
   "name": "앤트로픽",
   "baseDate": "2026-12-15",
-  "basePrice": 129.0050048828125,
+  "basePrice": 130.75999450683594,
   "call": "상승",
-  "final": 46,
+  "final": 47,
   "probUp": 55,
-  "madeAt": "2026-12-15T18:51:00.225Z"
+  "madeAt": "2026-12-15T20:11:00.642Z"
  }
 ]
