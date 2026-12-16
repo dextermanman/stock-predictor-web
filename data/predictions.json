@@ -433,9 +433,9 @@
   "baseDate": "2026-12-16",
   "basePrice": 1176000,
   "call": "상승",
-  "final": 80,
-  "probUp": 70,
-  "madeAt": "2026-12-16T18:05:40.149Z"
+  "final": 85,
+  "probUp": 71,
+  "madeAt": "2026-12-16T19:32:09.237Z"
  },
  {
   "symbol": "005930.KS",
@@ -445,7 +445,7 @@
   "call": "상승",
   "final": 82,
   "probUp": 75,
-  "madeAt": "2026-12-16T18:05:40.149Z"
+  "madeAt": "2026-12-16T19:32:09.237Z"
  },
  {
   "symbol": "491010.KS",
@@ -453,58 +453,58 @@
   "baseDate": "2026-12-16",
   "basePrice": 17630,
   "call": "상승",
-  "final": 86,
+  "final": 87,
   "probUp": 76,
-  "madeAt": "2026-12-16T18:05:40.149Z"
+  "madeAt": "2026-12-16T19:32:09.237Z"
  },
  {
   "symbol": "GC=F",
   "name": "금",
   "baseDate": "2026-12-16",
-  "basePrice": 3642.2,
+  "basePrice": 3658.2,
   "call": "관망",
-  "final": -1,
+  "final": 0,
   "probUp": 50,
-  "madeAt": "2026-12-16T18:05:40.149Z"
+  "madeAt": "2026-12-16T19:32:09.237Z"
  },
  {
   "symbol": "SI=F",
   "name": "은",
   "baseDate": "2026-12-16",
-  "basePrice": 41.88,
+  "basePrice": 42.345,
   "call": "관망",
-  "final": -11,
-  "probUp": 48,
-  "madeAt": "2026-12-16T18:05:40.149Z"
+  "final": -1,
+  "probUp": 50,
+  "madeAt": "2026-12-16T19:32:09.237Z"
  },
  {
   "symbol": "SPCX",
   "name": "스페이스X",
   "baseDate": "2026-12-16",
-  "basePrice": 147.07,
+  "basePrice": 148.05,
   "call": "관망",
-  "final": 17,
-  "probUp": 52,
-  "madeAt": "2026-12-16T18:05:40.149Z"
+  "final": 31,
+  "probUp": 53,
+  "madeAt": "2026-12-16T19:32:09.237Z"
  },
  {
   "symbol": "TSLA",
   "name": "테슬라",
   "baseDate": "2026-12-16",
-  "basePrice": 362.1,
+  "basePrice": 366.93,
   "call": "관망",
-  "final": 11,
-  "probUp": 53,
-  "madeAt": "2026-12-16T18:05:40.149Z"
+  "final": 8,
+  "probUp": 52,
+  "madeAt": "2026-12-16T19:32:09.237Z"
  },
  {
   "symbol": "ANT",
   "name": "앤트로픽",
   "baseDate": "2026-12-16",
-  "basePrice": 131.98,
+  "basePrice": 134.12,
   "call": "관망",
-  "final": 23,
+  "final": 25,
   "probUp": 52,
-  "madeAt": "2026-12-16T18:05:40.149Z"
+  "madeAt": "2026-12-16T19:32:09.237Z"
  }
 ]
