@@ -433,9 +433,9 @@
   "baseDate": "2026-12-16",
   "basePrice": 1176000,
   "call": "상승",
-  "final": 87,
-  "probUp": 72,
-  "madeAt": "2026-12-16T22:10:49.700Z"
+  "final": 81,
+  "probUp": 70,
+  "madeAt": "2026-12-16T23:32:20.246Z"
  },
  {
   "symbol": "005930.KS",
@@ -443,9 +443,9 @@
   "baseDate": "2026-12-16",
   "basePrice": 174000,
   "call": "상승",
-  "final": 85,
-  "probUp": 76,
-  "madeAt": "2026-12-16T22:10:49.700Z"
+  "final": 82,
+  "probUp": 74,
+  "madeAt": "2026-12-16T23:32:20.246Z"
  },
  {
   "symbol": "491010.KS",
@@ -453,29 +453,29 @@
   "baseDate": "2026-12-16",
   "basePrice": 17630,
   "call": "상승",
-  "final": 89,
-  "probUp": 77,
-  "madeAt": "2026-12-16T22:10:49.700Z"
+  "final": 87,
+  "probUp": 76,
+  "madeAt": "2026-12-16T23:32:20.246Z"
  },
  {
   "symbol": "GC=F",
   "name": "금",
   "baseDate": "2026-12-16",
-  "basePrice": 3676.5,
+  "basePrice": 3693.4,
   "call": "관망",
-  "final": 11,
+  "final": 10,
   "probUp": 51,
-  "madeAt": "2026-12-16T22:10:49.700Z"
+  "madeAt": "2026-12-16T23:32:20.246Z"
  },
  {
   "symbol": "SI=F",
   "name": "은",
   "baseDate": "2026-12-16",
-  "basePrice": 42.55,
+  "basePrice": 42.915,
   "call": "관망",
-  "final": 9,
-  "probUp": 51,
-  "madeAt": "2026-12-16T22:10:49.700Z"
+  "final": -23,
+  "probUp": 47,
+  "madeAt": "2026-12-16T23:32:20.246Z"
  },
  {
   "symbol": "SPCX",
@@ -483,9 +483,9 @@
   "baseDate": "2026-12-16",
   "basePrice": 147.21,
   "call": "관망",
-  "final": 19,
-  "probUp": 52,
-  "madeAt": "2026-12-16T22:10:49.700Z"
+  "final": 13,
+  "probUp": 51,
+  "madeAt": "2026-12-16T23:32:20.246Z"
  },
  {
   "symbol": "TSLA",
@@ -493,9 +493,9 @@
   "baseDate": "2026-12-16",
   "basePrice": 363.56,
   "call": "관망",
-  "final": 9,
-  "probUp": 53,
-  "madeAt": "2026-12-16T22:10:49.700Z"
+  "final": 6,
+  "probUp": 52,
+  "madeAt": "2026-12-16T23:32:20.246Z"
  },
  {
   "symbol": "ANT",
@@ -503,8 +503,8 @@
   "baseDate": "2026-12-16",
   "basePrice": 131.4,
   "call": "관망",
-  "final": 27,
-  "probUp": 53,
-  "madeAt": "2026-12-16T22:10:49.700Z"
+  "final": 23,
+  "probUp": 52,
+  "madeAt": "2026-12-16T23:32:20.246Z"
  }
 ]
