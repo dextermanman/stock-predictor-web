@@ -1,5 +1,6 @@
 // 웹 화면 실시간 분석: 저장된 과거 시세(hist.json) + 지금 시세·뉴스(중계 서버) → 서버가 학습해 둔 모델로 바로 다시 계산
-import * as core from './core.mjs';
+// live.mjs?v=... 로 불렸으면 core.mjs도 같은 꼬리표로 불러 옛 파일(브라우저 캐시)을 안 씀
+const core = await import('./core.mjs' + new URL(import.meta.url).search);
 
 export async function liveAnalyze({ base, hist, fetchBatch }) {
   const syms = core.liveSymbols();

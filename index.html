@@ -689,7 +689,7 @@ async function load(refresh) {
       setStamp('지금 시세와 뉴스로 분석하는 중');
       try {
         const [{ liveAnalyze }, hist] = await Promise.all([
-          import('./live.mjs?v=' + (base.generatedAt || '')),
+          import('./live.mjs?v=' + (base.generatedAt || '') + '-' + Math.floor(Date.now() / 600000)),
           fetch('hist.json?t=' + Date.now()).then((x) => { if (!x.ok) throw new Error('과거 시세 파일 없음'); return x.json(); }),
         ]);
         const live = await liveAnalyze({ base, hist: hist.hist, fetchBatch });
