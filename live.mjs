@@ -22,6 +22,19 @@ export async function liveAnalyze({ base, hist, fetchBatch }) {
   core.IO.text = async (u) => ng[u] || '';
   const newsOk = Object.values(ng).some(Boolean);
 
+  // 번역: 서버가 이미 번역해 둔 제목은 그대로 쓰고, 새 제목만 중계 서버에 물어봄(15초 넘으면 원문으로)
+  const known = new Map([...(base.globalNews?.headlines || []), ...base.stocks.flatMap((s) => s.headlines || [])].filter((h) => h.ko).map((h) => [h.title, h.ko]));
+  core.IO.translate = async (texts) => {
+    const out = {}, need = [];
+    for (const t of texts) (known.has(t) ? (out[t] = known.get(t)) : need.push(t));
+    if (need.length) {
+      try {
+        const r = await fetch(core.PROXY, { method: 'POST', body: JSON.stringify({ translate: need }), signal: AbortSignal.timeout(15000) });
+        Object.assign(out, (await r.json()).tr || {});
+      } catch {}
+    }
+    return out;
+  };
   const saved = Object.fromEntries(base.stocks.filter((s) => s.model).map((s) => [s.symbol, s.model]));
   const { globalNews, results } = await core.analyzeAll(saved);
   const stocks = results.map((r) => {

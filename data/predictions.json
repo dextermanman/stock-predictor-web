@@ -382,9 +382,9 @@
   "baseDate": "2026-12-15",
   "basePrice": 149.25,
   "call": "관망",
-  "final": 40,
+  "final": 39,
   "probUp": 54,
-  "madeAt": "2026-12-16T11:50:10.608Z"
+  "madeAt": "2026-12-16T11:55:39.202Z"
  },
  {
   "symbol": "TSLA",
@@ -394,7 +394,7 @@
   "call": "관망",
   "final": -2,
   "probUp": 49,
-  "madeAt": "2026-12-16T11:50:10.608Z"
+  "madeAt": "2026-12-16T11:55:39.202Z"
  },
  {
   "symbol": "ANT",
@@ -402,19 +402,19 @@
   "baseDate": "2026-12-15",
   "basePrice": 129.22,
   "call": "상승",
-  "final": 46,
+  "final": 47,
   "probUp": 55,
-  "madeAt": "2026-12-16T11:50:10.608Z"
+  "madeAt": "2026-12-16T11:55:39.202Z"
  },
  {
   "symbol": "000660.KS",
   "name": "SK하이닉스",
   "baseDate": "2026-12-16",
   "basePrice": 1176000,
-  "call": "관망",
-  "final": 18,
-  "probUp": 54,
-  "madeAt": "2026-12-16T11:50:10.608Z"
+  "call": "상승",
+  "final": 20,
+  "probUp": 55,
+  "madeAt": "2026-12-16T11:55:39.202Z"
  },
  {
   "symbol": "005930.KS",
@@ -424,7 +424,7 @@
   "call": "상승",
   "final": 37,
   "probUp": 61,
-  "madeAt": "2026-12-16T11:50:10.608Z"
+  "madeAt": "2026-12-16T11:55:39.202Z"
  },
  {
   "symbol": "491010.KS",
@@ -432,28 +432,28 @@
   "baseDate": "2026-12-16",
   "basePrice": 17630,
   "call": "상승",
-  "final": 20,
-  "probUp": 56,
-  "madeAt": "2026-12-16T11:50:10.608Z"
+  "final": 18,
+  "probUp": 55,
+  "madeAt": "2026-12-16T11:55:39.202Z"
  },
  {
   "symbol": "GC=F",
   "name": "금",
   "baseDate": "2026-12-16",
-  "basePrice": 3682.3,
+  "basePrice": 3679.5,
   "call": "관망",
-  "final": 5,
+  "final": 4,
   "probUp": 50,
-  "madeAt": "2026-12-16T11:50:10.608Z"
+  "madeAt": "2026-12-16T11:55:39.202Z"
  },
  {
   "symbol": "SI=F",
   "name": "은",
   "baseDate": "2026-12-16",
-  "basePrice": 42.305,
+  "basePrice": 42.285,
   "call": "관망",
   "final": 4,
   "probUp": 51,
-  "madeAt": "2026-12-16T11:50:10.608Z"
+  "madeAt": "2026-12-16T11:55:39.202Z"
  }
 ]

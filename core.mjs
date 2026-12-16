@@ -142,7 +142,25 @@ async function getJSON(url) {
 }
 
 // 데이터 받는 방법. 기본은 직접 인터넷(Node). 웹 화면은 여기를 바꿔 끼움(중계 서버 + 저장된 과거 시세).
-export const IO = { prices: null, text: null };
+export const IO = { prices: null, text: null, translate: null };
+// 중계 서버(구글 앱스 스크립트): 웹 화면의 실시간 시세·뉴스 + 영어 뉴스 제목 번역
+export const PROXY = 'https://script.google.com/macros/s/AKfycbyDrdWCjVzbo4ePZMh1JAra86fApu1b-hueQ85dIA88dODFlp68HlfKjYGd72_FM3VM/exec';
+async function translateKo(texts) {
+  if (IO.translate) return IO.translate(texts);
+  const r = await fetch(PROXY, { method: 'POST', body: JSON.stringify({ translate: texts }), signal: AbortSignal.timeout(40000) });
+  return (await r.json()).tr || {};
+}
+// 영어 뉴스 제목에 한국어 번역(ko)을 붙임. 실패해도 분석은 그대로 진행
+export async function addKorean(lists) {
+  const items = lists.flat().filter((h) => h && h.lang === 'en' && !h.ko && h.title);
+  const texts = [...new Set(items.map((h) => h.title))];
+  if (!texts.length) return 0;
+  let map = {};
+  try { for (let s = 0; s < texts.length; s += 120) Object.assign(map, await translateKo(texts.slice(s, s + 120))); } catch { return 0; }
+  let n = 0;
+  for (const h of items) { const k = map[h.title]; if (k) { h.ko = decode(String(k)).replace(/[\u200b\u200c\ufeff]/g, '').replace(/\s+/g, ' ').trim(); n++; } }
+  return n;
+}
 export const chartUrl = (symbol, range) => `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=${range}&interval=1d`;
 export const newsUrl = ({ q, lang }) => `https://news.google.com/rss/search?q=${encodeURIComponent(q + ' when:4d')}&${lang === 'ko' ? 'hl=ko&gl=KR&ceid=KR:ko' : 'hl=en-US&gl=US&ceid=US:en'}`;
 
@@ -445,6 +463,17 @@ export async function collectNews(queries, limit) {
 
 // ---------------- 오늘 왜 올랐나/내렸나 보고서 ----------------
 // 가격이 움직인 날(마지막 거래일)을 기준으로 ①해외 시장 ②차트 사건 ③뉴스 에서 같은 방향의 근거를 찾아 세기 순으로 정리
+// 보고서에 쓰는 영어 키워드 → 한국어
+const KW_KO = { surge: '급등', soar: '급등', jump: '급등', rally: '랠리', beat: '실적 호조', beats: '실적 호조', upgrade: '등급 상향', record: '사상 최고', gain: '상승', gains: '상승',
+  rise: '상승', rises: '상승', bullish: '강세 전망', outperform: '시장 수익률 상회', 'buy rating': '매수 의견', approval: '승인', approved: '승인', success: '성공', wins: '수주·승리', win: '수주·승리',
+  contract: '계약', climb: '상승', climbs: '상승', boost: '호재', strong: '강세', raises: '상향', raised: '상향', tops: '예상 상회', higher: '상승', rebound: '반등', 'all-time high': '사상 최고가', upside: '상승 여력',
+  plunge: '폭락', plunges: '폭락', fall: '하락', falls: '하락', drop: '하락', drops: '하락', slump: '부진', miss: '실적 미달', misses: '실적 미달', downgrade: '등급 하향', downgrades: '등급 하향', cut: '하향', cuts: '하향',
+  loss: '손실', bearish: '약세 전망', 'sell rating': '매도 의견', 'strong sell': '강력 매도', recall: '리콜', probe: '조사', lawsuit: '소송', delay: '지연', crash: '폭락', fear: '공포', fears: '우려', concern: '우려',
+  warning: '경고', tariff: '관세', explosion: '폭발', tumble: '급락', tumbles: '급락', sink: '하락', sinks: '하락', slide: '하락', slides: '하락', lower: '하락', weak: '약세', investigation: '조사', bubble: '거품',
+  retaliation: '보복', risks: '위험', risk: '위험', stall: '정체', stalls: '정체', escalate: '갈등 고조', curbs: '규제', selloff: '매도세', 'sell-off': '매도세', lockup: '락업', 'lock-up': '락업', decline: '하락', declines: '하락', down: '하락',
+  'rate cut': '금리 인하', 'rate cuts': '금리 인하', ceasefire: '휴전', 'trade deal': '무역 합의', eases: '완화', easing: '완화', stimulus: '부양책', 'soft landing': '연착륙', 'inflation cools': '물가 둔화', 'cooler inflation': '물가 둔화',
+  'rate hike': '금리 인상', 'rate hikes': '금리 인상', war: '전쟁', 'strike on': '공습', missile: '미사일', tensions: '긴장', sanctions: '제재', recession: '침체', shutdown: '셧다운', 'new tariffs': '신규 관세',
+  'export controls': '수출 통제', 'export ban': '수출 금지', 'hot inflation': '물가 급등', default: '디폴트', crisis: '위기', blockade: '봉쇄', invasion: '침공' };
 const ASIA = new Set(['^N225', '000001.SS']);
 const MKT_LABEL = { '^SOX': '미국 반도체지수', '^IXIC': '나스닥', 'NQ=F': '나스닥100 선물', '^GSPC': 'S&P500', '^VIX': '공포지수(VIX)', 'EWY': '한국 ETF(EWY)',
   'KRW=X': '원달러 환율', '^N225': '일본 닛케이', '000001.SS': '상해 지수', 'DX-Y.NYB': '달러인덱스', '^TNX': '미국 10년 금리', 'VRT': '버티브', 'GEV': 'GE버노바', 'BE': '블룸에너지' };
@@ -513,11 +542,11 @@ export function explainMove({ st, rows, ind, rets, globalNews, headlines }) {
   // ③ 뉴스: 최근 2일, 같은 방향 뉴스
   const recent = (h) => Date.now() - h.time < 48 * 3600000;
   const sameDir = (h) => Math.sign(h.score) === dir;
-  out.news = headlines.filter((h) => recent(h) && sameDir(h)).slice(0, 4).map(({ title, link, source, time, hits }) => ({ title, link, source, time, hits }));
+  out.news = headlines.filter((h) => recent(h) && sameDir(h)).slice(0, 4).map(({ title, link, source, time, hits, lang }) => ({ title, link, source, time, hits, lang }));
   const gl = (globalNews?.headlines || []).filter((h) => recent(h) && sameDir(h));
   const opp = headlines.filter((h) => recent(h) && h.score && !sameDir(h)).length;
   if (out.news.length) {
-    const kw = [...new Set(out.news.flatMap((h) => h.hits.filter((x) => x[0] === (dir > 0 ? '+' : '-')).map((x) => x.slice(1))))].slice(0, 4);
+    const kw = [...new Set(out.news.flatMap((h) => h.hits.filter((x) => x[0] === (dir > 0 ? '+' : '-')).map((x) => KW_KO[x.slice(1).toLowerCase()] || x.slice(1))))].slice(0, 4);
     out.reasons.push({ kind: '뉴스', text: `${dir > 0 ? '호재' : '악재'} 뉴스가 ${out.news.length}건 나왔어요${kw.length ? ` (${kw.join(', ')})` : ''}${opp ? `. 반대 뉴스도 ${opp}건 있었어요` : ''}`, w: 0.8 + out.news.length * 0.35, top: out.news[0].title });
   }
   if (gl.length >= 3) out.reasons.push({ kind: '국제 정세', text: `국제 정세 뉴스도 ${dir > 0 ? '호재' : '악재'} 쪽이 ${gl.length}건 있었어요`, w: Math.min(0.9, 0.5 + gl.length * 0.03), top: gl[0].title });
@@ -647,6 +676,16 @@ export async function analyzeAll(savedModels = {}, onProgress = null) {
   for (const s of STOCKS) {
     results.push(await analyzeOne(s, marketCache, globalNews, savedModels[s.symbol]).catch((e) => ({ ...s, error: String(e.message || e) })));
     onProgress?.(results.length, STOCKS.length);
+  }
+  // 영어 뉴스 번역 (화면·보고서용, 점수 계산은 원문으로 이미 끝남)
+  const ok = results.filter((r) => !r.error);
+  await addKorean([globalNews.headlines, ...ok.map((r) => r.headlines)]);
+  const ko = new Map([...globalNews.headlines, ...ok.flatMap((r) => r.headlines)].filter((h) => h.ko).map((h) => [h.title, h.ko]));
+  for (const r of ok) {
+    const m = r.move; if (!m) continue;
+    for (const n of m.news) if (ko.has(n.title)) { n.ko = ko.get(n.title); n.lang = 'en'; }
+    for (const x of m.reasons) if (x.top && ko.has(x.top)) x.top = ko.get(x.top);
+    if (m.news[0]?.ko) m.summary = m.summary.replace(m.news[0].title, m.news[0].ko.replace(/[.。]$/, ''));
   }
   return { globalNews, results, marketCache };
 }

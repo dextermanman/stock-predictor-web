@@ -203,6 +203,7 @@
   .news a { text-decoration: none; font-size: 15px; line-height: 1.4; display: block; }
   .news a:hover { text-decoration: underline; text-decoration-thickness: .5px; }
   .news .src { font-size: 12px; color: var(--label2); margin-top: 3px; }
+  .news .orig { font-size: 12px; color: var(--label3); margin-top: 2px; line-height: 1.35; }
   .more-btn { margin-top: 6px; border: 0; background: none; color: var(--down); font-size: 15px; cursor: pointer; padding: 6px 0; }
 
   .rec { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; padding: 11px 0; border-bottom: .5px solid var(--sep); font-size: 14px; }
@@ -294,6 +295,7 @@ const pct = (x) => (x == null ? '-' : Math.round(x * 100) + '%');
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const money = (v, s, unit = true) => s.currency === 'KRW' ? Math.round(v).toLocaleString('ko-KR') + '원'
   : '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + (unit && s.unit ? `<span class="faint" style="font-size:.6em;font-weight:500"> /${s.unit}</span>` : '');
+const tt = (h) => h.ko || h.title; // 영어 뉴스는 번역 제목 먼저
 const ago = (t) => { const h = (Date.now() - t) / 3600000; return h < 1 ? Math.max(1, Math.round(h * 60)) + '분 전' : h < 24 ? Math.round(h) + '시간 전' : Math.round(h / 24) + '일 전'; };
 const ls = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
@@ -366,7 +368,7 @@ function worldCard(d) {
   const mood = g.score <= -20 ? '악재가 우세해요' : g.score >= 20 ? '호재가 우세해요' : '뚜렷한 쪽이 없어요';
   return `<a class="card world" href="#/global">
     <div><div class="k">국제 정세</div><div class="big num ${sgn(g.score)}">${plus(g.score)}</div><div class="muted small">${mood} · 뉴스 ${g.headlines.length}건</div></div>
-    <div><ul>${lines.map((h) => `<li><span class="dot ${h.score > 0 ? 'up' : 'down'}" style="flex:none"></span><span>${esc(h.title)}</span></li>`).join('')}</ul>
+    <div><ul>${lines.map((h) => `<li><span class="dot ${h.score > 0 ? 'up' : 'down'}" style="flex:none"></span><span>${esc(tt(h))}</span></li>`).join('')}</ul>
       <div class="muted small" style="text-align:right;margin-top:6px">자세히 보기 <span class="chev">›</span></div></div>
   </a>`;
 }
@@ -446,7 +448,7 @@ function moversCard(d) {
 function copyReport(id) {
   const s = DATA.stocks.find((x) => x.id === id); if (!s?.move) return;
   const m = s.move;
-  const txt = [`[${s.name}] ${m.date} ${plus(m.changePct.toFixed(2))}% ${m.word}`, m.summary, ...m.reasons.map((r) => `- ${r.kind}: ${r.text}`), ...m.news.map((n) => `· ${n.title} (${n.source})`)].join("\n");
+  const txt = [`[${s.name}] ${m.date} ${plus(m.changePct.toFixed(2))}% ${m.word}`, m.summary, ...m.reasons.map((r) => `- ${r.kind}: ${r.text}`), ...m.news.map((n) => `· ${tt(n)} (${n.source})`)].join("\n");
   navigator.clipboard?.writeText(txt).then(() => { const b = document.querySelector(`[data-copy="${id}"]`); if (b) { b.textContent = "복사했어요"; setTimeout(() => { b.textContent = "요약 복사"; }, 1600); } });
 }
 function summaryView(d) {
@@ -546,8 +548,8 @@ const SHOW_NEWS = {};
 function newsList(arr, key) {
   const all = SHOW_NEWS[key], list = all ? arr : arr.slice(0, 6);
   return `<ul class="news">${list.map((h) => `<li><span class="tone ${h.score > 0 ? 'p' : h.score < 0 ? 'n' : ''}" title="${h.score > 0 ? '호재' : h.score < 0 ? '악재' : '중립'}"></span>
-    <div><a href="${esc(h.link)}" target="_blank" rel="noopener">${esc(h.title)}</a>
-    <div class="src">${esc(h.source)} · ${ago(h.time)}${h.score ? ` · <span class="${h.score > 0 ? 'up' : 'down'}">${h.score > 0 ? '호재' : '악재'}</span>` : ''}</div></div></li>`).join('')}</ul>
+    <div><a href="${esc(h.link)}" target="_blank" rel="noopener">${esc(tt(h))}</a>${h.ko ? `<div class="orig">${esc(h.title)}</div>` : ''}
+    <div class="src">${esc(h.source)} · ${ago(h.time)}${h.ko ? ' · 번역' : ''}${h.score ? ` · <span class="${h.score > 0 ? 'up' : 'down'}">${h.score > 0 ? '호재' : '악재'}</span>` : ''}</div></div></li>`).join('')}</ul>
     ${arr.length > 6 ? `<button class="more-btn" data-more="${key}">${all ? '접기' : `${arr.length - 6}건 더 보기`}</button>` : ''}`;
 }
 
