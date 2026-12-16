@@ -6,7 +6,11 @@
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>뱁새 주가 예보</title>
+<title>짹짹이 뱁새의 주식에 미쳐브럿어</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:title" content="짹짹이 뱁새의 주식에 미쳐브럿어">
+<meta property="og:image" content="img/bird-hero.jpg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   /* ---------- 디자인 토큰 (애플 시스템 색) ---------- */
@@ -56,9 +60,11 @@
   .nav-right { display: flex; justify-content: flex-end; gap: 8px; }
   .appicon { width: 34px; height: 34px; border-radius: 9px; flex: none; cursor: pointer; display: grid; place-items: center;
     background: linear-gradient(160deg, #fff3e6, #f3d9c2); box-shadow: inset 0 0 0 .5px rgba(0,0,0,.08); -webkit-tap-highlight-color: transparent; }
-  .appicon svg { width: 30px; height: 30px; }
-  .appicon.hop svg { animation: hop .6s cubic-bezier(.3,.7,.4,1); }
-  body.loading .appicon .eyes { animation: blink 1s infinite; transform-origin: 32px 36px; }
+  .appicon { overflow: hidden; background: #f8f4e9; }
+  .appicon img { width: 34px; height: 34px; display: block; }
+  .appicon.hop img { animation: hop .6s cubic-bezier(.3,.7,.4,1); }
+  body.loading .appicon img { animation: wiggle 1s ease-in-out infinite; }
+  @keyframes wiggle { 0%, 100% { transform: rotate(0) } 25% { transform: rotate(-7deg) } 75% { transform: rotate(7deg) } }
   @keyframes hop { 30% { transform: translateY(-6px) rotate(-8deg) } 55% { transform: none } 75% { transform: translateY(-2px) rotate(4deg) } }
   @keyframes blink { 0%, 85%, 100% { transform: scaleY(1) } 92% { transform: scaleY(.1) } }
   .back { display: none; align-items: center; gap: 2px; background: none; border: 0; padding: 6px 8px 6px 0; font-size: 17px; cursor: pointer; color: var(--label); }
@@ -87,7 +93,14 @@
   @keyframes pulse { 50% { opacity: .3; } }
 
   /* ---------- 첫 화면 ---------- */
-  .hero { margin: 6px 4px 22px; }
+  .hero { margin: 6px 4px 22px; display: flex; align-items: center; gap: 14px; }
+  .hero-txt { flex: 1; min-width: 0; }
+  .hero-bird { width: 118px; height: 118px; flex: none; border-radius: 30px; object-fit: cover; object-position: 42% 50%; background: #f8f4e9;
+    box-shadow: 0 6px 20px rgba(0,0,0,.18); cursor: pointer; animation: bob 3.2s ease-in-out infinite; }
+  .hero-bird.hop { animation: hop .6s cubic-bezier(.3,.7,.4,1); }
+  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-1.5deg) } 50% { transform: translateY(-5px) rotate(1.5deg) } }
+  .hero h1 span { white-space: nowrap; }
+  .hero .tag { font-size: 13px; font-weight: 600; color: var(--label2); margin-bottom: 4px; }
   .hero h1 { font-size: 34px; line-height: 1.12; font-weight: 700; letter-spacing: -0.03em; margin: 0; }
   .hero .date { font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; color: var(--label3); margin-top: 2px; }
   .stamp { font-size: 13px; color: var(--label2); margin-top: 10px; }
@@ -131,7 +144,10 @@
     .r-sym { display: none; }
     .r-name { font-size: 16px; }
     .chg { min-width: 72px; }
-    .hero h1 { font-size: 32px; }
+    .hero { gap: 10px; text-align: left; }
+    .hero h1 { font-size: 24px; line-height: 1.2; }
+    .hero .date { font-size: 18px; }
+    .hero-bird { width: 96px; height: 96px; border-radius: 24px; }
     .seg button { padding: 5px 11px; }
     .chart-card { padding: 14px 16px 16px; }
     .ring { width: 112px; height: 112px; }
@@ -262,7 +278,7 @@
   .pop { animation: popIn .42s cubic-bezier(.32,.72,0,1); }
   @keyframes pushIn { from { opacity: 0; transform: translateX(28px); } }
   @keyframes popIn { from { opacity: 0; transform: translateX(-28px); } }
-  @media (prefers-reduced-motion: reduce) { .push, .pop, .appicon.hop svg, .seg .thumb, .ring .arc { animation: none !important; transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .push, .pop, .appicon.hop img, body.loading .appicon img, .hero-bird, .seg .thumb, .ring .arc { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
@@ -270,9 +286,9 @@
   <div class="nav-in">
     <div class="nav-left">
       <button class="back" id="back" aria-label="전체 보기로 돌아가기"><svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2 10l8 8"/></svg>주식</button>
-      <div class="appicon" id="brand" title="누르면 새로고침" role="button" aria-label="새로고침"><svg class="bird" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="bb" cx="50%" cy="62%" r="62%"><stop offset="0" stop-color="#fbe8d6"/><stop offset=".55" stop-color="#f0cfb2"/><stop offset="1" stop-color="#c98b63"/></radialGradient></defs><path d="M46 49 Q57 53 62.5 62 Q53 60 44 54 Z" fill="#9a603c"/><path d="M47 51 Q55 55 59 61" stroke="#7d4b2e" stroke-width="1" fill="none" opacity=".6"/><circle cx="32" cy="36" r="25" fill="url(#bb)"/><path d="M7.6 31.5 C8.5 18 19 11 32 11 C45 11 55.5 18 56.4 31.5 C53 29 51 30.5 48.5 28.5 C46 30 43 27.5 40.5 28.5 C38 26.6 35 27.8 32 26.8 C29 27.8 26 26.6 23.5 28.5 C21 27.5 18 30 15.5 28.5 C13 30.5 11 29 7.6 31.5 Z" fill="#b06a40"/><path d="M30.5 11.5 C29.5 6.5 32 4 35.5 4.6 C33.2 5.8 32.6 8 33.6 11.4 Z" fill="#b06a40"/><path d="M33.2 11.4 C34 7.6 36.6 6.4 39 7.4 C37 8 35.8 9.6 35.6 11.8 Z" fill="#b06a40"/><ellipse cx="10.5" cy="45" rx="4" ry="7.5" fill="#c68459" transform="rotate(18 10.5 45)"/><ellipse cx="53.5" cy="45" rx="4" ry="7.5" fill="#c68459" transform="rotate(-18 53.5 45)"/><g class="eyes"><circle cx="23.5" cy="36" r="3.7" fill="#1f1712"/><circle cx="40.5" cy="36" r="3.7" fill="#1f1712"/><circle cx="24.8" cy="34.6" r="1.35" fill="#fff"/><circle cx="41.8" cy="34.6" r="1.35" fill="#fff"/></g><ellipse cx="17.5" cy="42.5" rx="3.8" ry="2.2" fill="#f4898f" opacity=".7"/><ellipse cx="46.5" cy="42.5" rx="3.8" ry="2.2" fill="#f4898f" opacity=".7"/><path d="M30 39.4 Q32 38.5 34 39.4 L32 42.2 Z" fill="#5b3e2b"/></svg></div>
+      <div class="appicon" id="brand" title="누르면 새로고침" role="button" aria-label="새로고침"><img class="bird" src="img/bird-icon.png" alt="" width="34" height="34"></div>
     </div>
-    <div class="nav-title" id="navTitle">뱁새 주가 예보</div>
+    <div class="nav-title" id="navTitle">짹짹이 뱁새의 주식에 미쳐브럿어</div>
     <div class="nav-right">
       <button class="round" id="theme" aria-label="다크/라이트 모드"></button>
       <button class="round" id="refresh" aria-label="새로고침"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
@@ -454,7 +470,7 @@ function copyReport(id) {
 function summaryView(d) {
   const sections = GROUPS.filter((g) => FILTER === 'all' || FILTER === g.key)
     .map((g) => ({ ...g, items: d.stocks.filter((s) => g.groups.includes(s.group)) })).filter((g) => g.items.length);
-  return `<div class="hero"><h1>뱁새 주가 예보</h1><div class="date">${today()}</div>${stampHTML()}</div>
+  return `<div class="hero"><div class="hero-txt"><div class="tag">짹짹! 오늘의 주가 예보</div><h1><span>짹짹이 뱁새의</span> <span>주식에 미쳐브럿어</span></h1><div class="date">${today()}</div>${stampHTML()}</div><img class="hero-bird" src="img/bird-hero.jpg" alt="안경 쓰고 주식 차트 보는 귀여운 뱁새" onclick="this.classList.remove('hop');void this.offsetWidth;this.classList.add('hop')"></div>
     ${worldCard(d)}
     ${moversCard(d)}
     <div class="sec" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">관심 종목
@@ -634,8 +650,8 @@ function render(keepScroll, quiet) {
   RING_ANIM = !quiet;
   view.innerHTML = route === 'global' ? globalView(DATA) : st ? detailView(st, DATA) : summaryView(DATA);
   $('#nav').classList.toggle('detail', route !== 'home');
-  $('#navTitle').textContent = route === 'global' ? '국제 정세' : st ? (st.short || st.name) : '뱁새 주가 예보';
-  document.title = (st ? st.name + ' · ' : route === 'global' ? '국제 정세 · ' : '') + '뱁새 주가 예보';
+  $('#navTitle').textContent = route === 'global' ? '국제 정세' : st ? (st.short || st.name) : '짹짹이 뱁새의 주식에 미쳐브럿어';
+  document.title = (st ? st.name + ' · ' : route === 'global' ? '국제 정세 · ' : '') + '짹짹이 뱁새의 주식에 미쳐브럿어';
   if (!quiet && lastRoute && lastRoute !== route) { view.classList.remove('push', 'pop'); void view.offsetWidth; view.classList.add(route === 'home' ? 'pop' : 'push'); }
   lastRoute = route;
   if (!keepScroll) window.scrollTo(0, 0);
@@ -731,8 +747,6 @@ $('#refresh').onclick = () => load(true);
 // 스크롤하면 상단 바에 경계선 + 작은 제목
 const onScroll = () => $('#nav').classList.toggle('scrolled', window.scrollY > 40);
 window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-// 파비콘도 뱁새로
-(() => { const l = document.createElement('link'); l.rel = 'icon'; l.href = 'data:image/svg+xml,' + encodeURIComponent($('#brand svg').outerHTML.replace('class="bird" ', '')); document.head.appendChild(l); })();
 window.addEventListener('hashchange', () => render());
 load(false);
 </script>
