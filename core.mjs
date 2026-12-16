@@ -71,6 +71,52 @@ export const STOCKS = [
 ];
 
 // 국제 정세 뉴스 (모든 종목 공통)
+// ---------------- 락업(보호예수) 해제 일정 ----------------
+export const fmtShares = (n) => (n >= 1e8 ? +(n / 1e8).toFixed(n >= 1e9 ? 1 : 2) + "억 주" : Math.round(n / 1e4).toLocaleString("ko-KR") + "만 주");
+// 상장 전 주주가 일정 기간 못 파는 주식이 풀리는 날. 숫자는 모두 "최대" 물량(풀린다고 다 파는 건 아님).
+// 출처: 각 회사 SEC 최종 투자설명서(424B4) 일정표. date가 null이면 실적 발표일에 따라 정해져 아직 미정.
+export const LOCKUPS = {
+  SPCX: {
+    total: 13.581e9, totalLabel: "전체 주식", ipo: "2026-06-12 상장, 공모가 $135",
+    sources: [{ name: "SEC 투자설명서", url: "https://sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm" }, { name: "Orbit Economics 일정 정리", url: "https://orbiteconomics.com/spacex-lockup-schedule/" }],
+    events: [
+      { date: "2026-08-06", shares: 911.5e6, who: "2분기 실적 이틀 뒤, 180일 그룹 20%" },
+      { date: "2026-08-20", shares: 319.0e6, who: "70일째, 180일 그룹 7%" },
+      { date: "2026-09-09", shares: 319.0e6, who: "90일째, 7%" },
+      { date: "2026-09-10", shares: 59.1e6, who: "계열사 보유분" },
+      { date: "2026-09-24", shares: 328.4e6, who: "105일째, 7%" },
+      { date: "2026-10-09", shares: 328.4e6, who: "120일째, 7%" },
+      { date: "2026-10-22", shares: 1.3e9, who: "3분기 실적 이틀 뒤, 28%" },
+      { date: "2026-10-26", shares: 328.4e6, who: "135일째(10-24 토요일), 7%" },
+      { date: "2026-12-08", shares: 797.6e6, who: "180일 락업 종료, 남은 물량 전부" },
+      { date: null, cond: "4분기 실적 발표 이틀 뒤", shares: 351.9e6, who: "장기 락업 그룹 20% (머스크 제외)" },
+      { date: "2027-03-18", shares: 176.0e6, who: "280일째, 장기 그룹 10% (장 마감 후, 첫 거래 3-19)" },
+      { date: null, cond: "2027년 1분기 실적 발표 이틀 뒤", shares: 351.9e6, who: "장기 그룹 20%" },
+      { date: "2027-05-17", shares: 176.0e6, who: "340일째, 장기 그룹 10%" },
+      { date: "2027-06-14", shares: 351.9e6, who: "366일째(6-12 토요일), 장기 그룹 20%" },
+      { date: "2027-06-14", shares: 6.4e9, who: "일론 머스크 보유 전량 (6-12 장 마감 후 해제)", big: true },
+      { date: null, cond: "2027년 2분기 실적 발표 이틀 뒤", shares: 351.9e6, who: "장기 그룹 나머지" },
+    ],
+  },
+  ANT: {
+    ipoShares: 0.984e9, totalLabel: "공모 주식", ipo: "2026-11-19 상장, 공모가 $83 · 락업 대상 약 155억 주",
+    sources: [{ name: "SEC 투자설명서", url: "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" }, { name: "Perpys 일정 정리", url: "https://perpys.com/ipo/anthropic/lock-up" }],
+    events: [
+      { date: "2026-11-19", shares: 315e6, who: "상장일, 임원·직원 보유분 10%" },
+      { date: "2026-12-15", shares: 303e6, who: "27일째, 일부 주주 (A주 1.74억 + N주 1.29억)" },
+      { date: "2027-01-05", shares: 303e6, who: "48일째" },
+      { date: "2027-01-19", shares: 353e6, who: "62일째" },
+      { date: "2027-02-02", shares: 353e6, who: "76일째" },
+      { date: null, cond: "2026년 연간 실적 발표 이틀 뒤 (연간 보고서 마감 2027-03-31)", shares: 1.7e9, who: "직원 35% 추가 + 대주주 일부", big: true },
+      { date: null, cond: "연간 실적 발표 뒤 13·27·41·55·69일째 (5번)", shares: 480e6, who: "회당 최대 4.8억 주" },
+      { date: null, cond: "2027년 1분기 실적 이틀 뒤 또는 2027-05-17 중 빠른 날", shares: 3.0e9, who: "180일 락업 종료, 공동창업자 최대 29% 포함", big: true },
+      { date: null, cond: "그 뒤 34·48·62·76일째 (4번)", shares: 447e6, who: "회당 최대 4.47억 주" },
+      { date: null, cond: "2027년 2분기 실적 발표 뒤", shares: 558e6, who: "대주주 일부, 이후 회당 5.02억 주씩 추가" },
+      { date: null, cond: "2027년 3분기 실적 발표 또는 2027-11-18 중 빠른 날", shares: 1.9e9, who: "공동창업자·0.5% 이상 대주주 전량 해제", big: true },
+    ],
+  },
+};
+
 export const GLOBAL_NEWS = [
   { q: 'Fed interest rate stocks', lang: 'en' }, { q: 'tariffs trade war markets', lang: 'en' },
   { q: 'geopolitical tensions stock market', lang: 'en' }, { q: 'chip export controls China', lang: 'en' },
@@ -452,6 +498,18 @@ export function explainMove({ st, rows, ind, rets, globalNews, headlines }) {
   if (streak >= 3) out.reasons.push({ kind: '흐름', text: `${streak}거래일 연속 ${word}이에요`, w: 0.6 + streak * 0.1 });
   if (up && rows[i].open > rows[i - 1].high) out.reasons.push({ kind: '차트', text: '장이 열자마자 전날 최고가보다 높게 시작했어요(갭 상승)', w: 1 });
   if (!up && rows[i].open < rows[i - 1].low) out.reasons.push({ kind: '차트', text: '장이 열자마자 전날 최저가보다 낮게 시작했어요(갭 하락)', w: 1 });
+  // 락업 해제: 이 날 또는 직전 2일 안에 풀린 물량
+  const lk = LOCKUPS[st.symbol];
+  if (lk) {
+    const dd = new Date(D + "T00:00:00Z").getTime();
+    const near = lk.events.filter((e) => e.date && dd - new Date(e.date + "T00:00:00Z").getTime() >= 0 && dd - new Date(e.date + "T00:00:00Z").getTime() <= 3 * 86400000);
+    if (near.length) {
+      const sh = near.reduce((s, e) => s + e.shares, 0);
+      const txt = fmtShares(sh);
+      if (dir < 0) out.reasons.push({ kind: "락업 해제", text: `${near[0].date.slice(5).replace("-", "월 ")}일 락업이 풀려 최대 ${txt}가 팔 수 있는 물량이 됐어요(매물 부담)`, w: 1.7 });
+      else out.reasons.push({ kind: "락업 해제", text: `${near[0].date.slice(5).replace("-", "월 ")}일 최대 ${txt} 락업이 풀렸는데도 사려는 힘이 더 컸어요`, w: 1.0 });
+    }
+  }
   // ③ 뉴스: 최근 2일, 같은 방향 뉴스
   const recent = (h) => Date.now() - h.time < 48 * 3600000;
   const sameDir = (h) => Math.sign(h.score) === dir;
@@ -572,6 +630,7 @@ export async function analyzeOne(st, marketCache, globalNews, saved = null) {
       confidence: m5.confidence, model: { testAcc: m5.testAcc, ruleAcc: m5.ruleAcc, usedAcc: m5.usedAcc, baseline: m5.baseline, reason: m5.reason } },
     backtest: { d1: backtest(ind, 1, 250, mf), d5: backtest(ind, 5, 250, mf) },
     headlines: top, chart, rows: undefined,
+    lockup: LOCKUPS[st.symbol] || null,
     move: explainMove({ st, rows, ind, rets: { ...rets, ...(st.market ? { [st.market]: mret } : {}) }, globalNews, headlines: top }),
     _rows: rows,
     model: { h1: slim(b1), h5: slim(b5) },

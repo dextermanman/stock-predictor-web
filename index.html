@@ -232,6 +232,24 @@
   .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 4px 0; font-size: 13px; color: var(--label2); align-items: center; }
   .chips a { text-decoration: none; }
   @media (max-width: 600px) { .reason { grid-template-columns: 1fr auto; gap: 2px 10px; } .reason .kind { grid-column: 1 / -1; font-size: 12px; } .report .sum { font-size: 16px; } }
+  /* 락업 */
+  .lk-next { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; background: var(--fill2); border-radius: 16px; padding: 16px 18px; margin: 12px 0 6px; }
+  .lk-d { font-size: 34px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: var(--orange); }
+  .lk-d small { display: block; font-size: 12px; font-weight: 500; color: var(--label2); letter-spacing: 0; margin-top: 4px; }
+  .lk-next .t { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
+  .lk-bar { height: 8px; border-radius: 99px; background: var(--fill2); overflow: hidden; margin: 14px 0 6px; }
+  .lk-bar > div { height: 100%; background: var(--orange); border-radius: 99px; }
+  .lk-ev { display: grid; grid-template-columns: 118px 1fr auto; gap: 12px; align-items: baseline; padding: 11px 0; border-bottom: .5px solid var(--sep); font-size: 14px; }
+  .lk-ev:last-of-type { border-bottom: 0; }
+  .lk-ev.past { color: var(--label2); }
+  .lk-ev .sh { text-align: right; font-weight: 600; white-space: nowrap; }
+  .lk-ev .sh small { display: block; font-weight: 400; font-size: 12px; color: var(--label2); }
+  .lk-ev .w { font-size: 12px; color: var(--label2); margin-top: 2px; }
+  .lk-ev.big .sh { color: var(--orange); }
+  .lk-src { font-size: 12px; color: var(--label3); margin-top: 12px; }
+  .lk-src a { color: var(--label2); }
+  .pill.lk { background: rgba(255,159,10,.16); color: var(--orange); height: 20px; font-size: 11px; padding: 0 7px; vertical-align: 1px; }
+  @media (max-width: 600px) { .lk-ev { grid-template-columns: 1fr auto; gap: 2px 10px; } .lk-ev .dt { grid-column: 1 / -1; font-size: 12px; color: var(--label2); } }
   .foot { font-size: 12px; line-height: 1.6; color: var(--label3); margin: 40px 4px 0; max-width: 720px; }
   .foot b { color: var(--up); font-weight: 600; }
   .loading { padding: 120px 20px; text-align: center; color: var(--label2); }
@@ -336,7 +354,7 @@ function seg(id, items, value) {
 function row(s) {
   if (s.error) return `<div class="rowl"><div><div class="r-name">${esc(s.name)}</div><div class="r-sub err">불러오기 실패</div></div></div>`;
   return `<a class="rowl" href="#/${s.id}">
-    <div><div class="r-name">${esc(s.short || s.name)}</div>
+    <div><div class="r-name">${esc(s.short || s.name)}${lockPill(s)}</div>
       <div class="r-sub"><span class="r-sym">${esc(s.kind === 'ETF' ? 'ETF' : s.symbol)} · </span>다음 거래일 <span class="r-call ${cls(s.call)}">${s.call} ${s.call === '하락' ? 100 - s.probUp : s.probUp}%</span></div></div>
     ${spark(s)}
     <div class="r-right"><div class="r-price num">${money(s.price, s)}</div><button class="chg ${sgn(s.changePct)}" data-chg>${chgText(s)}</button></div>
@@ -352,6 +370,52 @@ function worldCard(d) {
       <div class="muted small" style="text-align:right;margin-top:6px">자세히 보기 <span class="chev">›</span></div></div>
   </a>`;
 }
+// ---------- 락업(보호예수) 해제 ----------
+const fmtSh = (n) => (n >= 1e8 ? +(n / 1e8).toFixed(n >= 1e9 ? 1 : 2) + "억 주" : Math.round(n / 1e4).toLocaleString("ko-KR") + "만 주");
+const dayStr = (tz) => new Date().toLocaleDateString("en-CA", { timeZone: tz || "America/New_York" });
+const dDay = (date, tz) => Math.round((new Date(date + "T00:00:00Z") - new Date(dayStr(tz) + "T00:00:00Z")) / 86400000);
+function lockInfo(s) {
+  const L = s.lockup; if (!L) return null;
+  const t = dayStr(s.exchangeTz);
+  const past = L.events.filter((e) => e.date && e.date < t), today = L.events.filter((e) => e.date === t);
+  const nextDated = L.events.filter((e) => e.date && e.date > t).sort((a, b) => a.date.localeCompare(b.date))[0];
+  const undated = L.events.filter((e) => !e.date);
+  return { L, t, past, today, nextDated, undated, freed: past.reduce((a, e) => a + e.shares, 0), all: L.events.reduce((a, e) => a + e.shares, 0) };
+}
+const ofTotal = (L, n) => (L.total ? (n / L.total * 100).toFixed(1) + "% (전체 주식 대비)" : L.ipoShares ? Math.round(n / L.ipoShares * 100) + "% (공모 주식 대비)" : "");
+function lockPill(s) {
+  const k = lockInfo(s); if (!k) return "";
+  if (k.today.length) return ` <span class="pill lk">락업 오늘</span>`;
+  const n = k.nextDated && dDay(k.nextDated.date, s.exchangeTz);
+  return n != null && n <= 30 ? ` <span class="pill lk">락업 D-${n}</span>` : "";
+}
+const SHOW_PAST = {};
+function lockupCard(s) {
+  const k = lockInfo(s); if (!k) return "";
+  const { L } = k;
+  const dayChg = (date) => { const i = s.chart.findIndex((r) => r.date === date); return i > 0 ? (s.chart[i].close / s.chart[i - 1].close - 1) * 100 : null; };
+  const nx = k.today[0] || k.nextDated;
+  const firstUndated = k.undated[0];
+  const ev = (e, past) => { const ch = past ? dayChg(e.date) : null; return `<div class="lk-ev${past ? " past" : ""}${e.big ? " big" : ""}">
+    <span class="dt num">${e.date ? e.date.replaceAll("-", ".") : "날짜 미정"}</span>
+    <span>${e.date ? "" : `<b style="font-weight:600">${esc(e.cond)}</b>`}<div class="w">${esc(e.who)}${ch != null ? ` · 그날 주가 <span class="${sgn(ch)}">${plus(ch.toFixed(1))}%</span>` : ""}</div></span>
+    <span class="sh num">${fmtSh(e.shares)}<small>${ofTotal(L, e.shares).split(" ")[0]}</small></span></div>`; };
+  const upcoming = L.events.filter((e) => !e.date || e.date >= k.t);
+  return `<div class="sec" id="lockup">락업 해제 일정 <small>${esc(L.ipo)}</small></div>
+  <div class="card">
+    <p class="lead" style="margin:0">상장 전 주주가 정해진 날까지 못 파는 주식이에요. 풀리는 날엔 팔 수 있는 물량이 늘어 주가에 부담이 될 수 있어요. 숫자는 최대치이고, 풀린다고 다 파는 건 아니에요.</p>
+    ${nx ? `<div class="lk-next"><div class="lk-d num">${k.today.length ? "오늘" : "D-" + dDay(nx.date, s.exchangeTz)}<small>${nx.date.replaceAll("-", ".")}</small></div>
+      <div><div class="t">${k.today.length ? "오늘" : "다음"} 최대 ${fmtSh(k.today.length ? k.today.reduce((a, e) => a + e.shares, 0) : nx.shares)} 해제</div><div class="muted small">${esc(nx.who)} · ${ofTotal(L, nx.shares)}</div></div></div>` : ""}
+    ${firstUndated ? `<div class="muted small" style="margin:8px 2px 0">날짜가 아직 안 정해진 다음 해제도 있어요. <b style="color:var(--label);font-weight:600">${esc(firstUndated.cond)}</b> 최대 ${fmtSh(firstUndated.shares)}. 실적 발표일이 정해지면 날짜가 확정돼요.</div>` : ""}
+    <div class="lk-bar"><div style="width:${(k.freed / k.all * 100).toFixed(1)}%"></div></div>
+    <div class="muted tiny num">일정표 물량 ${fmtSh(k.all)} 중 ${fmtSh(k.freed)} 해제됨 (${Math.round(k.freed / k.all * 100)}%)</div>
+    <div style="margin-top:12px">${upcoming.map((e) => ev(e, false)).join("")}</div>
+    ${k.past.length ? `<button class="more-btn" data-past="${s.id}">${SHOW_PAST[s.id] ? "지난 해제 접기" : `지난 해제 ${k.past.length}번 보기`}</button>
+      ${SHOW_PAST[s.id] ? `<div>${k.past.slice().reverse().map((e) => ev(e, true)).join("")}</div>` : ""}` : ""}
+    <div class="lk-src">출처: ${L.sources.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join(", ")}. 실적 발표일에 따라 바뀌는 일정은 회사 공시를 확인하세요.</div>
+  </div>`;
+}
+
 // ---------- 왜 올랐나 / 내렸나 보고서 ----------
 const STR = { 큼: 3, 보통: 2, 작음: 1 };
 const strDots = (s, dir) => `<span class="str ${dir > 0 ? "up" : "down"}" title="영향 ${s}">${[1, 2, 3].map((k) => `<i class="${k <= STR[s] ? "on" : ""}"></i>`).join("")}</span>`;
@@ -364,6 +428,7 @@ function reportCard(s) {
     <p class="sum">${esc(m.summary)}</p>
     ${m.reasons.length ? `<div class="rs">${m.reasons.map((r) => `<div class="reason"><span class="kind">${esc(r.kind)}</span><span>${esc(r.text)}${r.top ? `<span class="top">“${esc(r.top)}”</span>` : ""}</span>${strDots(r.strength, m.dir)}</div>`).join("")}</div>` : ""}
     ${m.news.length ? `<div style="margin-top:6px">${newsList(m.news.map((n) => ({ ...n, score: m.dir })), "mv-" + s.id)}</div>` : ""}
+    ${(() => { const k = lockInfo(s); if (!k) return ""; const nx = k.nextDated; return `<div class="reason" style="border-top:.5px solid var(--sep)"><span class="kind">다음 락업</span><span>${nx ? `${nx.date.replaceAll("-", ".")} (D-${dDay(nx.date, s.exchangeTz)}) 최대 ${fmtSh(nx.shares)}` : "정해진 날짜 없음"}${k.undated[0] ? `<span class="top">날짜 미정: ${esc(k.undated[0].cond)} 최대 ${fmtSh(k.undated[0].shares)}</span>` : ""}</span><a class="chev" href="#/${s.id}/lockup" style="text-decoration:none">›</a></div>`; })()}
     <p class="faint tiny" style="margin:10px 0 0">해외 시장, 차트, 뉴스에서 같은 방향의 근거를 찾아 영향이 큰 순서로 정리한 자동 보고서예요. 원인을 단정하진 못해요.</p>
   </div>`;
 }
@@ -532,6 +597,7 @@ function detailView(s, d) {
         <p class="faint tiny" style="margin:10px 0 0">다음 거래일 종가가 나오면 자동으로 채점해요. 관망은 채점에서 빠져요.</p>
       </div>
     </div>
+    ${lockupCard(s)}
     <div class="sec">뉴스 <small>호재 ${nUp} · 악재 ${nDn}</small></div>
     <div class="card">${newsList(s.headlines, s.id)}</div>`;
 }
@@ -572,9 +638,10 @@ function render(keepScroll, quiet) {
   lastRoute = route;
   if (!keepScroll) window.scrollTo(0, 0);
   wire(st);
-  if (!keepScroll && sub === 'report') { const r = $('#report'); if (r) window.scrollTo(0, r.getBoundingClientRect().top + scrollY - 64); }
+  if (!keepScroll && (sub === 'report' || sub === 'lockup')) { const r = $('#' + sub); if (r) window.scrollTo(0, r.getBoundingClientRect().top + scrollY - 64); }
 }
 function wire(st) {
+  document.querySelectorAll('[data-past]').forEach((b) => b.addEventListener('click', () => { SHOW_PAST[b.dataset.past] = !SHOW_PAST[b.dataset.past]; render(true, true); }));
   document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => copyReport(b.dataset.copy)));
   document.querySelectorAll('[data-chg]').forEach((b) => b.addEventListener('click', toggleChg));
   document.querySelectorAll('[data-more]').forEach((b) => b.addEventListener('click', () => { SHOW_NEWS[b.dataset.more] = !SHOW_NEWS[b.dataset.more]; render(true, true); }));
