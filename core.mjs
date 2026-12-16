@@ -175,7 +175,7 @@ const NEG = {
 // 거시/국제 표현 (먼저 검사하고 지움: 'rate cut'의 cut이 악재로 잡히지 않게)
 const MACRO_POS = ['금리 인하', '금리인하', '인하 기대', 'rate cut', 'rate cuts', '휴전', 'ceasefire', '타결', 'trade deal', '무역 합의', '관세 유예', '관세 인하',
   '규제 완화', '완화', 'eases', 'easing', 'stimulus', '부양책', 'soft landing', '연착륙', '외국인 순매수', '물가 둔화', 'inflation cools', 'cooler inflation'];
-const MACRO_NEG = ['금리 인상', '금리인상', 'rate hike', 'rate hikes', '전쟁', 'war', '공습', 'strike on', 'missile', '미사일', '긴장', 'tensions', '제재', 'sanctions',
+const MACRO_NEG = ['strong sell', 'downgrades', '금리 인상', '금리인상', 'rate hike', 'rate hikes', '전쟁', 'war', '공습', 'strike on', 'missile', '미사일', '긴장', 'tensions', '제재', 'sanctions',
   '침체', 'recession', '셧다운', 'shutdown', '관세 부과', '관세 폭탄', 'new tariffs', '수출 규제', '수출 통제', 'export controls', 'export ban', '인플레이션 우려', 'hot inflation',
   '외국인 순매도', '외국인 매도', '디폴트', 'default', '위기', 'crisis', '봉쇄', 'blockade', 'invasion', '침공', '쇼크'];
 
@@ -397,6 +397,85 @@ export async function collectNews(queries, limit) {
   return out.slice(0, limit);
 }
 
+// ---------------- 오늘 왜 올랐나/내렸나 보고서 ----------------
+// 가격이 움직인 날(마지막 거래일)을 기준으로 ①해외 시장 ②차트 사건 ③뉴스 에서 같은 방향의 근거를 찾아 세기 순으로 정리
+const ASIA = new Set(['^N225', '000001.SS']);
+const MKT_LABEL = { '^SOX': '미국 반도체지수', '^IXIC': '나스닥', 'NQ=F': '나스닥100 선물', '^GSPC': 'S&P500', '^VIX': '공포지수(VIX)', 'EWY': '한국 ETF(EWY)',
+  'KRW=X': '원달러 환율', '^N225': '일본 닛케이', '000001.SS': '상해 지수', 'DX-Y.NYB': '달러인덱스', '^TNX': '미국 10년 금리', 'VRT': '버티브', 'GEV': 'GE버노바', 'BE': '블룸에너지' };
+const pctS = (r) => (r > 0 ? '+' : '') + (r * 100).toFixed(2) + '%';
+
+export function explainMove({ st, rows, ind, rets, globalNews, headlines }) {
+  const i = rows.length - 1; if (i < 1) return null;
+  const D = rows[i].date, chg = rows[i].close / rows[i - 1].close - 1;
+  const dir = chg > 0.003 ? 1 : chg < -0.003 ? -1 : 0;
+  const word = dir > 0 ? '상승' : dir < 0 ? '하락' : '보합';
+  const out = { date: D, changePct: +(chg * 100).toFixed(2), dir, word, reasons: [], news: [], summary: '' };
+  if (!dir) { out.summary = `${st.name}은(는) ${D} ${pctS(chg)}로 거의 움직이지 않았어요.`; return out; }
+  const kr = /\.KS$/.test(st.symbol);
+  // ① 해외 시장: 이 종목 거래 시간 전에(또는 같은 시간에) 끝난 장의 등락
+  const syms = new Map();
+  for (const g of st.ext) syms.set(g.sym, { sign: g.sign, scale: g.scale });
+  if (st.market && !syms.has(st.market)) syms.set(st.market, { sign: 1, scale: 0.015 });
+  for (const [sym, g] of syms) {
+    const m = rets[sym]; if (!m) continue;
+    const prevSession = kr && !ASIA.has(sym) && !/=X$/.test(sym); // 한국 종목에겐 간밤 미국장
+    const ds = Object.keys(m).filter((d) => (prevSession ? d < D : d <= D)).sort();
+    const d = ds.at(-1); if (!d) continue;
+    const r = m[d], z = (g.sign * r) / g.scale; // 주가에 미치는 방향과 세기
+    if (Math.sign(z) !== dir || Math.abs(z) < 0.35) continue;
+    const name = MKT_LABEL[sym] || sym;
+    const when = prevSession ? '간밤 ' : '';
+    const tail = g.sign < 0 ? (sym === '^VIX' ? (r < 0 ? '불안이 줄면서 사는 사람이 늘었어요' : '불안이 커지면서 파는 사람이 늘었어요')
+      : sym === 'KRW=X' ? (r < 0 ? '원화가 강해져 외국인 돈이 들어오기 좋았어요' : '원화가 약해져 외국인 돈이 빠지기 쉬웠어요')
+      : (r < 0 ? '내려서 오히려 호재였어요' : '올라서 부담이 됐어요')) : (sym === 'KRW=X' ? (r > 0 ? '원화가 약해져 달러로 된 자산 값이 원화로 더 커졌어요' : '원화가 강해져 달러로 된 자산 값이 원화로 줄었어요') : dir > 0 ? '같이 끌어올렸어요' : '같이 끌어내렸어요');
+    out.reasons.push({ kind: '해외 시장', text: `${when}${name} ${pctS(r)}, ${tail}`, w: Math.min(3, Math.abs(z)) * 1.1 });
+  }
+  // ② 차트 사건
+  const c = ind.c, v = ind.v, up = dir > 0;
+  const vavg = ind.vma20[i - 1] ?? ind.vma20[i];
+  const vr = vavg ? v[i] / vavg : 1;
+  if (vr >= 1.5) out.reasons.push({ kind: '거래량', text: `거래량이 평소의 ${vr.toFixed(1)}배, ${up ? '사려는 돈이 몰렸어요' : '팔려는 물량이 쏟아졌어요'}`, w: Math.min(2.5, vr - 0.5) });
+  const ma = ind.ma20;
+  if (ma[i] != null && ma[i - 1] != null) {
+    if (up && c[i - 1] < ma[i - 1] && c[i] > ma[i]) out.reasons.push({ kind: '차트', text: '20일 평균선을 아래에서 위로 뚫었어요(추세 반전 신호)', w: 1.4 });
+    if (!up && c[i - 1] > ma[i - 1] && c[i] < ma[i]) out.reasons.push({ kind: '차트', text: '20일 평균선 아래로 내려왔어요(추세 약화 신호)', w: 1.4 });
+  }
+  const r1 = ind.rsi[i - 1];
+  if (r1 != null && up && r1 < 35) out.reasons.push({ kind: '차트', text: `전날까지 너무 많이 떨어진 상태(RSI ${r1.toFixed(0)})라 되오르는 힘이 있었어요`, w: 1.3 });
+  if (r1 != null && !up && r1 > 65) out.reasons.push({ kind: '차트', text: `전날까지 많이 오른 상태(RSI ${r1.toFixed(0)})라 차익을 챙기는 매물이 나왔어요`, w: 1.3 });
+  if (ind.bbL[i - 1] != null && up && c[i - 1] <= ind.bbL[i - 1] * 1.01) out.reasons.push({ kind: '차트', text: '볼린저밴드 아래쪽 끝에서 튕겨 올랐어요', w: 1 });
+  if (ind.bbU[i - 1] != null && !up && c[i - 1] >= ind.bbU[i - 1] * 0.99) out.reasons.push({ kind: '차트', text: '볼린저밴드 위쪽 끝에서 되밀렸어요', w: 1 });
+  const win = c.slice(Math.max(0, i - 20), i);
+  if (win.length >= 10 && up && c[i] > Math.max(...win)) out.reasons.push({ kind: '차트', text: '최근 20거래일 중 가장 높은 가격을 뚫었어요(신고가 돌파)', w: 1.2 });
+  if (win.length >= 10 && !up && c[i] < Math.min(...win)) out.reasons.push({ kind: '차트', text: '최근 20거래일 중 가장 낮은 가격까지 내려갔어요', w: 1.2 });
+  let streak = 0; for (let k = i; k > 0 && Math.sign(c[k] - c[k - 1]) === dir; k--) streak++;
+  if (streak >= 3) out.reasons.push({ kind: '흐름', text: `${streak}거래일 연속 ${word}이에요`, w: 0.6 + streak * 0.1 });
+  if (up && rows[i].open > rows[i - 1].high) out.reasons.push({ kind: '차트', text: '장이 열자마자 전날 최고가보다 높게 시작했어요(갭 상승)', w: 1 });
+  if (!up && rows[i].open < rows[i - 1].low) out.reasons.push({ kind: '차트', text: '장이 열자마자 전날 최저가보다 낮게 시작했어요(갭 하락)', w: 1 });
+  // ③ 뉴스: 최근 2일, 같은 방향 뉴스
+  const recent = (h) => Date.now() - h.time < 48 * 3600000;
+  const sameDir = (h) => Math.sign(h.score) === dir;
+  out.news = headlines.filter((h) => recent(h) && sameDir(h)).slice(0, 4).map(({ title, link, source, time, hits }) => ({ title, link, source, time, hits }));
+  const gl = (globalNews?.headlines || []).filter((h) => recent(h) && sameDir(h));
+  const opp = headlines.filter((h) => recent(h) && h.score && !sameDir(h)).length;
+  if (out.news.length) {
+    const kw = [...new Set(out.news.flatMap((h) => h.hits.filter((x) => x[0] === (dir > 0 ? '+' : '-')).map((x) => x.slice(1))))].slice(0, 4);
+    out.reasons.push({ kind: '뉴스', text: `${dir > 0 ? '호재' : '악재'} 뉴스가 ${out.news.length}건 나왔어요${kw.length ? ` (${kw.join(', ')})` : ''}${opp ? `. 반대 뉴스도 ${opp}건 있었어요` : ''}`, w: 0.8 + out.news.length * 0.35, top: out.news[0].title });
+  }
+  if (gl.length >= 3) out.reasons.push({ kind: '국제 정세', text: `국제 정세 뉴스도 ${dir > 0 ? '호재' : '악재'} 쪽이 ${gl.length}건 있었어요`, w: Math.min(0.9, 0.5 + gl.length * 0.03), top: gl[0].title });
+  out.reasons.sort((a, b) => b.w - a.w);
+  out.reasons = out.reasons.slice(0, 5).map(({ w, ...r }) => ({ ...r, strength: w >= 2 ? '큼' : w >= 1.2 ? '보통' : '작음' }));
+  // 한 문단 요약
+  const r = out.reasons;
+  const last = st.name.charCodeAt(st.name.length - 1);
+  const josa = last >= 0xac00 && last <= 0xd7a3 && (last - 0xac00) % 28 ? "은" : "는";
+  const head = `${st.name}${josa} ${+D.slice(5, 7)}월 ${+D.slice(8)}일 ${pctS(chg)} ${word}했어요.`;
+  if (!r.length) out.summary = `${head} 뚜렷한 이유는 못 찾았어요. 해외 시장이나 뉴스와 상관없는 사고파는 물량 영향일 수 있어요.`;
+  const ida = (w) => { const k = w.charCodeAt(w.length - 1); return k >= 0xac00 && k <= 0xd7a3 && (k - 0xac00) % 28 ? "이에요" : "예요"; };
+  if (r.length) out.summary = `${head} 가장 큰 이유는 ${r[0].kind}${ida(r[0].kind)}. ${r[0].text}.${r[1] ? ` 또 ${r[1].text}.` : ""}${out.news[0] ? ` 대표 뉴스는 “${out.news[0].title}”예요.` : ""}`;
+  return out;
+}
+
 // saved: 서버(깃허브)에서 미리 학습한 모델. 있으면 무거운 학습을 건너뛰고 최신 가격으로 점수만 다시 계산
 export async function analyzeOne(st, marketCache, globalNews, saved = null) {
   const { rows, meta } = await fetchPrices(st.symbol);
@@ -493,6 +572,7 @@ export async function analyzeOne(st, marketCache, globalNews, saved = null) {
       confidence: m5.confidence, model: { testAcc: m5.testAcc, ruleAcc: m5.ruleAcc, usedAcc: m5.usedAcc, baseline: m5.baseline, reason: m5.reason } },
     backtest: { d1: backtest(ind, 1, 250, mf), d5: backtest(ind, 5, 250, mf) },
     headlines: top, chart, rows: undefined,
+    move: explainMove({ st, rows, ind, rets: { ...rets, ...(st.market ? { [st.market]: mret } : {}) }, globalNews, headlines: top }),
     _rows: rows,
     model: { h1: slim(b1), h5: slim(b5) },
   };

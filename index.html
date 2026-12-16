@@ -215,6 +215,23 @@
   .ind { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 11px 0; border-bottom: .5px solid var(--sep); font-size: 14px; }
   .ind:last-child { border-bottom: 0; }
 
+  /* 등락 이유 보고서 */
+  .report .sum { font-size: 17px; line-height: 1.55; letter-spacing: -0.015em; margin: 6px 0 0; }
+  .report .rs { margin-top: 14px; }
+  .reason { display: grid; grid-template-columns: 92px 1fr auto; gap: 12px; align-items: baseline; padding: 10px 0; border-top: .5px solid var(--sep); font-size: 14px; }
+  .reason .kind { color: var(--label2); font-size: 13px; }
+  .reason .top { display: block; color: var(--label2); font-size: 12px; margin-top: 2px; }
+  .str { display: inline-flex; gap: 3px; }
+  .str i { width: 6px; height: 6px; border-radius: 50%; background: var(--fill); }
+  .str.up i.on { background: var(--up); } .str.down i.on { background: var(--down); }
+  .rep-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .copy { border: 0; background: var(--fill2); border-radius: 99px; height: 28px; padding: 0 12px; font-size: 13px; cursor: pointer; color: var(--label); }
+  .copy:hover { background: var(--fill); }
+  .movers .rowl { grid-template-columns: minmax(0, 1fr) auto; }
+  .movers .why1 { font-size: 14px; color: var(--label2); margin-top: 3px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 4px 0; font-size: 13px; color: var(--label2); align-items: center; }
+  .chips a { text-decoration: none; }
+  @media (max-width: 600px) { .reason { grid-template-columns: 76px 1fr auto; gap: 10px; } .report .sum { font-size: 16px; } }
   .foot { font-size: 12px; line-height: 1.6; color: var(--label3); margin: 40px 4px 0; max-width: 720px; }
   .foot b { color: var(--up); font-weight: 600; }
   .loading { padding: 120px 20px; text-align: center; color: var(--label2); }
@@ -335,11 +352,44 @@ function worldCard(d) {
       <div class="muted small" style="text-align:right;margin-top:6px">자세히 보기 <span class="chev">›</span></div></div>
   </a>`;
 }
+// ---------- 왜 올랐나 / 내렸나 보고서 ----------
+const STR = { 큼: 3, 보통: 2, 작음: 1 };
+const strDots = (s, dir) => `<span class="str ${dir > 0 ? "up" : "down"}" title="영향 ${s}">${[1, 2, 3].map((k) => `<i class="${k <= STR[s] ? "on" : ""}"></i>`).join("")}</span>`;
+function reportCard(s) {
+  const m = s.move; if (!m) return "";
+  const title = m.dir > 0 ? "왜 올랐을까" : m.dir < 0 ? "왜 내렸을까" : "오늘의 움직임";
+  return `<div class="card report" id="report">
+    <div class="rep-head"><h2>${title} <span class="muted" style="font-weight:400;font-size:14px">${+m.date.slice(5, 7)}월 ${+m.date.slice(8)}일 · <span class="${sgn(m.changePct)}">${plus(m.changePct.toFixed(2))}%</span></span></h2>
+      <button class="copy" data-copy="${esc(s.id)}">요약 복사</button></div>
+    <p class="sum">${esc(m.summary)}</p>
+    ${m.reasons.length ? `<div class="rs">${m.reasons.map((r) => `<div class="reason"><span class="kind">${esc(r.kind)}</span><span>${esc(r.text)}${r.top ? `<span class="top">“${esc(r.top)}”</span>` : ""}</span>${strDots(r.strength, m.dir)}</div>`).join("")}</div>` : ""}
+    ${m.news.length ? `<div style="margin-top:6px">${newsList(m.news.map((n) => ({ ...n, score: m.dir })), "mv-" + s.id)}</div>` : ""}
+    <p class="faint tiny" style="margin:10px 0 0">해외 시장, 차트, 뉴스에서 같은 방향의 근거를 찾아 영향이 큰 순서로 정리한 자동 보고서예요. 원인을 단정하진 못해요.</p>
+  </div>`;
+}
+function moversCard(d) {
+  const ok = d.stocks.filter((s) => s.move && !s.error);
+  const ups = ok.filter((s) => s.move.dir > 0).sort((a, b) => b.move.changePct - a.move.changePct);
+  const downs = ok.filter((s) => s.move.dir < 0).sort((a, b) => a.move.changePct - b.move.changePct);
+  return `<div class="sec">왜 올랐을까 <small>오른 종목 ${ups.length}개</small></div>
+    ${ups.length ? `<div class="list movers">${ups.map((s) => `<a class="rowl" href="#/${s.id}/report">
+      <div><div class="r-name">${esc(s.short || s.name)} <span class="up num" style="font-size:15px">${plus(s.move.changePct.toFixed(2))}%</span></div>
+      <div class="why1">${esc(s.move.reasons[0] ? s.move.reasons[0].text : "뚜렷한 이유를 못 찾았어요")}</div></div><span class="chev">›</span></a>`).join("")}</div>`
+      : `<div class="card muted">오늘은 오른 종목이 없어요.</div>`}
+    ${downs.length ? `<div class="chips">내린 종목 ${downs.map((s) => `<a class="pill down" href="#/${s.id}/report">${esc(s.short || s.name)} ${plus(s.move.changePct.toFixed(2))}%</a>`).join("")}</div>` : ""}`;
+}
+function copyReport(id) {
+  const s = DATA.stocks.find((x) => x.id === id); if (!s?.move) return;
+  const m = s.move;
+  const txt = [`[${s.name}] ${m.date} ${plus(m.changePct.toFixed(2))}% ${m.word}`, m.summary, ...m.reasons.map((r) => `- ${r.kind}: ${r.text}`), ...m.news.map((n) => `· ${n.title} (${n.source})`)].join("\n");
+  navigator.clipboard?.writeText(txt).then(() => { const b = document.querySelector(`[data-copy="${id}"]`); if (b) { b.textContent = "복사했어요"; setTimeout(() => { b.textContent = "요약 복사"; }, 1600); } });
+}
 function summaryView(d) {
   const sections = GROUPS.filter((g) => FILTER === 'all' || FILTER === g.key)
     .map((g) => ({ ...g, items: d.stocks.filter((s) => g.groups.includes(s.group)) })).filter((g) => g.items.length);
   return `<div class="hero"><h1>뱁새 주가 예보</h1><div class="date">${today()}</div>${stampHTML()}</div>
     ${worldCard(d)}
+    ${moversCard(d)}
     <div class="sec" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">관심 종목
       ${seg('filter', [['all', '전체'], ['kr', '한국'], ['us', '미국'], ['cm', '원자재']], FILTER)}</div>
     ${sections.map((g, k) => `${FILTER === 'all' ? `<div class="muted small" style="margin:${k ? 22 : 4}px 20px 8px">${g.name}</div>` : ''}<div class="list">${g.items.map(row).join('')}</div>`).join('')}`;
@@ -449,6 +499,8 @@ function detailView(s, d) {
       <div class="d-meta">${s.asOf ? when(s.asOf) + ' 기준' : s.date + ' 기준'} ${marketStatus(s)}</div>
       ${stampHTML()}
     </div>
+    ${reportCard(s)}
+    <div class="gap"></div>
     ${bigChart(s)}
     <div class="gap"></div>
     <div class="grid2">
@@ -507,7 +559,7 @@ function globalView(d) {
 let lastRoute = null, RING_ANIM = true;
 function render(keepScroll, quiet) {
   if (!DATA) return;
-  const id = location.hash.replace(/^#\/?/, '');
+  const [id, sub] = location.hash.replace(/^#\/?/, '').split('/');
   const st = DATA.stocks.find((s) => s.id === id);
   const route = id === 'global' ? 'global' : st ? 'stock' : 'home';
   const view = $('#view');
@@ -520,8 +572,10 @@ function render(keepScroll, quiet) {
   lastRoute = route;
   if (!keepScroll) window.scrollTo(0, 0);
   wire(st);
+  if (!keepScroll && sub === 'report') { const r = $('#report'); if (r) window.scrollTo(0, r.getBoundingClientRect().top + scrollY - 64); }
 }
 function wire(st) {
+  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => copyReport(b.dataset.copy)));
   document.querySelectorAll('[data-chg]').forEach((b) => b.addEventListener('click', toggleChg));
   document.querySelectorAll('[data-more]').forEach((b) => b.addEventListener('click', () => { SHOW_NEWS[b.dataset.more] = !SHOW_NEWS[b.dataset.more]; render(true, true); }));
   const segs = { filter: (v) => { FILTER = v; lsSet('filter', v); }, range: (v) => { RANGE = +v; lsSet('range', v); }, mode: (v) => { MODE = v; lsSet('mode', v); } };
