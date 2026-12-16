@@ -289,27 +289,62 @@ function globalView(d) {
 }
 
 // ---------- 라우팅 ----------
-function render() {
+function render(keepScroll) {
   if (!DATA) return;
   const id = location.hash.replace(/^#\/?/, '');
   const st = DATA.stocks.find((s) => s.id === id);
   $('#view').innerHTML = id === 'global' ? globalView(DATA) : st ? detailView(st, DATA) : summaryView(DATA);
   document.title = (st ? st.name + ' · ' : id === 'global' ? '국제 정세 · ' : '') + '뱁새 주가 예보';
-  window.scrollTo(0, 0);
+  if (!keepScroll) window.scrollTo(0, 0);
+}
+// 실시간 중계 서버 (구글 앱스 스크립트): 브라우저가 직접 못 부르는 야후 시세·구글 뉴스를 대신 받아 줌
+const LIVE_PROXY = 'https://script.google.com/macros/s/AKfycbyDrdWCjVzbo4ePZMh1JAra86fApu1b-hueQ85dIA88dODFlp68HlfKjYGd72_FM3VM/exec';
+async function fetchBatch(urls) {
+  const r = await fetch(LIVE_PROXY, { method: 'POST', body: JSON.stringify({ urls }), signal: AbortSignal.timeout(25000) });
+  if (!r.ok) throw new Error('중계 서버 ' + r.status);
+  return (await r.json()).data || {};
+}
+let loadSeq = 0, LIVE_ERR = null;
+function footer() {
+  const liveMsg = SOURCE === 'api' ? '내 컴퓨터에서 실행 중이에요. 새로고침을 누르면 바로 다시 분석해요.'
+    : '새로고침할 때마다 지금 시세·뉴스·해외 지표로 차트와 정세를 바로 다시 분석해요. (종목별 학습 모델은 한 시간마다 갱신)';
+  $('#foot').innerHTML = `차트 + 종목 뉴스 + 국제 정세 + 해외 시장 지표를 합친 예측이에요. "신뢰도"는 학습에 쓰지 않은 최근 120거래일 시험 성적 기준이에요. 참고용이며 투자 판단의 근거로 쓰기엔 부족해요.<br>
+    ${liveMsg}${LIVE_ERR ? ` <b>실시간 불러오기 실패(${esc(LIVE_ERR)}), 마지막 자동 분석을 보여주는 중이에요.</b>` : ''}${inKorea ? '' : ` 시간은 지금 계신 곳(${esc(myTz)}) 기준이에요.`}`;
 }
 async function load(refresh) {
+  const seq = ++loadSeq;
   $('#refresh').disabled = true; $('#stamp').textContent = '불러오는 중...'; $('#brand').classList.add('loading');
   try {
     let r = null;
     if (SOURCE !== 'static') { try { r = await fetch('/api/predict' + (refresh ? '?refresh=1' : '')); if (!r.ok) r = null; else SOURCE = 'api'; } catch { r = null; } }
     if (!r) { r = await fetch('data.json?t=' + Date.now()); SOURCE = 'static'; }
-    DATA = await r.json();
-    $('#stamp').textContent = '분석 ' + when(new Date(DATA.generatedAt).getTime());
-    $('#foot').innerHTML = `차트 + 종목 뉴스 + 국제 정세 + 해외 시장 지표를 합친 예측이에요. "신뢰도"는 학습에 쓰지 않은 최근 120거래일 시험 성적 기준이에요. 참고용이며 투자 판단의 근거로 쓰기엔 부족해요.<br>
-      ${SOURCE === 'static' ? '웹 버전은 1시간마다 자동으로 다시 분석해요.' : '내 컴퓨터에서 실행 중이에요. 새로고침을 누르면 바로 다시 분석해요.'}${inKorea ? '' : ` 시간은 지금 계신 곳(${esc(myTz)}) 기준이에요.`}`;
-    render();
+    const base = await r.json();
+    if (seq !== loadSeq) return;
+    LIVE_ERR = null;
+    if (SOURCE === 'api') {
+      DATA = base; $('#stamp').textContent = '분석 ' + when(new Date(DATA.generatedAt).getTime()); footer(); render();
+    } else {
+      // 1) 마지막 자동 분석을 먼저 보여주고  2) 지금 시세·뉴스로 다시 계산해 바꿈
+      if (!DATA) { DATA = base; footer(); render(); }
+      $('#stamp').textContent = '실시간 시세·뉴스 분석 중...';
+      try {
+        const [{ liveAnalyze }, hist] = await Promise.all([
+          import('./live.mjs?v=' + (base.generatedAt || '')),
+          fetch('hist.json?t=' + Date.now()).then((x) => { if (!x.ok) throw new Error('과거 시세 파일 없음'); return x.json(); }),
+        ]);
+        const live = await liveAnalyze({ base, hist: hist.hist, fetchBatch });
+        if (seq !== loadSeq) return;
+        DATA = live;
+        $('#stamp').textContent = '실시간 ' + when(Date.now());
+      } catch (e) {
+        if (seq !== loadSeq) return;
+        LIVE_ERR = e.message || String(e); DATA = base;
+        $('#stamp').textContent = '분석 ' + when(new Date(DATA.generatedAt).getTime());
+      }
+      footer(); render(true);
+    }
   } catch (e) { $('#view').innerHTML = `<div class="loading err">불러오기 실패: ${esc(e.message)}</div>`; }
-  $('#refresh').disabled = false; $('#brand').classList.remove('loading');
+  if (seq === loadSeq) { $('#refresh').disabled = false; $('#brand').classList.remove('loading'); }
 }
 // 다크/라이트 모드: 처음엔 기기 설정을 따르고, 누르면 바꿔서 기억
 const themeBtn = $('#theme');

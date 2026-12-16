@@ -1,0 +1,522 @@
+// 주가 예측 핵심 계산 (브라우저와 Node 둘 다에서 돌아감, 의존성 없음)
+// 데이터 받는 방법(IO)만 바꿔 끼우면 웹 화면에서도 실시간으로 같은 분석을 함.
+const UA = { 'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131 Safari/537.36' };
+
+export const STOCKS = [
+  { id: 'hynix', name: 'SK하이닉스', symbol: '000660.KS', currency: 'KRW', market: '^SOX', marketName: '美 반도체지수(SOX)', leadMarket: true, group: 'kr', kind: '주식',
+    ext: [
+      { sym: '^SOX', name: '美 반도체지수', scale: 0.025, sign: 1, max: 30, lead: 'same' },
+      { sym: '^IXIC', name: '나스닥', scale: 0.02, sign: 1, max: 15, lead: 'same' },
+      { sym: '^VIX', name: '공포지수(VIX)', scale: 0.10, sign: -1, max: 15, lead: 'same' },
+      { sym: 'EWY', name: '한국 ETF(美장)', scale: 0.02, sign: 1, max: 10, lead: 'same' },
+      { sym: 'KRW=X', name: '원달러 환율', scale: 0.008, sign: -1, max: 10, lead: 'same' },
+    ],
+    news: [{ q: 'SK하이닉스', lang: 'ko' }, { q: '"SK Hynix"', lang: 'en' }] },
+  { id: 'samsung', name: '삼성전자', symbol: '005930.KS', currency: 'KRW', market: '^SOX', marketName: '美 반도체지수(SOX)', leadMarket: true, group: 'kr', kind: '주식',
+    ext: [
+      { sym: '^SOX', name: '美 반도체지수', scale: 0.025, sign: 1, max: 30, lead: 'same' },
+      { sym: '^IXIC', name: '나스닥', scale: 0.02, sign: 1, max: 15, lead: 'same' },
+      { sym: '^VIX', name: '공포지수(VIX)', scale: 0.10, sign: -1, max: 15, lead: 'same' },
+      { sym: 'EWY', name: '한국 ETF(美장)', scale: 0.02, sign: 1, max: 10, lead: 'same' },
+      { sym: 'KRW=X', name: '원달러 환율', scale: 0.008, sign: -1, max: 10, lead: 'same' },
+    ],
+    news: [{ q: '삼성전자 주가', lang: 'ko' }, { q: '"Samsung Electronics" shares', lang: 'en' }] },
+  { id: 'spacex', name: '스페이스X', symbol: 'SPCX', currency: 'USD', group: 'us', kind: '주식', market: 'NQ=F', marketName: '나스닥100 선물',
+    ext: [
+      { sym: '^N225', name: '닛케이(아시아장)', scale: 0.015, sign: 1, max: 10, lead: 'next' },
+      { sym: '000001.SS', name: '상해(아시아장)', scale: 0.015, sign: 1, max: 10, lead: 'next' },
+      { sym: '^VIX', name: '공포지수(VIX)', scale: 0.10, sign: -1, max: 10, lead: 'same' },
+    ],
+    news: [{ q: 'SpaceX stock SPCX', lang: 'en' }, { q: '스페이스X 주가', lang: 'ko' }] },
+  { id: 'tesla', name: '테슬라', symbol: 'TSLA', currency: 'USD', group: 'us', kind: '주식', market: 'NQ=F', marketName: '나스닥100 선물',
+    ext: [
+      { sym: '^N225', name: '닛케이(아시아장)', scale: 0.015, sign: 1, max: 10, lead: 'next' },
+      { sym: '000001.SS', name: '상해(아시아장)', scale: 0.015, sign: 1, max: 10, lead: 'next' },
+      { sym: '^VIX', name: '공포지수(VIX)', scale: 0.10, sign: -1, max: 10, lead: 'same' },
+    ],
+    news: [{ q: 'Tesla stock', lang: 'en' }, { q: '테슬라 주가', lang: 'ko' }] },
+  { id: 'anthropic', name: '앤트로픽', symbol: 'ANT', currency: 'USD', group: 'us', kind: '주식', market: 'NQ=F', marketName: '나스닥100 선물',
+    ext: [
+      { sym: '^N225', name: '닛케이(아시아장)', scale: 0.015, sign: 1, max: 10, lead: 'next' },
+      { sym: '000001.SS', name: '상해(아시아장)', scale: 0.015, sign: 1, max: 10, lead: 'next' },
+      { sym: '^VIX', name: '공포지수(VIX)', scale: 0.10, sign: -1, max: 10, lead: 'same' },
+    ],
+    news: [{ q: 'Anthropic stock ANT', lang: 'en' }, { q: '앤트로픽 주가', lang: 'ko' }] },
+  { id: 'tigerai', name: 'TIGER 글로벌AI전력인프라', short: 'TIGER AI전력', symbol: '491010.KS', currency: 'KRW', group: 'kretf', kind: 'ETF', leadMarket: true,
+    market: '^IXIC', marketName: '나스닥',
+    ext: [
+      { sym: 'VRT', name: '버티브(美장)', scale: 0.04, sign: 1, max: 20, lead: 'same' },
+      { sym: 'GEV', name: 'GE버노바(美장)', scale: 0.03, sign: 1, max: 15, lead: 'same' },
+      { sym: 'BE', name: '블룸에너지(美장)', scale: 0.06, sign: 1, max: 15, lead: 'same' },
+      { sym: '^IXIC', name: '나스닥', scale: 0.02, sign: 1, max: 15, lead: 'same' },
+      { sym: 'KRW=X', name: '원달러 환율', scale: 0.008, sign: 1, max: 10, lead: 'same' },
+    ],
+    news: [{ q: 'TIGER 글로벌AI전력인프라', lang: 'ko' }, { q: 'AI 전력 인프라 버티브 블룸에너지', lang: 'ko' }, { q: 'Vertiv Bloom Energy GE Vernova stocks', lang: 'en' }] },
+  { id: 'gold', name: '금', symbol: 'GC=F', currency: 'USD', unit: '온스', group: 'cmdty', kind: '원자재', market: null, marketName: null,
+    ext: [
+      { sym: 'DX-Y.NYB', name: '달러인덱스', scale: 0.006, sign: -1, max: 15, lead: 'same' },
+      { sym: '^TNX', name: '美 10년 금리', scale: 0.03, sign: -1, max: 15, lead: 'same' },
+      { sym: '^VIX', name: '공포지수(VIX)', scale: 0.10, sign: 1, max: 10, lead: 'same' },
+      { sym: '^GSPC', name: 'S&P500', scale: 0.015, sign: 1, max: 10, lead: 'same' },
+    ],
+    news: [{ q: 'gold price', lang: 'en' }, { q: '금값', lang: 'ko' }] },
+  { id: 'silver', name: '은', symbol: 'SI=F', currency: 'USD', unit: '온스', group: 'cmdty', kind: '원자재', market: null, marketName: null,
+    ext: [
+      { sym: 'DX-Y.NYB', name: '달러인덱스', scale: 0.006, sign: -1, max: 15, lead: 'same' },
+      { sym: '^TNX', name: '美 10년 금리', scale: 0.03, sign: -1, max: 15, lead: 'same' },
+      { sym: '^VIX', name: '공포지수(VIX)', scale: 0.10, sign: 1, max: 10, lead: 'same' },
+      { sym: '^GSPC', name: 'S&P500', scale: 0.015, sign: 1, max: 10, lead: 'same' },
+    ],
+    news: [{ q: 'silver price', lang: 'en' }, { q: '은값', lang: 'ko' }] },
+];
+
+// 국제 정세 뉴스 (모든 종목 공통)
+export const GLOBAL_NEWS = [
+  { q: 'Fed interest rate stocks', lang: 'en' }, { q: 'tariffs trade war markets', lang: 'en' },
+  { q: 'geopolitical tensions stock market', lang: 'en' }, { q: 'chip export controls China', lang: 'en' },
+  { q: '뉴욕증시', lang: 'ko' }, { q: '코스피 외국인', lang: 'ko' }, { q: '반도체 수출 규제', lang: 'ko' }, { q: '관세 증시', lang: 'ko' },
+];
+const GLOBAL_NEWS_WEIGHT = 0.3; // 뉴스 점수 = 종목뉴스 70% + 국제정세 30%
+
+// 종합 점수 가중치 (합 1)
+const W = { tech: 0.55, news: 0.30, market: 0.15 };
+
+// ---------------- 데이터 수집 ----------------
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function getJSON(url) {
+  // 야후는 짧은 시간에 몰리면 429를 주므로 호스트를 바꿔가며 재시도
+  let last;
+  for (let k = 0; k < 4; k++) {
+    const u = k % 2 ? url.replace('query1.', 'query2.') : url;
+    const r = await fetch(u, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+    if (r.ok) return r.json();
+    last = r.status; await sleep(800 * (k + 1));
+  }
+  throw new Error(`가격 서버 응답 ${last}`);
+}
+
+// 데이터 받는 방법. 기본은 직접 인터넷(Node). 웹 화면은 여기를 바꿔 끼움(중계 서버 + 저장된 과거 시세).
+export const IO = { prices: null, text: null };
+export const chartUrl = (symbol, range) => `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=${range}&interval=1d`;
+export const newsUrl = ({ q, lang }) => `https://news.google.com/rss/search?q=${encodeURIComponent(q + ' when:4d')}&${lang === 'ko' ? 'hl=ko&gl=KR&ceid=KR:ko' : 'hl=en-US&gl=US&ceid=US:en'}`;
+
+export async function fetchPrices(symbol, range = '2y') {
+  if (IO.prices) return IO.prices(symbol, range);
+  return parseChart(await getJSON(chartUrl(symbol, range)), symbol);
+}
+
+export function parseChart(j, symbol) {
+  const res = j?.chart?.result?.[0];
+  if (!res) throw new Error('가격 데이터 없음: ' + symbol);
+  const q = res.indicators.quote[0];
+  const rows = [];
+  res.timestamp.forEach((t, i) => {
+    if (q.close[i] == null) return;
+    rows.push({
+      date: new Date((t + res.meta.gmtoffset) * 1000).toISOString().slice(0, 10),
+      open: q.open[i], high: q.high[i], low: q.low[i], close: q.close[i], volume: q.volume[i] || 0,
+    });
+  });
+  // 같은 날짜 중복 제거(장중 데이터가 마지막에 붙는 경우)
+  const dedup = [];
+  for (const r of rows) {
+    if (dedup.length && dedup[dedup.length - 1].date === r.date) dedup[dedup.length - 1] = r; else dedup.push(r);
+  }
+  // 야후가 마지막 거래일 막대의 종가를 비워 보내는 경우가 있음 → 현재가(meta)로 채움 (장중엔 실시간 가격)
+  const m = res.meta;
+  if (m.regularMarketPrice != null && m.regularMarketTime) {
+    const md = new Date((m.regularMarketTime + m.gmtoffset) * 1000).toISOString().slice(0, 10);
+    const last = dedup.at(-1);
+    const p = m.regularMarketPrice;
+    if (last && last.date === md) {
+      last.close = p;
+      if (m.regularMarketDayHigh != null) last.high = Math.max(last.high ?? p, m.regularMarketDayHigh, p);
+      if (m.regularMarketDayLow != null) last.low = Math.min(last.low ?? p, m.regularMarketDayLow, p);
+    } else if (!last || last.date < md) {
+      dedup.push({ date: md, open: p, high: m.regularMarketDayHigh ?? p, low: m.regularMarketDayLow ?? p, close: p, volume: m.regularMarketVolume || 0 });
+    }
+  }
+  return { rows: dedup, meta: res.meta };
+}
+
+const decode = (s) => s.replace(/<!\[CDATA\[|\]\]>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+  .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n)).trim();
+
+export async function fetchNews({ q, lang }) {
+  const url = newsUrl({ q, lang });
+  const xml = IO.text ? await IO.text(url) : await (await fetch(url, { headers: UA })).text();
+  const items = [];
+  for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+    const b = m[1];
+    const get = (tag) => decode((b.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`)) || [])[1] || '');
+    let title = get('title');
+    const source = get('source');
+    if (source && title.endsWith(' - ' + source)) title = title.slice(0, -(source.length + 3));
+    items.push({ title, link: get('link'), source, time: new Date(get('pubDate')).getTime() || 0, lang });
+  }
+  return items;
+}
+
+// ---------------- 뉴스 호재/악재 판단 (키워드 사전) ----------------
+const POS = {
+  ko: ['상승', '급등', '강세', '반등', '신고가', '최고가', '사상 최대', '사상최대', '최대 실적', '호실적', '어닝 서프라이즈', '흑자', '수주', '공급 계약', '계약 체결',
+    '상향', '매수', '순매수', '돌파', '랠리', '호재', '수혜', '승인', '성공', '기대감', '훈풍', '껑충', '불기둥', '회복', '개선', '증가', '확대', '목표가 올', '질주', '최고치'],
+  en: ['surge', 'soar', 'jump', 'rally', 'beat', 'beats', 'upgrade', 'record', 'gain', 'gains', 'rise', 'rises', 'bullish', 'outperform', 'buy rating', 'approval',
+    'approved', 'success', 'wins', 'win ', 'contract', 'climb', 'climbs', 'boost', 'strong', 'raises', 'raised', 'tops', 'higher', 'rebound', 'all-time high', 'upside'],
+};
+const NEG = {
+  ko: ['하락', '급락', '약세', '폭락', '신저가', '적자', '하향', '매도', '순매도', '우려', '리스크', '감소', '부진', '악재', '쇼크', '손실', '둔화', '경고', '소송',
+    '리콜', '조사', '제재', '관세', '실패', '폭발', '지연', '쪼그라', '공포', '차익실현', '털썩', '뚝', '추락', '먹구름', '최저', '파업', '목표가 내', '고점 논란', '거품', '버블', '보복', '위태'],
+  en: ['plunge', 'plunges', 'fall', 'falls', 'drop', 'drops', 'slump', 'miss', 'misses', 'downgrade', 'cut', 'cuts', 'loss', 'bearish', 'sell rating', 'recall', 'probe',
+    'lawsuit', 'delay', 'crash', 'fear', 'fears', 'concern', 'warning', 'tariff', 'explosion', 'tumble', 'tumbles', 'sink', 'sinks', 'slide', 'slides', 'lower', 'weak',
+    'investigation', 'bubble', 'retaliation', 'risks', 'risk ', 'stall', 'stalls', 'escalate', 'curbs', 'selloff', 'sell-off', 'lockup', 'lock-up', 'decline', 'declines', 'down '],
+};
+
+// 거시/국제 표현 (먼저 검사하고 지움: 'rate cut'의 cut이 악재로 잡히지 않게)
+const MACRO_POS = ['금리 인하', '금리인하', '인하 기대', 'rate cut', 'rate cuts', '휴전', 'ceasefire', '타결', 'trade deal', '무역 합의', '관세 유예', '관세 인하',
+  '규제 완화', '완화', 'eases', 'easing', 'stimulus', '부양책', 'soft landing', '연착륙', '외국인 순매수', '물가 둔화', 'inflation cools', 'cooler inflation'];
+const MACRO_NEG = ['금리 인상', '금리인상', 'rate hike', 'rate hikes', '전쟁', 'war', '공습', 'strike on', 'missile', '미사일', '긴장', 'tensions', '제재', 'sanctions',
+  '침체', 'recession', '셧다운', 'shutdown', '관세 부과', '관세 폭탄', 'new tariffs', '수출 규제', '수출 통제', 'export controls', 'export ban', '인플레이션 우려', 'hot inflation',
+  '외국인 순매도', '외국인 매도', '디폴트', 'default', '위기', 'crisis', '봉쇄', 'blockade', 'invasion', '침공', '쇼크'];
+
+export function scoreHeadline(title, lang) {
+  let t = ' ' + title.toLowerCase() + ' ';
+  const hits = { pos: [], neg: [] };
+  for (const w of MACRO_POS) if (t.includes(w.toLowerCase())) { hits.pos.push(w); t = t.split(w.toLowerCase()).join(' '); }
+  for (const w of MACRO_NEG) if (t.includes(w.toLowerCase())) { hits.neg.push(w); t = t.split(w.toLowerCase()).join(' '); }
+  for (const w of POS[lang]) if (t.includes(w.toLowerCase())) hits.pos.push(w.trim());
+  for (const w of NEG[lang]) if (t.includes(w.toLowerCase())) hits.neg.push(w.trim());
+  const raw = hits.pos.length - hits.neg.length;
+  return { score: Math.max(-1, Math.min(1, raw / 2)), hits };
+}
+
+function newsScore(items) {
+  // 최근 뉴스일수록 가중치 큼 (반감기 36시간)
+  const now = Date.now();
+  let sum = 0, wsum = 0;
+  for (const it of items) {
+    const ageH = Math.max(0, (now - it.time) / 3600000);
+    const w = Math.pow(0.5, ageH / 36);
+    if (it.score !== 0) { sum += it.score * w; wsum += w; }
+    else wsum += w * 0.3; // 중립 뉴스는 살짝만 반영(점수를 0쪽으로 당김)
+  }
+  return wsum ? Math.max(-100, Math.min(100, (sum / wsum) * 100)) : 0;
+}
+
+// ---------------- 기술적 지표 ----------------
+const sma = (a, n) => a.map((_, i) => (i < n - 1 ? null : a.slice(i - n + 1, i + 1).reduce((s, x) => s + x, 0) / n));
+function ema(a, n) {
+  const k = 2 / (n + 1); const out = []; let prev = null;
+  a.forEach((x, i) => { prev = i === 0 ? x : x * k + prev * (1 - k); out.push(prev); });
+  return out;
+}
+function rsi(c, n = 14) {
+  const out = Array(c.length).fill(null); let g = 0, l = 0;
+  for (let i = 1; i < c.length; i++) {
+    const d = c[i] - c[i - 1];
+    const up = Math.max(d, 0), dn = Math.max(-d, 0);
+    if (i <= n) { g += up / n; l += dn / n; if (i === n) out[i] = 100 - 100 / (1 + g / (l || 1e-9)); }
+    else { g = (g * (n - 1) + up) / n; l = (l * (n - 1) + dn) / n; out[i] = 100 - 100 / (1 + g / (l || 1e-9)); }
+  }
+  return out;
+}
+function stdev(a, n) {
+  return a.map((_, i) => {
+    if (i < n - 1) return null;
+    const s = a.slice(i - n + 1, i + 1); const m = s.reduce((x, y) => x + y, 0) / n;
+    return Math.sqrt(s.reduce((x, y) => x + (y - m) ** 2, 0) / n);
+  });
+}
+
+export function indicators(rows) {
+  const c = rows.map((r) => r.close), v = rows.map((r) => r.volume);
+  const ma5 = sma(c, 5), ma20 = sma(c, 20), ma60 = sma(c, 60), sd20 = stdev(c, 20);
+  const e12 = ema(c, 12), e26 = ema(c, 26);
+  const macd = e12.map((x, i) => x - e26[i]);
+  const signal = ema(macd, 9);
+  const hist = macd.map((x, i) => x - signal[i]);
+  const r14 = rsi(c, 14), vma20 = sma(v, 20);
+  const bbU = ma20.map((m, i) => (m == null ? null : m + 2 * sd20[i]));
+  const bbL = ma20.map((m, i) => (m == null ? null : m - 2 * sd20[i]));
+  return { c, v, ma5, ma20, ma60, macd, signal, hist, rsi: r14, vma20, bbU, bbL };
+}
+
+const clamp = (x, a = -1, b = 1) => Math.max(a, Math.min(b, x));
+
+// i번째 날까지의 데이터만 보고 차트 점수(-100~100)와 근거를 만든다
+export function techScoreAt(ind, i, mkt = undefined) {
+  const { c, v, hist, rsi: r, vma20, bbU, bbL } = ind;
+  const parts = [];
+  // 상장한 지 얼마 안 된 종목: 20일선이 없으면 있는 날짜만큼의 평균으로 대신
+  const avgTo = (k, n) => { const a = c.slice(Math.max(0, k - n + 1), k + 1); return a.reduce((x, y) => x + y, 0) / a.length; };
+  const ma20 = (k) => ind.ma20[k] ?? avgTo(Math.max(0, k), 20);
+  const short = ind.ma20[i] == null;
+  // 1) 추세 (25점): 가격 vs 20일선, 20일선 vs 60일선, 20일선 기울기
+  const m20 = ma20(i), m20p = ma20(Math.max(0, i - 5));
+  const ma60i = ind.ma60[i] ?? m20;
+  const trend = ((c[i] > m20 ? 1 : -1) + (ind.ma60[i] == null ? 0 : m20 > ma60i ? 1 : -1) + (m20 > m20p ? 1 : -1)) / 3;
+  parts.push({ key: '추세(이동평균)', val: trend * 25, max: 25,
+    why: short ? `상장 ${c.length}거래일: 주가가 평균 ${c[i] > m20 ? '위' : '아래'}, 평균선 ${m20 > m20p ? '상승 중' : '하락 중'}`
+      : `${c[i] > m20 ? '주가가 20일선 위' : '주가가 20일선 아래'}, ${ind.ma60[i] == null ? '60일선 없음' : m20 > ma60i ? '20일선>60일선(정배열)' : '20일선<60일선(역배열)'}, 20일선 ${m20 > m20p ? '상승 중' : '하락 중'}` });
+  // 2) MACD (20점): 히스토그램 부호 + 방향
+  const m = i < 3 ? 0 : (hist[i] > 0 ? 0.5 : -0.5) + (hist[i] > hist[i - 1] ? 0.5 : -0.5);
+  parts.push({ key: 'MACD', val: m * 20, max: 20, why: `MACD ${hist[i] > 0 ? '시그널 위' : '시그널 아래'}, 힘이 ${hist[i] > hist[i - 1] ? '세지는 중' : '약해지는 중'}` });
+  // 3) RSI (20점): 30 이하 과매도=반등 기대, 70 이상 과매수=조정 주의
+  const ri = r[i] ?? 50;
+  const rs = ri < 30 ? 1 : ri > 70 ? -1 : (ri - 50) / 40;
+  parts.push({ key: 'RSI', val: rs * 20, max: 20, why: `RSI ${ri.toFixed(0)} (${ri < 30 ? '과매도, 반등 기대' : ri > 70 ? '과열, 조정 주의' : ri >= 50 ? '매수세 우위' : '매도세 우위'})` });
+  // 4) 볼린저밴드 (15점): 밴드 밖으로 튀면 되돌림
+  const pb = bbU[i] == null ? 0.5 : (c[i] - bbL[i]) / (bbU[i] - bbL[i] || 1);
+  const bs = pb < 0 ? 1 : pb > 1 ? -1 : pb < 0.15 ? 0.5 : pb > 0.85 ? -0.5 : 0;
+  parts.push({ key: '볼린저밴드', val: bs * 15, max: 15, why: `밴드 위치 ${(pb * 100).toFixed(0)}% (${pb < 0 ? '하단 이탈, 되돌림 기대' : pb > 1 ? '상단 돌파, 과열' : pb < 0.15 ? '하단 근처' : pb > 0.85 ? '상단 근처' : '중간'})` });
+  // 5) 5일 모멘텀 (10점)
+  const r5 = c[i] / c[Math.max(0, i - 5)] - 1;
+  parts.push({ key: '5일 흐름', val: clamp(r5 / 0.06) * 10, max: 10, why: `최근 5거래일 ${(r5 * 100).toFixed(1)}%` });
+  // 6) 거래량 (10점): 평소의 1.5배 이상이면 그날 방향에 힘 실림
+  const vavg = vma20[i] ?? v.slice(0, i + 1).reduce((x, y) => x + y, 0) / (i + 1);
+  const vr = vavg ? v[i] / vavg : 1;
+  const dayUp = c[i] >= c[Math.max(0, i - 1)];
+  const vs = vr > 1.5 ? (dayUp ? 1 : -1) : 0;
+  parts.push({ key: '거래량', val: vs * 10, max: 10, why: `평소 대비 ${vr.toFixed(1)}배${vr > 1.5 ? (dayUp ? ' (상승에 힘 실림)' : ' (하락에 힘 실림)') : ''}` });
+  // 7) 해외 시장 신호 (한국 종목: 간밤 미국장 / 미국 종목: 개장 전 아시아장, VIX)
+  if (Array.isArray(mkt)) for (const e of mkt) parts.push({ key: e.key, val: (e.v == null ? 0 : clamp(e.v)) * e.max, max: e.max, why: e.why, global: true });
+  const score = clamp(parts.reduce((s, p) => s + p.val, 0), -100, 100);
+  return { score, parts };
+}
+
+// 과거 데이터로 "차트 점수만" 썼을 때 적중률 (뉴스는 과거분을 못 구해서 제외)
+export function backtest(ind, horizon, lookback = 250, mf = () => undefined) {
+  const n = ind.c.length;
+  let hit = 0, total = 0, strongHit = 0, strongTotal = 0, upDays = 0;
+  for (let i = Math.max(65, n - 1 - horizon - lookback); i < n - horizon; i++) {
+    const { score } = techScoreAt(ind, i, mf(i));
+    const actual = ind.c[i + horizon] - ind.c[i];
+    if (actual > 0) upDays++;
+    if (Math.abs(score) < 5) continue;
+    const ok = Math.sign(score) === Math.sign(actual);
+    total++; if (ok) hit++;
+    if (Math.abs(score) >= 30) { strongTotal++; if (ok) strongHit++; }
+  }
+  const days = Math.min(lookback, n - horizon - 65);
+  return {
+    horizon, samples: total, hitRate: total ? hit / total : null,
+    strongSamples: strongTotal, strongHitRate: strongTotal ? strongHit / strongTotal : null,
+    baseUpRate: days > 0 ? upDays / days : null, // 그냥 '항상 상승'이라고 찍었을 때 맞는 비율 (비교 기준)
+  };
+}
+
+// ---------------- 종목별 학습 보정 (로지스틱 회귀) ----------------
+// 6개 차트 신호가 이 종목에서 실제로 얼마나 맞았는지 과거 데이터로 가중치를 배운다.
+// 최근 TEST일은 학습에 쓰지 않고 '시험지'로만 써서 정직한 적중률을 잰다.
+const TEST = 120, VAL = 120;
+// 해외 지표 조합 후보 (ext 배열의 인덱스). 검증 구간 성적으로 종목마다 하나 고름
+const CANDIDATES = {
+  kr: [[0], [0, 2], [0, 1], [0, 1, 2], [0, 2, 3], [0, 1, 2, 3, 4]],
+  us: [[], [0, 1], [2], [0, 1, 2]],
+  kretf: [[0], [0, 1], [0, 1, 2], [3], [0, 3], [0, 1, 2, 3], [0, 1, 2, 3, 4]],
+  cmdty: [[], [0], [0, 1], [0, 1, 2], [0, 1, 2, 3], [2], [0, 2]],
+};
+const sig = (z) => 1 / (1 + Math.exp(-z));
+function feats(ind, i, mf) { return techScoreAt(ind, i, mf(i)).parts.map((p) => p.val / p.max); }
+function fitLR(X, y, lambda = 2, iters = 1500, lr = 0.3) {
+  const d = X[0].length; const w = Array(d + 1).fill(0); const n = X.length;
+  for (let t = 0; t < iters; t++) {
+    const g = Array(d + 1).fill(0);
+    for (let k = 0; k < n; k++) {
+      const z = w[d] + X[k].reduce((s, x, j) => s + x * w[j], 0);
+      const e = sig(z) - y[k];
+      for (let j = 0; j < d; j++) g[j] += e * X[k][j];
+      g[d] += e;
+    }
+    for (let j = 0; j < d; j++) w[j] -= lr * (g[j] / n + (lambda / n) * w[j]);
+    w[d] -= lr * g[d] / n;
+  }
+  return w;
+}
+const predictLR = (w, x) => sig(w[x.length] + x.reduce((s, v, j) => s + v * w[j], 0));
+
+export function fitModel(ind, horizon, mf = () => undefined) {
+  const n = ind.c.length; const X = [], y = [], idx = [];
+  for (let i = 65; i < n - horizon; i++) { X.push(feats(ind, i, mf)); y.push(ind.c[i + horizon] > ind.c[i] ? 1 : 0); idx.push(i); }
+  if (X.length < TEST + VAL + 150) return { usable: false, confidence: '낮음', reason: `상장한 지 얼마 안 돼 학습 데이터 부족(${X.length}일), 기본 규칙 사용`, samples: X.length };
+  const cut = X.length - TEST;
+  // 조합 고르기용 검증 점수: 시험 구간 바로 앞 VAL일 (시험 구간은 절대 안 봄)
+  const vcut = cut - VAL;
+  const wVal = fitLR(X.slice(0, vcut), y.slice(0, vcut));
+  let vok = 0, vrule = 0;
+  for (let k = vcut; k < cut; k++) {
+    if ((predictLR(wVal, X[k]) > 0.5 ? 1 : 0) === y[k]) vok++;
+    if ((techScoreAt(ind, idx[k], mf(idx[k])).score > 0 ? 1 : 0) === y[k]) vrule++;
+  }
+  const valAcc = Math.max(vok, vrule) / VAL;
+  const wTrain = fitLR(X.slice(0, cut), y.slice(0, cut));
+  let ok = 0, ruleOk = 0;
+  for (let k = cut; k < X.length; k++) {
+    if ((predictLR(wTrain, X[k]) > 0.5 ? 1 : 0) === y[k]) ok++;
+    if ((techScoreAt(ind, idx[k], mf(idx[k])).score > 0 ? 1 : 0) === y[k]) ruleOk++;
+  }
+  const testUp = y.slice(cut).reduce((a, b) => a + b, 0) / TEST;
+  const testAcc = ok / TEST, ruleAcc = ruleOk / TEST;
+  const baseline = Math.max(testUp, 1 - testUp); // '항상 같은 쪽'으로 찍었을 때
+  const w = fitLR(X, y); // 실제 예측엔 전체 기간으로 다시 학습
+  const usable = testAcc > 0.5 && testAcc >= ruleAcc;
+  const usedAcc = usable ? testAcc : ruleAcc;
+  const edge = usedAcc - baseline;
+  return { usable, w, testAcc, ruleAcc, usedAcc, baseline, edge, valAcc, testUpRate: testUp, samples: X.length,
+    confidence: edge >= 0.05 ? '높음' : edge > 0 ? '보통' : '낮음',
+    reason: usable ? '이 종목 맞춤 학습 모델 사용' : '학습 모델이 기본 규칙보다 못해서 기본 규칙 사용' };
+}
+
+
+export function evaluateLog(log, priceMap) {
+  for (const e of log) {
+    if (e.result) continue;
+    const rows = priceMap[e.symbol]; if (!rows) continue;
+    const idx = rows.findIndex((r) => r.date === e.baseDate);
+    if (idx < 0 || idx + 1 >= rows.length) continue;
+    const next = rows[idx + 1];
+    const chg = next.close / e.basePrice - 1;
+    const actual = chg > 0.002 ? '상승' : chg < -0.002 ? '하락' : '보합';
+    e.result = { date: next.date, close: next.close, changePct: +(chg * 100).toFixed(2), actual,
+      hit: e.call === '관망' ? null : e.call === actual };
+  }
+  return log;
+}
+
+// ---------------- 메인 ----------------
+const label = (s) => (s >= 15 ? '상승' : s <= -15 ? '하락' : '관망');
+
+export async function collectNews(queries, limit) {
+  const lists = await Promise.all(queries.map((n) => fetchNews(n).catch(() => [])));
+  const seen = new Set(); const out = [];
+  for (const it of lists.flat().sort((a, b) => b.time - a.time)) {
+    const k = it.title.slice(0, 40); if (seen.has(k)) continue; seen.add(k);
+    const sc = scoreHeadline(it.title, it.lang);
+    out.push({ ...it, score: sc.score, hits: [...sc.hits.pos.map((w) => '+' + w), ...sc.hits.neg.map((w) => '-' + w)] });
+  }
+  return out.slice(0, limit);
+}
+
+// saved: 서버(깃허브)에서 미리 학습한 모델. 있으면 무거운 학습을 건너뛰고 최신 가격으로 점수만 다시 계산
+export async function analyzeOne(st, marketCache, globalNews, saved = null) {
+  const { rows, meta } = await fetchPrices(st.symbol);
+  const ind = indicators(rows);
+  const i = rows.length - 1;
+
+  // 해외 지표 (2년치, 같은 지수는 한 번만 받음)
+  const getM = (sym) => (marketCache[sym] ||= fetchPrices(sym, '2y').catch(() => null));
+  const rets = {}, lastDate = {};
+  const allExt = st.ext;
+  for (const g of allExt) {
+    const d = await getM(g.sym); rets[g.sym] = {};
+    if (d) { for (let k = 1; k < d.rows.length; k++) rets[g.sym][d.rows[k].date] = d.rows[k].close / d.rows[k - 1].close - 1; lastDate[g.sym] = d.rows.at(-1).date; }
+  }
+  const makeMf = (ext) => (k) => ext.map((g) => {
+    let d;
+    if (g.lead === 'same') d = rows[k].date;
+    else d = k + 1 < rows.length ? rows[k + 1].date : (lastDate[g.sym] > rows[k].date ? lastDate[g.sym] : null);
+    const r = d ? rets[g.sym][d] : null;
+    return { key: g.name, v: r == null ? null : (g.sign * r) / g.scale, max: g.max,
+      why: r == null ? (g.lead === 'next' ? '아시아장이 아직 안 끝나서 반영 전' : '해당 날짜 데이터 없음') : `${(r * 100).toFixed(2)}% (${d})${g.sign < 0 ? ' · 오르면 주가엔 악재로 작용' : ''}` };
+  });
+  const mk = st.market ? await getM(st.market) : null;
+  const mret = {};
+  if (mk) for (let k = 1; k < mk.rows.length; k++) mret[mk.rows[k].date] = mk.rows[k].close / mk.rows[k - 1].close - 1;
+  const mLast = mk?.rows.at(-1);
+
+  // 해외 지표 조합 후보마다 학습해 보고, 검증 구간 성적이 가장 좋은 조합을 씀
+  const cands = CANDIDATES[st.group].map((ix) => ix.map((j) => allExt[j]));
+  const pick = (h) => {
+    let best = null;
+    CANDIDATES[st.group].forEach((ix, ci) => {
+      const ext = cands[ci];
+      const mfC = makeMf(ext); const m = fitModel(ind, h, mfC);
+      const v = m.valAcc ?? -1;
+      if (!best || v > best.v + 0.004) best = { v, m, mf: mfC, ext, ix };
+    });
+    return best;
+  };
+  const useSaved = (s) => { const ext = s.ix.map((j) => allExt[j]); return { m: s.m, mf: makeMf(ext), ext, ix: s.ix }; };
+  const b1 = saved?.h1 ? useSaved(saved.h1) : pick(1), b5 = saved?.h5 ? useSaved(saved.h5) : pick(5);
+  const slim = (b) => { const { usable, w, testAcc, ruleAcc, usedAcc, baseline, edge, valAcc, samples, confidence, reason } = b.m; return { ix: b.ix, m: { usable, w, testAcc, ruleAcc, usedAcc, baseline, edge, valAcc, samples, confidence, reason } }; };
+  const mf = b1.mf, m1 = b1.m, m5 = b5.m;
+  const rule = techScoreAt(ind, i, mf(i));
+  const rule5 = techScoreAt(ind, i, b5.mf(i));
+  const globalsUsed = b1.ext.map((g) => g.name);
+  const globalsAll = allExt.map((g) => ({ name: g.name, used: globalsUsed.includes(g.name), ...mf(i).find((e) => e.key === g.name) || makeMf([g])(i)[0] }));
+  const x = rule.parts.map((p) => p.val / p.max);
+  const learned = (m, xx = x) => clamp((predictLR(m.w, xx) - 0.5) * 400, -100, 100);
+  const x5 = rule5.parts.map((p) => p.val / p.max);
+  const techScore = m1.usable ? learned(m1) : rule.score;
+  const tech = { score: techScore, ruleScore: rule.score, mode: m1.usable ? 'learned' : 'rule',
+    parts: rule.parts.map((pt, j) => ({ ...pt, weight: m1.usable ? +m1.w[j].toFixed(2) : null })) };
+
+  // 미국 종목: 나스닥 선물이 주가보다 '나중 날짜'에 움직였을 때만(=장 마감 후 새 정보) 반영
+  let market = { name: st.marketName, changePct: mLast ? +((mret[mLast.date] || 0) * 100).toFixed(2) : null, date: mLast?.date, used: false, score: 0 };
+  if (st.market && !st.leadMarket && mLast && mLast.date > rows[i].date) { market.used = true; market.score = clamp(mret[mLast.date] / 0.02) * 100; }
+  if (st.leadMarket) market.used = 'in-tech';
+
+  // 뉴스: 종목 뉴스 + 국제 정세
+  const top = await collectNews(st.news, 24);
+  const stockNews = newsScore(top);
+  const nScore = (1 - GLOBAL_NEWS_WEIGHT) * stockNews + GLOBAL_NEWS_WEIGHT * globalNews.score;
+
+  // 뉴스는 과거 검증을 못 하므로, 차트 모델이 검증상 잘 맞을수록 뉴스 비중을 줄임 (12%~35%)
+  const newsW = clamp(0.35 - (m1.edge ?? 0) * 1.5, 0.12, 0.35);
+  const final = market.used === true ? (1 - newsW - W.market) * tech.score + newsW * nScore + W.market * market.score
+    : (1 - newsW) * tech.score + newsW * nScore;
+  // 확률은 '과거 시험 성적'만큼만 자신 있게: 시험 적중률 65%면 최대 ±30%p, 검증 안 된 모델은 ±10%p
+  const spread = (m) => (m.usedAcc != null ? clamp((m.usedAcc - 0.5) * 250, 5, 30) : 10);
+  const probUp = Math.round(50 + (final / 100) * spread(m1));
+  const weekTech = m5.usable ? learned(m5, x5) : rule5.score;
+  const weekScore = 0.7 * weekTech + 0.3 * nScore;
+  // 1주 예측이 과거 시험에서 '찍기'보다 못했으면 방향을 말하지 않고 관망
+  const weekBad = m5.edge != null && m5.edge <= 0;
+
+  const chart = rows.slice(-130).map((r, k) => {
+    const j = rows.length - 130 + k;
+    return { ...r, ma20: ind.ma20[j], ma60: ind.ma60[j], bbU: ind.bbU[j], bbL: ind.bbL[j], rsi: ind.rsi[j], hist: ind.hist[j] };
+  });
+
+  return {
+    ...st, news: undefined,
+    price: rows[i].close, prevClose: rows[i - 1].close, date: rows[i].date,
+    changePct: +((rows[i].close / rows[i - 1].close - 1) * 100).toFixed(2),
+    marketState: meta.marketState || null,
+    asOf: meta.regularMarketTime ? meta.regularMarketTime * 1000 : null, exchangeTz: meta.exchangeTimezoneName,
+    tradingPeriod: meta.currentTradingPeriod?.regular ? { start: meta.currentTradingPeriod.regular.start * 1000, end: meta.currentTradingPeriod.regular.end * 1000 } : null,
+    tech: { ...tech, model: { testAcc: m1.testAcc, ruleAcc: m1.ruleAcc, usedAcc: m1.usedAcc, baseline: m1.baseline, reason: m1.reason, samples: m1.samples } },
+    confidence: m1.confidence, newsWeight: +newsW.toFixed(2), stockNewsScore: Math.round(stockNews), globals: { used: globalsUsed, all: globalsAll }, newsScore: Math.round(nScore), market,
+    final: Math.round(final), call: probUp >= 55 ? '상승' : probUp <= 45 ? '하락' : '관망', probUp,
+    week: { score: Math.round(weekScore), call: weekBad ? '관망' : ((q) => (q >= 55 ? '상승' : q <= 45 ? '하락' : '관망'))(Math.round(50 + (weekScore / 100) * spread(m5))), probUp: weekBad ? null : Math.round(50 + (weekScore / 100) * spread(m5)),
+      note: weekBad ? '1주 예측은 과거 시험에서 찍기보다 못해서 방향을 말하지 않아요' : null, mode: m5.usable ? 'learned' : 'rule',
+      confidence: m5.confidence, model: { testAcc: m5.testAcc, ruleAcc: m5.ruleAcc, usedAcc: m5.usedAcc, baseline: m5.baseline, reason: m5.reason } },
+    backtest: { d1: backtest(ind, 1, 250, mf), d5: backtest(ind, 5, 250, mf) },
+    headlines: top, chart, rows: undefined,
+    _rows: rows,
+    model: { h1: slim(b1), h5: slim(b5) },
+  };
+}
+
+
+// 전체 종목 분석 (국제 정세 뉴스 → 종목별). savedModels: { [symbol]: model } 이 있으면 학습 생략
+export async function analyzeAll(savedModels = {}, onProgress = null) {
+  const marketCache = {};
+  const gItems = await collectNews(GLOBAL_NEWS, 30);
+  const globalNews = { score: Math.round(newsScore(gItems)), headlines: gItems, weight: GLOBAL_NEWS_WEIGHT };
+  const results = [];
+  for (const s of STOCKS) {
+    results.push(await analyzeOne(s, marketCache, globalNews, savedModels[s.symbol]).catch((e) => ({ ...s, error: String(e.message || e) })));
+    onProgress?.(results.length, STOCKS.length);
+  }
+  return { globalNews, results, marketCache };
+}
+
+// 웹 화면이 미리 받아둘 시세·뉴스 주소 목록
+export function liveSymbols() {
+  const set = new Set();
+  for (const s of STOCKS) { set.add(s.symbol); for (const g of s.ext) set.add(g.sym); if (s.market) set.add(s.market); }
+  return [...set];
+}
+export function liveNewsQueries() { return [...GLOBAL_NEWS, ...STOCKS.flatMap((s) => s.news)]; }
+export { W as WEIGHTS };
