@@ -654,9 +654,9 @@
   "baseDate": "2026-12-17",
   "basePrice": 152.41,
   "call": "관망",
-  "final": 22,
+  "final": 20,
   "probUp": 52,
-  "madeAt": "2026-12-18T06:53:54.984Z"
+  "madeAt": "2026-12-18T07:10:46.204Z"
  },
  {
   "symbol": "TSLA",
@@ -664,9 +664,9 @@
   "baseDate": "2026-12-17",
   "basePrice": 376.03,
   "call": "상승",
-  "final": 28,
-  "probUp": 58,
-  "madeAt": "2026-12-18T06:53:54.984Z"
+  "final": 32,
+  "probUp": 60,
+  "madeAt": "2026-12-18T07:10:46.204Z"
  },
  {
   "symbol": "ANT",
@@ -674,19 +674,19 @@
   "baseDate": "2026-12-17",
   "basePrice": 137.5,
   "call": "관망",
-  "final": 11,
+  "final": 10,
   "probUp": 51,
-  "madeAt": "2026-12-18T06:53:54.984Z"
+  "madeAt": "2026-12-18T07:10:46.204Z"
  },
  {
   "symbol": "000660.KS",
   "name": "SK하이닉스",
   "baseDate": "2026-12-18",
   "basePrice": 1225000,
-  "call": "상승",
-  "final": 16,
-  "probUp": 55,
-  "madeAt": "2026-12-18T06:53:54.984Z"
+  "call": "관망",
+  "final": 14,
+  "probUp": 54,
+  "madeAt": "2026-12-18T07:10:46.204Z"
  },
  {
   "symbol": "005930.KS",
@@ -694,9 +694,9 @@
   "baseDate": "2026-12-18",
   "basePrice": 178100,
   "call": "관망",
-  "final": -5,
-  "probUp": 49,
-  "madeAt": "2026-12-18T06:53:54.984Z"
+  "final": -7,
+  "probUp": 48,
+  "madeAt": "2026-12-18T07:10:46.204Z"
  },
  {
   "symbol": "491010.KS",
@@ -704,28 +704,28 @@
   "baseDate": "2026-12-18",
   "basePrice": 18435,
   "call": "상승",
-  "final": 25,
+  "final": 24,
   "probUp": 57,
-  "madeAt": "2026-12-18T06:53:54.984Z"
+  "madeAt": "2026-12-18T07:10:46.204Z"
  },
  {
   "symbol": "GC=F",
   "name": "금",
   "baseDate": "2026-12-18",
-  "basePrice": 3692.7,
+  "basePrice": 3690.6,
   "call": "관망",
-  "final": -6,
+  "final": -10,
   "probUp": 50,
-  "madeAt": "2026-12-18T06:53:54.984Z"
+  "madeAt": "2026-12-18T07:10:46.204Z"
  },
  {
   "symbol": "SI=F",
   "name": "은",
   "baseDate": "2026-12-18",
-  "basePrice": 42.9,
+  "basePrice": 42.905,
   "call": "관망",
-  "final": -5,
+  "final": -8,
   "probUp": 50,
-  "madeAt": "2026-12-18T06:53:54.984Z"
+  "madeAt": "2026-12-18T07:10:46.204Z"
  }
 ]
