@@ -618,21 +618,21 @@
   "symbol": "GC=F",
   "name": "금",
   "baseDate": "2026-12-17",
-  "basePrice": 3721.8,
+  "basePrice": 3697.8,
   "call": "관망",
-  "final": 9,
-  "probUp": 51,
-  "madeAt": "2026-12-18T01:30:09.427Z"
+  "final": -5,
+  "probUp": 50,
+  "madeAt": "2026-12-18T02:53:41.624Z"
  },
  {
   "symbol": "SI=F",
   "name": "은",
   "baseDate": "2026-12-17",
-  "basePrice": 43.51,
+  "basePrice": 42.82,
   "call": "관망",
-  "final": -13,
+  "final": -18,
   "probUp": 48,
-  "madeAt": "2026-12-18T01:30:09.427Z"
+  "madeAt": "2026-12-18T02:53:41.624Z"
  },
  {
   "symbol": "SPCX",
@@ -640,9 +640,9 @@
   "baseDate": "2026-12-17",
   "basePrice": 152.41,
   "call": "관망",
-  "final": 26,
+  "final": 29,
   "probUp": 53,
-  "madeAt": "2026-12-18T01:30:09.427Z"
+  "madeAt": "2026-12-18T02:53:41.624Z"
  },
  {
   "symbol": "TSLA",
@@ -650,9 +650,9 @@
   "baseDate": "2026-12-17",
   "basePrice": 376.03,
   "call": "상승",
-  "final": 44,
-  "probUp": 63,
-  "madeAt": "2026-12-18T01:30:09.427Z"
+  "final": 37,
+  "probUp": 61,
+  "madeAt": "2026-12-18T02:53:41.624Z"
  },
  {
   "symbol": "ANT",
@@ -660,38 +660,38 @@
   "baseDate": "2026-12-17",
   "basePrice": 137.5,
   "call": "관망",
-  "final": 20,
+  "final": 22,
   "probUp": 52,
-  "madeAt": "2026-12-18T01:30:09.427Z"
+  "madeAt": "2026-12-18T02:53:41.624Z"
  },
  {
   "symbol": "000660.KS",
   "name": "SK하이닉스",
   "baseDate": "2026-12-18",
-  "basePrice": 1251000,
+  "basePrice": 1224000,
   "call": "상승",
-  "final": 21,
-  "probUp": 56,
-  "madeAt": "2026-12-18T01:30:09.427Z"
+  "final": 19,
+  "probUp": 55,
+  "madeAt": "2026-12-18T02:53:41.624Z"
  },
  {
   "symbol": "005930.KS",
   "name": "삼성전자",
   "baseDate": "2026-12-18",
-  "basePrice": 179300,
+  "basePrice": 178600,
   "call": "관망",
-  "final": 7,
-  "probUp": 52,
-  "madeAt": "2026-12-18T01:30:09.427Z"
+  "final": 2,
+  "probUp": 51,
+  "madeAt": "2026-12-18T02:53:41.624Z"
  },
  {
   "symbol": "491010.KS",
   "name": "TIGER 글로벌AI전력인프라",
   "baseDate": "2026-12-18",
-  "basePrice": 18575,
+  "basePrice": 18480,
   "call": "관망",
-  "final": -3,
+  "final": -4,
   "probUp": 49,
-  "madeAt": "2026-12-18T01:30:09.427Z"
+  "madeAt": "2026-12-18T02:53:41.624Z"
  }
 ]
