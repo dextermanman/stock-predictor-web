@@ -789,10 +789,10 @@
   "name": "스페이스X",
   "baseDate": "2026-12-18",
   "basePrice": 154,
-  "call": "관망",
+  "call": "상승",
   "final": 45,
-  "probUp": 54,
-  "madeAt": "2026-12-21T06:37:33.892Z"
+  "probUp": 55,
+  "madeAt": "2026-12-21T07:10:45.645Z"
  },
  {
   "symbol": "TSLA",
@@ -800,9 +800,9 @@
   "baseDate": "2026-12-18",
   "basePrice": 393.33,
   "call": "상승",
-  "final": 16,
+  "final": 18,
   "probUp": 55,
-  "madeAt": "2026-12-21T06:37:33.892Z"
+  "madeAt": "2026-12-21T07:10:45.645Z"
  },
  {
   "symbol": "ANT",
@@ -810,9 +810,9 @@
   "baseDate": "2026-12-18",
   "basePrice": 155.07,
   "call": "관망",
-  "final": 32,
+  "final": 33,
   "probUp": 53,
-  "madeAt": "2026-12-21T06:37:33.892Z"
+  "madeAt": "2026-12-21T07:10:45.645Z"
  },
  {
   "symbol": "GC=F",
@@ -840,48 +840,48 @@
   "baseDate": "2026-12-21",
   "basePrice": 1247000,
   "call": "상승",
-  "final": 36,
+  "final": 37,
   "probUp": 61,
-  "madeAt": "2026-12-21T06:37:33.892Z"
+  "madeAt": "2026-12-21T07:10:45.645Z"
  },
  {
   "symbol": "005930.KS",
   "name": "삼성전자",
   "baseDate": "2026-12-21",
-  "basePrice": 185900,
+  "basePrice": 185600,
   "call": "관망",
-  "final": -10,
-  "probUp": 47,
-  "madeAt": "2026-12-21T06:37:33.892Z"
+  "final": -8,
+  "probUp": 48,
+  "madeAt": "2026-12-21T07:10:45.645Z"
  },
  {
   "symbol": "491010.KS",
   "name": "TIGER 글로벌AI전력인프라",
   "baseDate": "2026-12-21",
-  "basePrice": 19280,
+  "basePrice": 19260,
   "call": "관망",
   "final": -8,
   "probUp": 48,
-  "madeAt": "2026-12-21T06:37:33.892Z"
+  "madeAt": "2026-12-21T07:10:45.645Z"
  },
  {
   "symbol": "GC=F",
   "name": "금",
   "baseDate": "2026-12-21",
-  "basePrice": 3674.3,
+  "basePrice": 3672.3,
   "call": "관망",
-  "final": -1,
-  "probUp": 50,
-  "madeAt": "2026-12-21T06:37:33.892Z"
+  "final": -3,
+  "probUp": 49,
+  "madeAt": "2026-12-21T07:10:45.645Z"
  },
  {
   "symbol": "SI=F",
   "name": "은",
   "baseDate": "2026-12-21",
-  "basePrice": 43.115,
+  "basePrice": 43.11,
   "call": "관망",
-  "final": -37,
+  "final": -40,
   "probUp": 48,
-  "madeAt": "2026-12-21T06:37:33.892Z"
+  "madeAt": "2026-12-21T07:10:45.645Z"
  }
 ]
