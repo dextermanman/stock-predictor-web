@@ -790,9 +790,9 @@
   "baseDate": "2026-12-18",
   "basePrice": 154,
   "call": "관망",
-  "final": 43,
+  "final": 45,
   "probUp": 54,
-  "madeAt": "2026-12-21T03:57:16.470Z"
+  "madeAt": "2026-12-21T05:17:21.616Z"
  },
  {
   "symbol": "TSLA",
@@ -800,9 +800,9 @@
   "baseDate": "2026-12-18",
   "basePrice": 393.33,
   "call": "상승",
-  "final": 18,
+  "final": 19,
   "probUp": 56,
-  "madeAt": "2026-12-21T03:57:16.470Z"
+  "madeAt": "2026-12-21T05:17:21.616Z"
  },
  {
   "symbol": "ANT",
@@ -810,9 +810,9 @@
   "baseDate": "2026-12-18",
   "basePrice": 155.07,
   "call": "관망",
-  "final": 36,
-  "probUp": 54,
-  "madeAt": "2026-12-21T03:57:16.470Z"
+  "final": 35,
+  "probUp": 53,
+  "madeAt": "2026-12-21T05:17:21.616Z"
  },
  {
   "symbol": "GC=F",
@@ -838,30 +838,50 @@
   "symbol": "000660.KS",
   "name": "SK하이닉스",
   "baseDate": "2026-12-21",
-  "basePrice": 1242000,
+  "basePrice": 1248000,
   "call": "상승",
-  "final": 33,
-  "probUp": 60,
-  "madeAt": "2026-12-21T03:57:16.470Z"
+  "final": 35,
+  "probUp": 61,
+  "madeAt": "2026-12-21T05:17:21.616Z"
  },
  {
   "symbol": "005930.KS",
   "name": "삼성전자",
   "baseDate": "2026-12-21",
-  "basePrice": 181900,
+  "basePrice": 184800,
   "call": "관망",
-  "final": -8,
+  "final": -10,
   "probUp": 47,
-  "madeAt": "2026-12-21T03:57:16.470Z"
+  "madeAt": "2026-12-21T05:17:21.616Z"
  },
  {
   "symbol": "491010.KS",
   "name": "TIGER 글로벌AI전력인프라",
   "baseDate": "2026-12-21",
-  "basePrice": 18910,
+  "basePrice": 18905,
   "call": "하락",
-  "final": -27,
-  "probUp": 42,
-  "madeAt": "2026-12-21T03:57:16.470Z"
+  "final": -15,
+  "probUp": 45,
+  "madeAt": "2026-12-21T05:17:21.616Z"
+ },
+ {
+  "symbol": "GC=F",
+  "name": "금",
+  "baseDate": "2026-12-21",
+  "basePrice": 3682.8,
+  "call": "관망",
+  "final": 1,
+  "probUp": 50,
+  "madeAt": "2026-12-21T05:17:21.616Z"
+ },
+ {
+  "symbol": "SI=F",
+  "name": "은",
+  "baseDate": "2026-12-21",
+  "basePrice": 43.5,
+  "call": "관망",
+  "final": -32,
+  "probUp": 48,
+  "madeAt": "2026-12-21T05:17:21.616Z"
  }
 ]
