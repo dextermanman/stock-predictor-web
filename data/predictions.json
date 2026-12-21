@@ -790,9 +790,9 @@
   "baseDate": "2026-12-18",
   "basePrice": 154,
   "call": "상승",
-  "final": 46,
+  "final": 45,
   "probUp": 55,
-  "madeAt": "2026-12-21T12:37:51.243Z"
+  "madeAt": "2026-12-21T13:57:57.561Z"
  },
  {
   "symbol": "TSLA",
@@ -800,9 +800,9 @@
   "baseDate": "2026-12-18",
   "basePrice": 393.33,
   "call": "상승",
-  "final": 17,
+  "final": 18,
   "probUp": 55,
-  "madeAt": "2026-12-21T12:37:51.243Z"
+  "madeAt": "2026-12-21T13:57:57.561Z"
  },
  {
   "symbol": "ANT",
@@ -810,9 +810,9 @@
   "baseDate": "2026-12-18",
   "basePrice": 155.07,
   "call": "관망",
-  "final": 25,
+  "final": 21,
   "probUp": 52,
-  "madeAt": "2026-12-21T12:37:51.243Z"
+  "madeAt": "2026-12-21T13:57:57.561Z"
  },
  {
   "symbol": "GC=F",
@@ -842,7 +842,7 @@
   "call": "상승",
   "final": 35,
   "probUp": 61,
-  "madeAt": "2026-12-21T12:37:51.243Z"
+  "madeAt": "2026-12-21T13:57:57.561Z"
  },
  {
   "symbol": "005930.KS",
@@ -850,9 +850,9 @@
   "baseDate": "2026-12-21",
   "basePrice": 185600,
   "call": "관망",
-  "final": -5,
-  "probUp": 49,
-  "madeAt": "2026-12-21T12:37:51.243Z"
+  "final": -6,
+  "probUp": 48,
+  "madeAt": "2026-12-21T13:57:57.561Z"
  },
  {
   "symbol": "491010.KS",
@@ -860,28 +860,28 @@
   "baseDate": "2026-12-21",
   "basePrice": 19260,
   "call": "관망",
-  "final": -9,
+  "final": -11,
   "probUp": 47,
-  "madeAt": "2026-12-21T12:37:51.243Z"
+  "madeAt": "2026-12-21T13:57:57.561Z"
  },
  {
   "symbol": "GC=F",
   "name": "금",
   "baseDate": "2026-12-21",
-  "basePrice": 3657.6,
+  "basePrice": 3644.9,
   "call": "관망",
   "final": -10,
   "probUp": 48,
-  "madeAt": "2026-12-21T12:37:51.243Z"
+  "madeAt": "2026-12-21T13:57:57.561Z"
  },
  {
   "symbol": "SI=F",
   "name": "은",
   "baseDate": "2026-12-21",
-  "basePrice": 42.885,
+  "basePrice": 42.65,
   "call": "관망",
-  "final": -39,
-  "probUp": 48,
-  "madeAt": "2026-12-21T12:37:51.243Z"
+  "final": 2,
+  "probUp": 50,
+  "madeAt": "2026-12-21T13:57:57.561Z"
  }
 ]
