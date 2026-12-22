@@ -910,21 +910,21 @@
   "symbol": "GC=F",
   "name": "금",
   "baseDate": "2026-12-21",
-  "basePrice": 3634.6,
+  "basePrice": 3632.8,
   "call": "관망",
-  "final": -8,
-  "probUp": 48,
-  "madeAt": "2026-12-22T02:38:33.128Z"
+  "final": -7,
+  "probUp": 49,
+  "madeAt": "2026-12-22T03:21:07.407Z"
  },
  {
   "symbol": "SI=F",
   "name": "은",
   "baseDate": "2026-12-21",
-  "basePrice": 42.365,
+  "basePrice": 42.085,
   "call": "관망",
-  "final": 6,
-  "probUp": 51,
-  "madeAt": "2026-12-22T02:38:33.128Z"
+  "final": 5,
+  "probUp": 50,
+  "madeAt": "2026-12-22T03:21:07.407Z"
  },
  {
   "symbol": "SPCX",
@@ -932,9 +932,9 @@
   "baseDate": "2026-12-21",
   "basePrice": 151.77,
   "call": "관망",
-  "final": 6,
+  "final": 7,
   "probUp": 51,
-  "madeAt": "2026-12-22T02:38:33.128Z"
+  "madeAt": "2026-12-22T03:21:07.407Z"
  },
  {
   "symbol": "TSLA",
@@ -942,9 +942,9 @@
   "baseDate": "2026-12-21",
   "basePrice": 391.54,
   "call": "관망",
-  "final": -5,
-  "probUp": 49,
-  "madeAt": "2026-12-22T02:38:33.128Z"
+  "final": -7,
+  "probUp": 48,
+  "madeAt": "2026-12-22T03:21:07.407Z"
  },
  {
   "symbol": "ANT",
@@ -952,29 +952,29 @@
   "baseDate": "2026-12-21",
   "basePrice": 148.5,
   "call": "관망",
-  "final": -2,
+  "final": -1,
   "probUp": 50,
-  "madeAt": "2026-12-22T02:38:33.128Z"
+  "madeAt": "2026-12-22T03:21:07.407Z"
  },
  {
   "symbol": "000660.KS",
   "name": "SK하이닉스",
   "baseDate": "2026-12-22",
-  "basePrice": 1191000,
+  "basePrice": 1194000,
   "call": "관망",
-  "final": -3,
-  "probUp": 49,
-  "madeAt": "2026-12-22T02:38:33.128Z"
+  "final": -1,
+  "probUp": 50,
+  "madeAt": "2026-12-22T03:21:07.407Z"
  },
  {
   "symbol": "005930.KS",
   "name": "삼성전자",
   "baseDate": "2026-12-22",
-  "basePrice": 180400,
-  "call": "관망",
-  "final": -14,
-  "probUp": 46,
-  "madeAt": "2026-12-22T02:38:33.128Z"
+  "basePrice": 180700,
+  "call": "하락",
+  "final": -16,
+  "probUp": 45,
+  "madeAt": "2026-12-22T03:21:07.407Z"
  },
  {
   "symbol": "491010.KS",
@@ -982,8 +982,8 @@
   "baseDate": "2026-12-22",
   "basePrice": 18875,
   "call": "하락",
-  "final": -21,
+  "final": -19,
   "probUp": 44,
-  "madeAt": "2026-12-22T02:38:33.128Z"
+  "madeAt": "2026-12-22T03:21:07.407Z"
  }
 ]
