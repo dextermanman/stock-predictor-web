@@ -997,9 +997,9 @@
   "baseDate": "2026-12-22",
   "basePrice": 1182000,
   "call": "하락",
-  "final": -72,
-  "probUp": 31,
-  "madeAt": "2026-12-22T15:05:43.402Z"
+  "final": -73,
+  "probUp": 30,
+  "madeAt": "2026-12-22T16:19:15.513Z"
  },
  {
   "symbol": "005930.KS",
@@ -1007,9 +1007,9 @@
   "baseDate": "2026-12-22",
   "basePrice": 178900,
   "call": "하락",
-  "final": -73,
-  "probUp": 29,
-  "madeAt": "2026-12-22T15:05:43.402Z"
+  "final": -75,
+  "probUp": 28,
+  "madeAt": "2026-12-22T16:19:15.513Z"
  },
  {
   "symbol": "491010.KS",
@@ -1019,56 +1019,56 @@
   "call": "하락",
   "final": -91,
   "probUp": 23,
-  "madeAt": "2026-12-22T15:05:43.402Z"
+  "madeAt": "2026-12-22T16:19:15.513Z"
  },
  {
   "symbol": "GC=F",
   "name": "금",
   "baseDate": "2026-12-22",
-  "basePrice": 3621,
+  "basePrice": 3617.4,
   "call": "관망",
-  "final": -14,
+  "final": -15,
   "probUp": 47,
-  "madeAt": "2026-12-22T15:05:43.402Z"
+  "madeAt": "2026-12-22T16:19:15.513Z"
  },
  {
   "symbol": "SI=F",
   "name": "은",
   "baseDate": "2026-12-22",
-  "basePrice": 41.545,
+  "basePrice": 41.6,
   "call": "관망",
-  "final": 1,
+  "final": 4,
   "probUp": 50,
-  "madeAt": "2026-12-22T15:05:43.402Z"
+  "madeAt": "2026-12-22T16:19:15.513Z"
  },
  {
   "symbol": "SPCX",
   "name": "스페이스X",
   "baseDate": "2026-12-22",
-  "basePrice": 149.41,
+  "basePrice": 147.47,
   "call": "관망",
-  "final": 7,
-  "probUp": 51,
-  "madeAt": "2026-12-22T15:05:43.402Z"
+  "final": 5,
+  "probUp": 50,
+  "madeAt": "2026-12-22T16:19:15.513Z"
  },
  {
   "symbol": "TSLA",
   "name": "테슬라",
   "baseDate": "2026-12-22",
-  "basePrice": 388.76,
+  "basePrice": 387.76,
   "call": "관망",
   "final": 4,
   "probUp": 51,
-  "madeAt": "2026-12-22T15:05:43.402Z"
+  "madeAt": "2026-12-22T16:19:15.513Z"
  },
  {
   "symbol": "ANT",
   "name": "앤트로픽",
   "baseDate": "2026-12-22",
-  "basePrice": 142.89,
+  "basePrice": 138.12,
   "call": "관망",
-  "final": 8,
-  "probUp": 51,
-  "madeAt": "2026-12-22T15:05:43.402Z"
+  "final": 5,
+  "probUp": 50,
+  "madeAt": "2026-12-22T16:19:15.513Z"
  }
 ]
