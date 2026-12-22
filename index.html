@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch{}</script>
 <title>짹짹이 뱁새의 주식에 미쳐브럿어</title>
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -13,299 +14,318 @@
 <meta property="og:image" content="img/bird-hero.jpg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-  /* ---------- 디자인 토큰 (애플 시스템 색) ---------- */
+  /* ---------- 색 (애플 시스템 색, 한국식: 오름 빨강 / 내림 파랑) ---------- */
   :root {
     color-scheme: dark;
-    --bg: #000; --surface: #1c1c1e; --surface2: #2c2c2e; --fill: rgba(118,118,128,.24); --fill2: rgba(118,118,128,.14);
-    --label: #f5f5f7; --label2: rgba(235,235,245,.62); --label3: rgba(235,235,245,.34);
-    --sep: rgba(84,84,88,.55); --nav: rgba(22,22,24,.72);
-    --up: #ff453a; --down: #0a84ff; --flat: #8e8e93; --green: #30d158; --orange: #ff9f0a; --purple: #bf5af2;
-    --up-soft: rgba(255,69,58,.16); --down-soft: rgba(10,132,255,.16);
-    --shadow: none;
+    --bg: #000; --surface: #1c1c1e; --surface2: #3a3a3c; --fill: rgba(118,118,128,.32); --fill2: rgba(118,118,128,.2);
+    --label: #f5f5f7; --label2: #a1a1a6; --label3: #7c7c82;
+    --sep: rgba(255,255,255,.1); --nav: rgba(0,0,0,.72);
+    --up: #ff5a50; --down: #4aa3ff; --flat: #98989d; --green: #30d158; --orange: #ff9f0a; --purple: #bf5af2;
+    --chip-up: #e0352b; --chip-down: #0a74e6; --chip-flat: #636366; --hand: #fff;
+    --up-soft: rgba(255,69,58,.18); --down-soft: rgba(10,132,255,.2);
   }
   [data-theme="light"] {
     color-scheme: light;
-    --bg: #f5f5f7; --surface: #fff; --surface2: #f2f2f7; --fill: rgba(120,120,128,.16); --fill2: rgba(120,120,128,.09);
-    --label: #1d1d1f; --label2: rgba(60,60,67,.66); --label3: rgba(60,60,67,.36);
-    --sep: rgba(60,60,67,.14); --nav: rgba(245,245,247,.76);
-    --up: #ff3b30; --down: #007aff; --flat: #8e8e93; --green: #28a745; --orange: #f08c00; --purple: #af52de;
-    --up-soft: rgba(255,59,48,.1); --down-soft: rgba(0,122,255,.1);
-    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 24px rgba(0,0,0,.04);
+    --bg: #f5f5f7; --surface: #fff; --surface2: #fff; --fill: rgba(120,120,128,.2); --fill2: rgba(120,120,128,.12);
+    --label: #1d1d1f; --label2: #6e6e73; --label3: #86868b;
+    --sep: rgba(0,0,0,.09); --nav: rgba(245,245,247,.78);
+    --up: #d9281e; --down: #0066cc; --flat: #6e6e73; --green: #1f9d45; --orange: #b86200; --purple: #9a3fd0;
+    --chip-up: #e0352b; --chip-down: #0071e3; --chip-flat: #86868b; --hand: #1d1d1f;
+    --up-soft: rgba(255,59,48,.1); --down-soft: rgba(0,113,227,.1);
   }
   * { box-sizing: border-box; }
   html { background: var(--bg); overflow-x: clip; }
   body {
     margin: 0; background: var(--bg); color: var(--label);
-    font: 15px/1.47 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Apple SD Gothic Neo", "Pretendard Variable", Pretendard, system-ui, sans-serif;
-    letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%;
-    transition: background-color .3s, color .3s;
+    font: 15px/1.5 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, sans-serif;
+    letter-spacing: -.012em; word-break: keep-all; overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%;
   }
   .num { font-variant-numeric: tabular-nums; }
   .up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--flat); }
-  a { color: inherit; }
-  button { font: inherit; color: inherit; }
-  :focus-visible { outline: 2px solid var(--down); outline-offset: 2px; border-radius: 8px; }
+  .muted { color: var(--label2); } .faint { color: var(--label3); } .small { font-size: 13px; } .tiny { font-size: 12px; }
+  a { color: inherit; } button { font: inherit; letter-spacing: inherit; color: inherit; }
+  h1, h2, h3, p { margin: 0; }
+  :focus-visible { outline: 3px solid color-mix(in srgb, var(--down) 60%, transparent); outline-offset: 2px; border-radius: 8px; }
 
-  /* ---------- 상단 바 (반투명 유리) ---------- */
-  .nav {
-    position: sticky; top: 0; z-index: 20; height: calc(52px + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top);
-    background: var(--nav); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
-    border-bottom: .5px solid transparent; transition: border-color .2s;
-  }
-  .nav.scrolled { border-bottom-color: var(--sep); }
-  .nav-in { max-width: 1024px; margin: 0 auto; height: 52px; padding: 0 20px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
-  .nav-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .nav-title { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; white-space: nowrap; }
-  .nav.scrolled .nav-title, .nav.detail .nav-title { opacity: 1; transform: none; }
-  .nav-right { display: flex; justify-content: flex-end; gap: 8px; }
-  .appicon { width: 34px; height: 34px; border-radius: 9px; flex: none; cursor: pointer; display: grid; place-items: center;
-    background: linear-gradient(160deg, #fff3e6, #f3d9c2); box-shadow: inset 0 0 0 .5px rgba(0,0,0,.08); -webkit-tap-highlight-color: transparent; }
-  .appicon { overflow: hidden; background: #f8f4e9; }
-  .appicon img { width: 34px; height: 34px; display: block; }
-  .appicon.hop img { animation: hop .6s cubic-bezier(.3,.7,.4,1); }
-  body.loading .appicon img { animation: wiggle 1s ease-in-out infinite; }
-  @keyframes wiggle { 0%, 100% { transform: rotate(0) } 25% { transform: rotate(-7deg) } 75% { transform: rotate(7deg) } }
+  /* ---------- 상단 바 ---------- */
+  .nav { position: sticky; top: 0; z-index: 20; padding-top: env(safe-area-inset-top); background: var(--nav);
+    -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--sep); }
+  .nav-in { height: 52px; padding: 0 20px; display: flex; align-items: center; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; border: 0; background: none; padding: 0; cursor: pointer; min-width: 0; -webkit-tap-highlight-color: transparent; }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; display: block; flex: none; }
+  .brand span, .nav-title { font-size: 16px; font-weight: 600; letter-spacing: -.022em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand.hop img { animation: hop .6s cubic-bezier(.3,.7,.4,1); }
   @keyframes hop { 30% { transform: translateY(-6px) rotate(-8deg) } 55% { transform: none } 75% { transform: translateY(-2px) rotate(4deg) } }
-  @keyframes blink { 0%, 85%, 100% { transform: scaleY(1) } 92% { transform: scaleY(.1) } }
-  .back { display: none; align-items: center; gap: 2px; background: none; border: 0; padding: 6px 8px 6px 0; font-size: 17px; cursor: pointer; color: var(--label); }
-  .back svg { width: 12px; height: 20px; }
-  .nav.detail .back { display: inline-flex; }
-  .nav.detail .appicon { display: none; }
-  .round { width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--fill2); display: grid; place-items: center; cursor: pointer; transition: background .2s; }
-  .round:hover { background: var(--fill); }
-  .round svg { width: 18px; height: 18px; }
-  body.loading #refresh svg { animation: spin 1s linear infinite; }
+  .back, .nav-title { display: none; }
+  .back { align-items: center; gap: 5px; background: none; border: 0; padding: 8px 10px 8px 0; font-size: 16px; cursor: pointer; }
+  .back svg { width: 10px; height: 17px; }
+  .nav-right { margin-left: auto; display: flex; align-items: center; gap: 8px; flex: none; }
+  .round { width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--fill2); display: grid; place-items: center; cursor: pointer; transition: background .2s, transform .15s; }
+  .round:hover { background: var(--fill); } .round:active { transform: scale(.94); }
+  .round svg { width: 17px; height: 17px; }
+  body.busy #refresh svg { animation: spin 1s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
-
-  /* ---------- 공통 ---------- */
-  .wrap { max-width: 1024px; margin: 0 auto; padding: 8px 20px calc(48px + env(safe-area-inset-bottom)); }
-  .card { background: var(--surface); border-radius: 20px; box-shadow: var(--shadow); padding: 20px; min-width: 0; }
-  .sec { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin: 34px 4px 12px; }
-  .sec small { font-size: 15px; font-weight: 400; color: var(--label2); margin-left: 6px; letter-spacing: -0.01em; }
-  .muted { color: var(--label2); } .faint { color: var(--label3); }
-  .small { font-size: 13px; } .tiny { font-size: 12px; }
-  .pill { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 10px; border-radius: 99px; font-size: 13px; font-weight: 600; background: var(--fill2); color: var(--label2); white-space: nowrap; }
-  .pill.up { background: var(--up-soft); color: var(--up); } .pill.down { background: var(--down-soft); color: var(--down); }
-  .pill.high { color: var(--green); } .pill.mid { color: var(--orange); }
-  .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; display: inline-block; }
-  .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; margin-right: 6px; vertical-align: 1px; }
-  body.loading .live-dot { background: var(--label3); animation: pulse 1s ease-in-out infinite; }
+  .stamp { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--label2); white-space: nowrap; }
+  .nav .stamp { margin-right: 8px; }
+  .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex: none; }
+  body.busy .live-dot { background: var(--orange); animation: pulse 1s ease-in-out infinite; }
+  body.stale .live-dot { background: var(--label3); }
   @keyframes pulse { 50% { opacity: .3; } }
 
-  /* ---------- 첫 화면 ---------- */
-  .hero { margin: 6px 4px 22px; display: flex; align-items: center; gap: 14px; }
-  .hero-txt { flex: 1; min-width: 0; }
-  .hero-bird { width: 118px; height: 118px; flex: none; border-radius: 30px; object-fit: cover; object-position: 42% 50%; background: #f8f4e9;
-    box-shadow: 0 6px 20px rgba(0,0,0,.18); cursor: pointer; animation: bob 3.2s ease-in-out infinite; }
-  .hero-bird.hop { animation: hop .6s cubic-bezier(.3,.7,.4,1); }
-  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-1.5deg) } 50% { transform: translateY(-5px) rotate(1.5deg) } }
-  .hero h1 span { white-space: nowrap; }
-  .hero .tag { font-size: 13px; font-weight: 600; color: var(--label2); margin-bottom: 4px; }
-  .hero h1 { font-size: 34px; line-height: 1.12; font-weight: 700; letter-spacing: -0.03em; margin: 0; }
-  .hero .date { font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; color: var(--label3); margin-top: 2px; }
-  .stamp { font-size: 13px; color: var(--label2); margin-top: 10px; }
-  .seg { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--fill2); border-radius: 10px; padding: 2px; position: relative; }
-  .seg button { border: 0; background: none; padding: 6px 16px; font-size: 13px; font-weight: 500; border-radius: 8px; cursor: pointer; color: var(--label); position: relative; z-index: 1; white-space: nowrap; }
-  .seg .thumb { position: absolute; top: 2px; bottom: 2px; left: 2px; border-radius: 8px; background: var(--surface2); box-shadow: 0 3px 8px rgba(0,0,0,.12), 0 1px 1px rgba(0,0,0,.04); transition: transform .28s cubic-bezier(.32,.72,0,1); }
-  [data-theme="light"] .seg .thumb { background: #fff; }
-  .seg button[aria-pressed="true"] { font-weight: 600; }
-  .filters { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 4px; flex-wrap: wrap; }
+  /* ---------- 두 칸 구조: 왼쪽 종목 목록 / 오른쪽 내용 ---------- */
+  .shell { display: grid; grid-template-columns: 348px minmax(0, 1fr); }
+  .side { position: sticky; top: calc(53px + env(safe-area-inset-top)); height: calc(100dvh - 53px - env(safe-area-inset-top)); overflow-y: auto; border-right: 1px solid var(--sep); padding: 14px 12px 28px; scrollbar-width: thin; scrollbar-color: var(--fill) transparent; }
+  .main { min-width: 0; padding: 24px 32px calc(56px + env(safe-area-inset-bottom)); }
+  .main-in { max-width: 1040px; margin: 0 auto; }
+  .side .seg { width: 100%; margin: 12px 0 4px; }
+  .s-link { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; border-radius: 10px; text-decoration: none; font-weight: 600; }
+  .s-link:hover, .rowl:hover { background: var(--fill2); }
+  .s-link[aria-current], .side .rowl[aria-current] { background: var(--fill); }
+  .g-name { font-size: 13px; font-weight: 600; color: var(--label2); padding: 14px 12px 4px; }
 
-  .world { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: center; text-decoration: none; cursor: pointer; }
-  .world .k { font-size: 15px; font-weight: 600; }
-  .world .big { font-size: 56px; line-height: 1; font-weight: 700; letter-spacing: -0.04em; margin: 8px 0 6px; }
-  .world ul { list-style: none; margin: 0; padding: 0; }
-  .world li { display: flex; gap: 10px; align-items: baseline; padding: 9px 0; border-bottom: .5px solid var(--sep); font-size: 14px; min-width: 0; }
-  .world li:last-child { border-bottom: 0; }
-  .world li span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .world > div { min-width: 0; }
-  .chev { color: var(--label3); }
-
-  .list { background: var(--surface); border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; }
-  .rowl { display: grid; grid-template-columns: minmax(0, 1fr) clamp(64px, 18vw, 168px) minmax(110px, auto); gap: 18px; align-items: center; padding: 14px 20px; text-decoration: none; position: relative; transition: background .15s; }
-  .rowl + .rowl::before { content: ""; position: absolute; top: 0; left: 20px; right: 0; border-top: .5px solid var(--sep); }
-  .rowl:hover { background: var(--fill2); }
+  .rowl { display: grid; grid-template-columns: minmax(0, 1fr) 60px 100px; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 12px; text-decoration: none; transition: background .15s; }
   .rowl:active { background: var(--fill); }
-  .r-name { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .r-sub { font-size: 13px; color: var(--label2); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .r-call { font-weight: 600; }
-  .spark { width: 100%; height: 38px; display: block; }
-  .r-right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
-  .r-price { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
-  .chg { min-width: 78px; height: 26px; border: 0; border-radius: 7px; padding: 0 8px; font-size: 14px; font-weight: 600; color: #fff; cursor: pointer; text-align: right; font-variant-numeric: tabular-nums; }
-  .chg.up { background: var(--up); color: #fff; } .chg.down { background: var(--down); color: #fff; } .chg.flat { background: var(--flat); color: #fff; }
-  @media (max-width: 600px) {
-    .wrap { padding: 4px 16px calc(40px + env(safe-area-inset-bottom)); }
-    .nav-in { padding: 0 16px; }
-    .world { grid-template-columns: 1fr; gap: 8px; }
-    .world .big { font-size: 48px; }
-    .rowl { grid-template-columns: minmax(0, 1fr) 64px auto; gap: 12px; padding: 12px 16px; }
-    .rowl + .rowl::before { left: 16px; }
-    .r-sym { display: none; }
-    .r-name { font-size: 16px; }
-    .chg { min-width: 72px; }
-    .hero { gap: 10px; text-align: left; }
-    .hero h1 { font-size: 24px; line-height: 1.2; }
-    .hero .date { font-size: 18px; }
-    .hero-bird { width: 96px; height: 96px; border-radius: 24px; }
-    .seg button { padding: 5px 11px; }
-    .chart-card { padding: 14px 16px 16px; }
-    .ring { width: 112px; height: 112px; }
-    .pred { gap: 16px; }
-    .pred .call { font-size: 38px; }
-  }
+  .r-name { font-size: 16px; font-weight: 600; letter-spacing: -.022em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .r-sub { font-size: 13px; color: var(--label2); white-space: nowrap; display: flex; align-items: center; gap: 6px; }
+  .r-sub .up, .r-sub .down { font-weight: 600; }
+  .spark { width: 100%; height: 32px; display: block; overflow: visible; }
+  .r-right { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+  .r-price { font-size: 15px; font-weight: 600; letter-spacing: -.02em; white-space: nowrap; }
+  .chg { min-width: 72px; height: 24px; border: 0; border-radius: 6px; padding: 0 7px; font-size: 13px; font-weight: 600; color: #fff; cursor: pointer; text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .chg.up { background: var(--chip-up); color: #fff; } .chg.down { background: var(--chip-down); color: #fff; } .chg.flat { background: var(--chip-flat); color: #fff; }
+
+  /* ---------- 공통 조각 ---------- */
+  .card { background: var(--surface); border-radius: 22px; padding: 24px; min-width: 0; }
+  .card h2 { font-size: 19px; line-height: 1.3; font-weight: 700; letter-spacing: -.025em; }
+  .card .lead { font-size: 14px; color: var(--label2); margin: 4px 0 14px; text-wrap: pretty; }
+  .sec { font-size: 26px; line-height: 1.25; font-weight: 700; letter-spacing: -.03em; margin: 44px 0 16px; }
+  .sec small { font-size: 15px; font-weight: 500; color: var(--label2); margin-left: 8px; letter-spacing: -.01em; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .stack > :last-child { flex: 1; }
+  .gap { height: 16px; }
+  .pill { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 11px; border-radius: 99px; font-size: 13px; font-weight: 600; background: var(--fill2); color: var(--label2); white-space: nowrap; }
+  .pill.high { color: var(--green); } .pill.mid { color: var(--orange); }
+  .pill.lk { background: color-mix(in srgb, var(--orange) 17%, transparent); color: var(--orange); height: 19px; font-size: 11px; padding: 0 7px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; display: inline-block; }
+  .chev { width: 7px; height: 12px; flex: none; color: var(--label3); }
+  .more-btn, .copy { border: 0; background: var(--fill2); border-radius: 99px; height: 32px; padding: 0 15px; font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; transition: background .2s; }
+  .more-btn { margin-top: 14px; } .more-btn:hover, .copy:hover { background: var(--fill); }
+  .seg { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--fill2); border-radius: 10px; padding: 2px; position: relative; }
+  .seg button { border: 0; background: none; padding: 0 16px; height: 30px; font-size: 13px; font-weight: 500; border-radius: 8px; cursor: pointer; position: relative; z-index: 1; white-space: nowrap; }
+  .seg button[aria-pressed="true"] { font-weight: 600; }
+  .seg .thumb { position: absolute; top: 2px; bottom: 2px; left: 2px; border-radius: 8px; background: var(--surface2); box-shadow: 0 2px 6px rgba(0,0,0,.14); transition: transform .28s cubic-bezier(.32,.72,0,1); }
+
+  /* 예보 눈금: 파랑(내림) - 회색 - 빨강(오름). 날씨 앱처럼 점이 지금 위치 */
+  .scale { position: relative; height: 6px; border-radius: 99px; background: linear-gradient(90deg, #0a84ff, #6fb3f5 28%, #9a9aa0 50%, #f59a93 72%, #ff453a); }
+  .scale i { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--hand); border: 3px solid var(--surface); }
+  .scale-ends { display: flex; justify-content: space-between; font-size: 12px; color: var(--label2); margin-top: 9px; }
+
+  /* ---------- 첫 화면 ---------- */
+  .hero { position: relative; overflow: hidden; border-radius: 28px; background: #f9f5ea; color: #1d1d1f; min-height: 292px; display: grid; grid-template-columns: minmax(0, 1fr) 42%; margin-bottom: 16px; }
+  .hero-txt { padding: 34px 0 34px 38px; display: flex; flex-direction: column; position: relative; z-index: 1; }
+  .hero .date { font-size: 15px; font-weight: 600; color: #75695a; }
+  .hero h1 { font-size: clamp(34px, 3.7vw, 50px); line-height: 1.13; font-weight: 800; letter-spacing: -.045em; margin-top: 6px; }
+  .hero h1 span { white-space: nowrap; display: block; }
+  .hero p { font-size: 17px; line-height: 1.5; font-weight: 500; letter-spacing: -.02em; color: #4d453b; margin-top: auto; padding-top: 24px; text-wrap: pretty; }
+  .hero p b { font-weight: 700; white-space: nowrap; }
+  .hero .up { color: #c9241a; } .hero .down { color: #0062c4; }
+  .hero-bird { align-self: end; justify-self: end; width: 100%; max-width: 400px; height: auto; display: block; cursor: pointer; transform-origin: 50% 90%;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 14%), linear-gradient(#000, #000); mask: linear-gradient(90deg, transparent, #000 14%); }
+  .hero-bird.hop { animation: hop .6s cubic-bezier(.3,.7,.4,1); }
+
+  .fc { display: grid; grid-template-columns: 104px minmax(0, 1fr) 84px; gap: 16px; align-items: center; padding: 0 10px; margin: 0 -10px; height: 46px; border-radius: 10px; text-decoration: none; position: relative; }
+  .fc + .fc::before { content: ""; position: absolute; top: 0; left: 10px; right: 10px; border-top: 1px solid var(--sep); }
+  .fc:hover { background: var(--fill2); }
+  .fc .n { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fc .v { display: flex; justify-content: space-between; font-weight: 600; }
+  .fc .v span:last-child { color: var(--label); }
+  .fc .bar { position: relative; height: 5px; border-radius: 99px; background: var(--fill); }
+  .fc .bar::after { content: ""; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--label3); }
+  .fc .bar b { position: absolute; top: 0; bottom: 0; } .fc .bar i { position: absolute; z-index: 1; top: 50%; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%; border: 2px solid var(--surface); }
+  .fc-key { display: grid; grid-template-columns: 104px minmax(0, 1fr) 84px; gap: 16px; font-size: 12px; color: var(--label2); margin: 10px 0 4px; white-space: nowrap; }
+  .fc-key span:nth-child(2) { display: flex; justify-content: space-between; } .fc-key span:last-child { text-align: right; }
+
+  .world { display: flex; flex-direction: column; }
+  .world-now { display: flex; align-items: baseline; justify-content: space-between; margin: 16px 0 14px; }
+  .world-now b { font-size: 34px; line-height: 1.1; font-weight: 700; letter-spacing: -.04em; }
+  .world-now span { font-size: 22px; font-weight: 600; }
+  .world ul { list-style: none; margin: 16px 0 0; padding: 0; }
+  .world li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; padding: 11px 0; border-top: 1px solid var(--sep); font-size: 15px; line-height: 1.42; }
+  .world li > span:last-child { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .world .more-btn { margin-top: auto; align-self: flex-start; }
+  .tone { font-size: 13px; font-weight: 600; line-height: 21px; color: var(--label3); white-space: nowrap; }
+  .tone.p { color: var(--up); } .tone.n { color: var(--down); }
+
+  .movers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; padding: 8px 24px; }
+  .mv { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 15px 0; text-decoration: none; border-top: 1px solid var(--sep); }
+  .mv:first-child, .mv:nth-child(2) { border-top: 0; }
+  .mv .t { display: flex; justify-content: space-between; gap: 12px; font-size: 16px; font-weight: 600; letter-spacing: -.02em; }
+  .mv .w { font-size: 14px; line-height: 1.45; color: var(--label2); margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .mv:hover .t > span:first-child { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .only-m { display: none; }
 
   /* ---------- 종목 상세 ---------- */
-  .d-head { margin: 6px 4px 18px; }
-  .d-head h1 { font-size: 34px; line-height: 1.12; font-weight: 700; letter-spacing: -0.03em; margin: 0; }
+  .d-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 24px; flex-wrap: wrap; margin-bottom: 22px; }
+  .d-head h1 { font-size: 32px; line-height: 1.2; font-weight: 700; letter-spacing: -.035em; }
   .d-head .sym { font-size: 15px; color: var(--label2); margin-top: 2px; }
-  .d-price { display: flex; align-items: baseline; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
-  .d-price .p { font-size: 40px; font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; }
-  .d-price .c { font-size: 17px; font-weight: 600; }
-  .d-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; font-size: 13px; color: var(--label2); }
-
-  .chart-card { padding: 16px 20px 18px; }
-  .chart-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-  .readout { font-size: 13px; color: var(--label2); min-height: 18px; }
-  .readout b { color: var(--label); font-weight: 600; }
+  .d-price { display: flex; align-items: baseline; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+  .d-price .p { font-variant-numeric: proportional-nums; font-size: 52px; font-weight: 700; letter-spacing: -.05em; line-height: 1; }
+  .d-price .c { font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+  .d-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; font-size: 13px; color: var(--label2); }
+  .chart-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .readout { font-size: 14px; color: var(--label2); min-height: 22px; margin-bottom: 8px; }
+  .readout b { font-weight: 600; } .readout b:not(.up):not(.down):not(.flat) { color: var(--label); }
+  .readout > * + * { margin-left: 8px; }
+  .plot { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
   .cwrap { position: relative; touch-action: pan-y; cursor: crosshair; -webkit-user-select: none; user-select: none; }
-  .cwrap svg { display: block; width: 100%; height: clamp(200px, 34vw, 320px); overflow: visible; }
-  .cursor { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--label3); pointer-events: none; display: none; }
-  .knob { position: absolute; width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--surface); margin: -5.5px 0 0 -5.5px; pointer-events: none; display: none; }
-  .axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--label3); margin-top: 6px; }
-  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--label2); margin-top: 10px; flex-wrap: wrap; }
-  .legend i { display: inline-block; width: 14px; height: 2.5px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+  .cwrap svg { display: block; width: 100%; height: clamp(230px, 29vw, 340px); }
+  .yax { position: relative; width: 74px; font-size: 12px; color: var(--label2); }
+  .yax span { position: absolute; right: 0; transform: translateY(-50%); white-space: nowrap; }
+  .cursor { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--label2); pointer-events: none; display: none; }
+  .knob { position: absolute; width: 13px; height: 13px; border-radius: 50%; border: 2.5px solid var(--bg); margin: -6.5px 0 0 -6.5px; pointer-events: none; display: none; }
+  .axis { display: flex; justify-content: space-between; font-size: 12px; color: var(--label2); margin-top: 8px; padding-right: 74px; }
+  .legend { display: flex; gap: 16px; font-size: 13px; color: var(--label2); margin-top: 12px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+  .facts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 24px 0 32px; border-top: 1px solid var(--sep); border-bottom: 1px solid var(--sep); padding: 14px 0; }
+  .facts div { padding: 0 14px; border-left: 1px solid var(--sep); min-width: 0; } .facts div:first-child { padding-left: 0; border-left: 0; }
+  .facts span { display: block; font-size: 12px; color: var(--label2); } .facts b { font-size: 15px; font-weight: 600; letter-spacing: -.02em; white-space: nowrap; }
 
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  @media (max-width: 820px) { .grid2 { grid-template-columns: 1fr; } }
-  .pred { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; }
-  .ring { width: 132px; height: 132px; position: relative; }
-  .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-  .ring .arc { transition: stroke-dashoffset 1s cubic-bezier(.32,.72,0,1); }
-  .ring .mid { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
-  .ring .mid b { font-size: 30px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
-  .ring .mid span { font-size: 11px; color: var(--label2); margin-top: 3px; }
-  .pred .k { font-size: 13px; color: var(--label2); }
-  .pred .call { font-size: 44px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; margin: 2px 0 10px; }
-  .pred .pills { display: flex; gap: 6px; flex-wrap: wrap; }
-  .stats { display: grid; grid-template-columns: 1fr 1fr; }
-  .stat { padding: 12px 0; border-bottom: .5px solid var(--sep); }
-  .stat:nth-child(odd) { padding-right: 14px; } .stat:nth-child(even) { padding-left: 14px; border-left: .5px solid var(--sep); }
-  .stat:nth-last-child(-n+2) { border-bottom: 0; }
-  .stat .k { font-size: 12px; color: var(--label2); }
-  .stat .v { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; margin-top: 2px; }
-  .stat .v small { font-size: 13px; font-weight: 500; color: var(--label2); }
-  .card h2 { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 4px; }
-  .card .lead { font-size: 13px; color: var(--label2); margin: 0 0 12px; }
+  .pred { display: grid; grid-template-columns: minmax(250px, 5fr) 6fr; gap: 36px; align-items: center; margin-bottom: 16px; }
+  .gauge { position: relative; max-width: 290px; width: 100%; margin: 0 auto; }
+  .gauge svg { display: block; width: 100%; overflow: visible; }
+  .gauge .hand { transform-origin: 120px 120px; transition: transform 1s cubic-bezier(.32,.72,0,1); }
+  .gauge .mid { position: absolute; left: 0; right: 0; bottom: 2px; text-align: center; }
+  .gauge .call { font-size: 46px; line-height: 1.05; font-weight: 700; letter-spacing: -.05em; }
+  .gauge .mid span { font-size: 14px; color: var(--label2); }
+  .g-ends { display: flex; justify-content: space-between; max-width: 290px; margin: 8px auto 0; font-size: 12px; color: var(--label2); padding: 0 2px; }
+  .pred h2 { margin-bottom: 8px; }
+  .stat { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 0; border-top: 1px solid var(--sep); }
+  .stat .v { font-weight: 600; text-align: right; white-space: nowrap; } .stat .k { color: var(--label2); }
 
-  .factor { padding: 11px 0; border-bottom: .5px solid var(--sep); }
-  .factor:last-child { border-bottom: 0; }
-  .f-top { display: grid; grid-template-columns: 120px 1fr 44px; gap: 12px; align-items: center; font-size: 14px; }
+  .report .sum { font-size: 18px; line-height: 1.6; font-weight: 500; letter-spacing: -.02em; margin: 10px 0 18px; text-wrap: pretty; }
+  .rep-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .rep-head h2 span { font-weight: 600; margin-left: 4px; }
+  .reason { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--sep); }
+  .reason .kind { color: var(--label2); font-size: 14px; }
+  .reason .top { display: block; color: var(--label2); font-size: 13px; margin-top: 2px; }
+  .str { display: inline-flex; gap: 3px; align-items: flex-end; height: 14px; }
+  .str i { width: 4px; border-radius: 2px; background: var(--fill); } .str i:nth-child(1) { height: 6px } .str i:nth-child(2) { height: 10px } .str i:nth-child(3) { height: 14px }
+  .str.up i.on { background: var(--up); } .str.down i.on { background: var(--down); }
+  .note { font-size: 13px; color: var(--label2); margin-top: 14px; text-wrap: pretty; }
+
+  .factor { padding: 12px 0; border-top: 1px solid var(--sep); }
+  .f-top { display: grid; grid-template-columns: 112px minmax(0, 1fr) 34px; gap: 14px; align-items: center; }
+  .f-top > span:first-child { font-weight: 600; font-size: 14px; }
   .f-bar { position: relative; height: 6px; border-radius: 99px; background: var(--fill2); }
   .f-bar::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--label3); }
   .f-bar > div { position: absolute; top: 0; bottom: 0; border-radius: 99px; }
-  .f-val { text-align: right; font-weight: 600; }
-  .f-why { font-size: 12px; color: var(--label2); margin-top: 4px; }
-  .tests { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
-  .test { flex: 1; min-width: 92px; background: var(--fill2); border-radius: 12px; padding: 10px 12px; }
-  .test .k { font-size: 11px; color: var(--label2); }
-  .test .v { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
+  .f-val { text-align: right; font-weight: 600; } .f-why { font-size: 13px; line-height: 1.45; color: var(--label2); margin-top: 4px; }
+  .tests { display: grid; gap: 10px; }
+  .test { display: grid; grid-template-columns: 72px minmax(0, 1fr) 40px; gap: 12px; align-items: center; font-size: 14px; }
+  .test .b { height: 8px; border-radius: 99px; background: var(--fill2); overflow: hidden; } .test .b i { display: block; height: 100%; border-radius: 99px; background: var(--label3); }
+  .test:first-child .b i { background: var(--green); } .test .v { font-weight: 600; text-align: right; }
 
   .news { list-style: none; margin: 0; padding: 0; }
-  .news li { display: flex; gap: 12px; padding: 12px 0; border-bottom: .5px solid var(--sep); }
-  .news li:last-child { border-bottom: 0; }
-  .news .tone { flex: none; width: 8px; height: 8px; border-radius: 50%; margin-top: 7px; background: var(--label3); }
-  .news .tone.p { background: var(--up); } .news .tone.n { background: var(--down); }
-  .news a { text-decoration: none; font-size: 15px; line-height: 1.4; display: block; }
-  .news a:hover { text-decoration: underline; text-decoration-thickness: .5px; }
-  .news .src { font-size: 12px; color: var(--label2); margin-top: 3px; }
-  .news .orig { font-size: 12px; color: var(--label3); margin-top: 2px; line-height: 1.35; }
-  .more-btn { margin-top: 6px; border: 0; background: none; color: var(--down); font-size: 15px; cursor: pointer; padding: 6px 0; }
+  .news li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; padding: 13px 0; border-top: 1px solid var(--sep); }
+  .card > .news:first-child li:first-child { border-top: 0; padding-top: 0; }
+  .news a { text-decoration: none; font-size: 16px; line-height: 1.42; font-weight: 500; display: block; text-wrap: pretty; }
+  .news a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .news .tone { line-height: 23px; }
+  .news .src { font-size: 13px; color: var(--label2); margin-top: 3px; display: flex; gap: 0 10px; flex-wrap: wrap; }
+  .news .orig { font-size: 13px; color: var(--label3); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-  .rec { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; padding: 11px 0; border-bottom: .5px solid var(--sep); font-size: 14px; }
-  .rec:last-of-type { border-bottom: 0; }
-  .rec .res { text-align: right; min-width: 92px; }
+  .rec-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+  .score-big { font-size: 26px; font-weight: 700; letter-spacing: -.03em; white-space: nowrap; }
+  .rec { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto 24px; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--sep); font-size: 14px; }
+  .rec b { font-weight: 600; margin-right: 6px; }
   .mark { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: 12px; font-weight: 700; color: #fff; }
-  .mark.ok { background: var(--green); } .mark.no { background: var(--flat); } .mark.wait { background: var(--fill); color: var(--label2); }
-  .score-big { font-size: 30px; font-weight: 700; letter-spacing: -0.03em; }
+  .mark.ok { background: var(--green); } .mark.no { background: var(--chip-flat); } .mark.wait { background: var(--fill2); color: var(--label2); }
+  .ind { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--sep); font-weight: 600; }
+  .ind .muted, .ind .faint { font-weight: 400; }
+  .g-card { margin-bottom: 16px; } .g-card .scale { height: 10px; } .g-card .scale i { width: 20px; height: 20px; margin: -10px 0 0 -10px; border-width: 4px; }
 
-  .ind { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 11px 0; border-bottom: .5px solid var(--sep); font-size: 14px; }
-  .ind:last-child { border-bottom: 0; }
-
-  /* 등락 이유 보고서 */
-  .report .sum { font-size: 17px; line-height: 1.55; letter-spacing: -0.015em; margin: 6px 0 0; }
-  .report .rs { margin-top: 14px; }
-  .reason { display: grid; grid-template-columns: 92px 1fr auto; gap: 12px; align-items: baseline; padding: 10px 0; border-top: .5px solid var(--sep); font-size: 14px; }
-  .reason .kind { color: var(--label2); font-size: 13px; }
-  .reason .top { display: block; color: var(--label2); font-size: 12px; margin-top: 2px; }
-  .str { display: inline-flex; gap: 3px; }
-  .str i { width: 6px; height: 6px; border-radius: 50%; background: var(--fill); }
-  .str.up i.on { background: var(--up); } .str.down i.on { background: var(--down); }
-  .rep-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-  .copy { border: 0; background: var(--fill2); border-radius: 99px; height: 28px; padding: 0 12px; font-size: 13px; cursor: pointer; color: var(--label); }
-  .copy:hover { background: var(--fill); }
-  .movers .rowl { grid-template-columns: minmax(0, 1fr) auto; }
-  .movers .why1 { font-size: 14px; color: var(--label2); margin-top: 3px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 4px 0; font-size: 13px; color: var(--label2); align-items: center; }
-  .chips a { text-decoration: none; }
-  @media (max-width: 600px) { .reason { grid-template-columns: 1fr auto; gap: 2px 10px; } .reason .kind { grid-column: 1 / -1; font-size: 12px; } .report .sum { font-size: 16px; } }
   /* 락업 */
-  .lk-next { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; background: var(--fill2); border-radius: 16px; padding: 16px 18px; margin: 12px 0 6px; }
-  .lk-d { font-size: 34px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: var(--orange); }
-  .lk-d small { display: block; font-size: 12px; font-weight: 500; color: var(--label2); letter-spacing: 0; margin-top: 4px; }
-  .lk-next .t { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
-  .lk-bar { height: 8px; border-radius: 99px; background: var(--fill2); overflow: hidden; margin: 14px 0 6px; }
-  .lk-bar > div { height: 100%; background: var(--orange); border-radius: 99px; }
-  .lk-ev { display: grid; grid-template-columns: 118px 1fr auto; gap: 12px; align-items: baseline; padding: 11px 0; border-bottom: .5px solid var(--sep); font-size: 14px; }
-  .lk-ev:last-of-type { border-bottom: 0; }
-  .lk-ev.past { color: var(--label2); }
-  .lk-ev .sh { text-align: right; font-weight: 600; white-space: nowrap; }
-  .lk-ev .sh small { display: block; font-weight: 400; font-size: 12px; color: var(--label2); }
-  .lk-ev .w { font-size: 12px; color: var(--label2); margin-top: 2px; }
-  .lk-ev.big .sh { color: var(--orange); }
-  .lk-src { font-size: 12px; color: var(--label3); margin-top: 12px; }
-  .lk-src a { color: var(--label2); }
-  .pill.lk { background: rgba(255,159,10,.16); color: var(--orange); height: 20px; font-size: 11px; padding: 0 7px; vertical-align: 1px; }
-  @media (max-width: 600px) { .lk-ev { grid-template-columns: 1fr auto; gap: 2px 10px; } .lk-ev .dt { grid-column: 1 / -1; font-size: 12px; color: var(--label2); } }
-  .foot { font-size: 12px; line-height: 1.6; color: var(--label3); margin: 40px 4px 0; max-width: 720px; }
-  .foot b { color: var(--up); font-weight: 600; }
-  .loading { padding: 120px 20px; text-align: center; color: var(--label2); }
-  .err { color: var(--up); }
-  .gap { height: 16px; }
+  .lk-next { display: flex; gap: 20px; align-items: center; background: var(--fill2); border-radius: 16px; padding: 18px 20px; margin: 16px 0 8px; }
+  .lk-d { font-size: 36px; font-weight: 700; letter-spacing: -.04em; line-height: 1; color: var(--orange); white-space: nowrap; }
+  .lk-d small { display: block; font-size: 12px; font-weight: 500; color: var(--label2); letter-spacing: 0; margin-top: 5px; }
+  .lk-next .t { font-size: 17px; font-weight: 600; letter-spacing: -.02em; }
+  .lk-bar { height: 8px; border-radius: 99px; background: var(--fill2); overflow: hidden; margin: 18px 0 8px; } .lk-bar > div { height: 100%; background: var(--orange); border-radius: 99px; }
+  .lk-ev { display: grid; grid-template-columns: 100px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--sep); font-size: 14px; }
+  .lk-ev.past { color: var(--label2); } .lk-ev .sh { text-align: right; font-weight: 600; white-space: nowrap; }
+  .lk-ev .sh small { display: block; font-weight: 400; font-size: 12px; color: var(--label2); } .lk-ev .w { font-size: 13px; color: var(--label2); } .lk-ev.big .sh { color: var(--orange); }
+  .lk-src { font-size: 12px; color: var(--label2); margin-top: 14px; }
 
-  /* 화면 전환: 누른 쪽으로 밀려 들어옴 */
-  .push { animation: pushIn .42s cubic-bezier(.32,.72,0,1); }
-  .pop { animation: popIn .42s cubic-bezier(.32,.72,0,1); }
-  @keyframes pushIn { from { opacity: 0; transform: translateX(28px); } }
-  @keyframes popIn { from { opacity: 0; transform: translateX(-28px); } }
-  @media (prefers-reduced-motion: reduce) { .push, .pop, .appicon.hop img, body.loading .appicon img, .hero-bird, .seg .thumb, .ring .arc { animation: none !important; transition: none !important; } }
+  .foot { font-size: 12px; line-height: 1.65; color: var(--label2); margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--sep); text-wrap: pretty; }
+  .foot b { color: var(--up); font-weight: 600; }
+  .err { color: var(--up); }
+  .sk { background: var(--fill2); border-radius: 22px; animation: pulse 1.4s ease-in-out infinite; }
+
+  .push { animation: pushIn .36s cubic-bezier(.32,.72,0,1); }
+  @keyframes pushIn { from { opacity: 0; transform: translateY(10px); } }
+
+  /* ---------- 태블릿·휴대폰: 한 칸 ---------- */
+  @media (max-width: 1160px) and (min-width: 1000px) { .shell { grid-template-columns: 312px minmax(0, 1fr); } .main { padding-inline: 22px; } .rowl { grid-template-columns: minmax(0, 1fr) 44px 96px; } .fc, .fc-key { grid-template-columns: 92px minmax(0, 1fr) 80px; gap: 12px; } }
+  @media (max-width: 999px) {
+    .shell { display: block; } .side { display: none; } .only-m { display: block; }
+    .nav .stamp { display: none; }
+    .detail .back { display: inline-flex; } .detail .brand { display: none; }
+    .detail .nav-title { display: block; position: absolute; left: 50%; transform: translateX(-50%); max-width: 46%; opacity: 0; transition: opacity .2s; } .detail.scrolled .nav-title { opacity: 1; }
+    .only-m .rowl { grid-template-columns: minmax(0, 1fr) clamp(44px, 14vw, 180px) 104px; padding: 12px 10px; margin: 0 -10px; position: relative; }
+    .only-m .rowl + .rowl::before { content: ""; position: absolute; top: 0; left: 10px; right: 10px; border-top: 1px solid var(--sep); }
+    .only-m .g-name { padding: 16px 0 4px; } .only-m .card { padding-block: 8px; } .only-m .g-name:first-child { padding-top: 10px; }
+    .m-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 32px 0 14px; } .m-head .sec { margin: 0; }
+    .d-meta { align-items: flex-start; flex-direction: row; flex-wrap: wrap; align-items: center; }
+  }
+  @media (max-width: 720px) {
+    .main { padding: 16px 16px calc(40px + env(safe-area-inset-bottom)); } .nav-in { padding: 0 16px; }
+    .grid2, .movers { grid-template-columns: minmax(0, 1fr); } .mv:nth-child(2) { border-top: 1px solid var(--sep); }
+    .card { padding: 20px; border-radius: 20px; } .movers { padding-block: 5px; }
+    .sec { font-size: 22px; margin: 36px 0 12px; }
+    .hero { display: block; border-radius: 24px; min-height: 0; } .hero-txt { padding: 24px 22px 0; } .hero h1 { font-size: clamp(30px, 9.2vw, 40px); } .hero p { font-size: 16px; padding-top: 12px; }
+    .hero-bird { width: 64%; max-width: 260px; margin: -6px 6px 0 auto; }
+    .fc, .fc-key { grid-template-columns: 98px minmax(0, 1fr) 78px; gap: 14px; } .fc-key span:nth-child(2) span:nth-child(2) { display: none; }
+    .m-head .seg { width: 100%; } .seg button { padding: 0 13px; }
+    .d-price .p { font-size: 42px; } .d-head h1 { font-size: 28px; } .d-head { margin-bottom: 18px; }
+    .yax { width: 62px; font-size: 11px; } .axis { padding-right: 62px; }
+    .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 0; } .facts div:nth-child(4) { padding-left: 0; border-left: 0; } .facts b { font-size: 14px; }
+    .pred { grid-template-columns: minmax(0, 1fr); gap: 24px; } .gauge { max-width: 250px; } .g-ends { max-width: 250px; }
+    .report .sum { font-size: 16px; }
+    .reason { grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; } .reason .kind { grid-column: 1 / -1; font-size: 13px; }
+    .lk-ev { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; } .lk-ev .dt { grid-column: 1 / -1; font-size: 13px; color: var(--label2); }
+    .f-top { grid-template-columns: 104px minmax(0, 1fr) 30px; gap: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
 <nav class="nav" id="nav">
   <div class="nav-in">
-    <div class="nav-left">
-      <button class="back" id="back" aria-label="전체 보기로 돌아가기"><svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2 10l8 8"/></svg>주식</button>
-      <div class="appicon" id="brand" title="누르면 새로고침" role="button" aria-label="새로고침"><img class="bird" src="img/bird-icon.png" alt="" width="34" height="34"></div>
-    </div>
-    <div class="nav-title" id="navTitle">짹짹이 뱁새의 주식에 미쳐브럿어</div>
+    <button class="back" id="back" aria-label="첫 화면으로 돌아가기"><svg viewBox="0 0 10 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 1.5 1.5 8.5l7 7"/></svg>전체</button>
+    <button class="brand" id="brand" title="첫 화면으로 가고 새로고침"><img src="img/bird-icon.png" alt="" width="32" height="32"><span>짹짹이 뱁새의 주식에 미쳐브럿어</span></button>
+    <div class="nav-title" id="navTitle"></div>
     <div class="nav-right">
+      <div class="stamp" role="status"><span class="live-dot"></span><span class="stamp-text">불러오는 중</span></div>
       <button class="round" id="theme" aria-label="다크/라이트 모드"></button>
-      <button class="round" id="refresh" aria-label="새로고침"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
+      <button class="round" id="refresh" aria-label="새로고침" title="새로고침"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
     </div>
   </div>
 </nav>
-<main class="wrap">
-  <div id="view"><div class="loading">불러오는 중</div></div>
-  <div class="foot" id="foot"></div>
-</main>
+<div class="shell">
+  <aside class="side" id="side" aria-label="관심 종목"></aside>
+  <main class="main"><div class="main-in">
+    <div id="view"><div class="sk" style="height:292px;margin-bottom:16px"></div><div class="grid2"><div class="sk" style="height:430px"></div><div class="sk" style="height:430px"></div></div></div>
+    <div class="foot" id="foot"></div>
+  </div></main>
+</div>
 
 <script>
 const $ = (s) => document.querySelector(s);
 let DATA = null, SOURCE = null, STAMP = '불러오는 중';
 const cls = (c) => (c === '상승' ? 'up' : c === '하락' ? 'down' : 'flat');
 const sgn = (v) => (v > 0 ? 'up' : v < 0 ? 'down' : 'flat');
-const plus = (v) => (v > 0 ? '+' : '') + v;
+const plus = (v) => (v > 0 ? '+' + v : v < 0 ? '−' + String(v).slice(1) : '' + v);
 const confCls = (c) => (c === '높음' ? 'high' : c === '보통' ? 'mid' : '');
 const pct = (x) => (x == null ? '-' : Math.round(x * 100) + '%');
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -337,27 +357,30 @@ function marketStatus(s) {
 function setStamp(t) { STAMP = t; document.querySelectorAll('.stamp-text').forEach((e) => { e.textContent = t; }); }
 const stampHTML = () => `<div class="stamp"><span class="live-dot"></span><span class="stamp-text">${esc(STAMP)}</span></div>`;
 
+const CHEV = '<svg class="chev" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 1 5 5-5 5"/></svg>';
+const nm = (s) => esc(s.short || s.name);
+const pc = (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(2) + '%';
+const srcName = (x) => { const t = String(x ?? ''); return esc(/^https?:/.test(t) ? t.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '') : t); };
+const tone = (v) => `<span class="tone ${v > 0 ? 'p' : v < 0 ? 'n' : ''}">${v > 0 ? '호재' : v < 0 ? '악재' : '중립'}</span>`;
+
 // ---------- 작은 차트 ----------
 function spark(s) {
   const d = s.chart.slice(-60).map((r) => r.close);
-  const lo = Math.min(...d), hi = Math.max(...d), W = 120, H = 38;
-  const y = (v) => H - 4 - ((v - lo) / (hi - lo || 1)) * (H - 8);
-  const pts = d.map((v, i) => `${((i / (d.length - 1)) * W).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
-  const c = d[d.length - 1] >= d[0] ? 'var(--up)' : 'var(--down)';
-  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
-    <line x1="0" x2="${W}" y1="${y(d[0])}" y2="${y(d[0])}" stroke="var(--label3)" stroke-dasharray="1.5 3" vector-effect="non-scaling-stroke"/>
-    <polyline points="${pts}" fill="none" stroke="${c}" stroke-width="1.8" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
+  const lo = Math.min(...d), hi = Math.max(...d), W = 120, H = 32;
+  const y = (v) => H - 3 - ((v - lo) / (hi - lo || 1)) * (H - 6);
+  const pts = d.map((v, i) => `${((i / (d.length - 1 || 1)) * W).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="var(--label2)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
 }
 
 // 등락 버튼: 누르면 % ↔ 금액 (아이폰 주식 앱처럼)
 let CHG = ls('chg', 'pct');
 function chgText(s) {
   if (CHG === 'amt') { const a = s.price - s.prevClose; return (a > 0 ? '+' : a < 0 ? '−' : '') + money(Math.abs(a), s, false); }
-  return (s.changePct > 0 ? '+' : s.changePct < 0 ? '−' : '') + Math.abs(s.changePct).toFixed(2) + '%';
+  return pc(s.changePct);
 }
 function toggleChg(ev) { ev.preventDefault(); ev.stopPropagation(); CHG = CHG === 'pct' ? 'amt' : 'pct'; lsSet('chg', CHG); render(true, true); }
 
-// ---------- 첫 화면 ----------
+// ---------- 종목 목록 (넓은 화면: 왼쪽 고정 / 좁은 화면: 첫 화면 안) ----------
 const GROUPS = [
   { key: 'kr', name: '한국', groups: ['kr', 'kretf'] },
   { key: 'us', name: '미국', groups: ['us'] },
@@ -366,29 +389,54 @@ const GROUPS = [
 let FILTER = ls('filter', 'all');
 function seg(id, items, value) {
   const i = Math.max(0, items.findIndex((x) => x[0] === value));
-  return `<div class="seg" id="${id}" role="group" style="--n:${items.length}"><span class="thumb" style="width:calc((100% - 4px) / ${items.length});transform:translateX(${i * 100}%)"></span>
+  return `<div class="seg" data-seg="${id}" role="group"><span class="thumb" style="width:calc((100% - 4px) / ${items.length});transform:translateX(${i * 100}%)"></span>
     ${items.map(([v, t]) => `<button data-v="${v}" aria-pressed="${v === value}">${t}</button>`).join('')}</div>`;
 }
-function row(s) {
-  if (s.error) return `<div class="rowl"><div><div class="r-name">${esc(s.name)}</div><div class="r-sub err">불러오기 실패</div></div></div>`;
-  return `<a class="rowl" href="#/${s.id}">
-    <div><div class="r-name">${esc(s.short || s.name)}${lockPill(s)}</div>
-      <div class="r-sub"><span class="r-sym">${esc(s.kind === 'ETF' ? 'ETF' : s.symbol)} · </span>다음 거래일 <span class="r-call ${cls(s.call)}">${s.call} ${s.call === '하락' ? 100 - s.probUp : s.probUp}%</span></div></div>
+const filterSeg = () => seg('filter', [['all', '전체'], ['kr', '한국'], ['us', '미국'], ['cm', '원자재']], FILTER);
+function row(s, cur) {
+  if (s.error) return `<div class="rowl"><div><div class="r-name">${nm(s)}</div><div class="r-sub err">불러오기 실패</div></div></div>`;
+  return `<a class="rowl" href="#/${s.id}"${s.id === cur ? ' aria-current="page"' : ''}>
+    <div><div class="r-name">${nm(s)}</div>
+      <div class="r-sub"><span class="${s.call === '관망' ? '' : cls(s.call)}">${s.call === '관망' ? '관망' : s.call + ' 예보'}</span>${lockPill(s)}</div></div>
     ${spark(s)}
-    <div class="r-right"><div class="r-price num">${money(s.price, s)}</div><button class="chg ${sgn(s.changePct)}" data-chg>${chgText(s)}</button></div>
+    <div class="r-right"><div class="r-price num">${s.currency === 'KRW' ? money(s.price, s) : money(s.price, s, false)}</div><button class="chg ${sgn(s.changePct)}" data-chg title="누르면 퍼센트와 금액이 바뀌어요">${chgText(s)}</button></div>
   </a>`;
+}
+function watchlist(d, cur) {
+  return GROUPS.filter((g) => FILTER === 'all' || FILTER === g.key)
+    .map((g) => ({ ...g, items: d.stocks.filter((s) => g.groups.includes(s.group)) })).filter((g) => g.items.length)
+    .map((g) => `${FILTER === 'all' ? `<div class="g-name">${g.name}</div>` : ''}${g.items.map((s) => row(s, cur)).join('')}`).join('');
+}
+function sideView(d, route, id) {
+  return `<a class="s-link" href="#/"${route === 'home' ? ' aria-current="page"' : ''}>오늘의 예보</a>
+    <a class="s-link" href="#/global"${route === 'global' ? ' aria-current="page"' : ''}>국제 정세 <span class="num ${sgn(d.globalNews.score)}">${plus(d.globalNews.score)}</span></a>
+    ${filterSeg()}${watchlist(d, id)}`;
+}
+
+// ---------- 첫 화면 ----------
+const moodOf = (v) => (v <= -20 ? '악재 우세' : v >= 20 ? '호재 우세' : '팽팽해요');
+const scale = (p) => `<div class="scale"><i style="left:${Math.max(2, Math.min(98, p))}%"></i></div>`;
+const miniBar = (s) => { const p = s.probUp, c = s.call === '관망' ? 'var(--flat)' : s.call === '상승' ? 'var(--up)' : 'var(--down)'; return `<span class="bar"><b style="left:${Math.min(50, p)}%;width:${Math.abs(p - 50)}%;background:${c}"></b><i style="left:${p}%;background:${c}"></i></span>`; };
+function headline(d) {
+  const ok = d.stocks.filter((s) => !s.error), up = ok.filter((s) => s.changePct > 0).length, dn = ok.filter((s) => s.changePct < 0).length;
+  const top = ok.slice().sort((a, b) => Math.abs(b.changePct) - Math.abs(a.changePct))[0];
+  if (!top) return '지금은 시세를 못 불러왔어요. 잠시 뒤 새로고침해 주세요.';
+  const all = dn === ok.length ? `${ok.length}종목이 모두 내렸어요.` : up === ok.length ? `${ok.length}종목이 모두 올랐어요.` : `${up}종목은 오르고 ${dn}종목은 내렸어요.`;
+  return `가장 최근 장에서 ${all} 제일 크게 움직인 건 <b>${nm(top)} <span class="num ${sgn(top.changePct)}">${pc(top.changePct)}</span></b>`;
+}
+function forecastCard(d) {
+  return `<div class="card"><h2>다음 거래일 예보</h2>
+    <div class="fc-key"><span></span><span><span>내릴 쪽</span><span>반반</span><span>오를 쪽</span></span><span>오를 확률</span></div>
+    ${d.stocks.filter((s) => !s.error).map((s) => `<a class="fc" href="#/${s.id}"><span class="n">${nm(s)}</span>${miniBar(s)}<span class="v num"><span class="${cls(s.call)}">${s.call}</span><span>${s.probUp}%</span></span></a>`).join('')}</div>`;
 }
 function worldCard(d) {
-  const g = d.globalNews;
-  const lines = g.headlines.filter((h) => h.score !== 0).slice(0, 3);
-  const mood = g.score <= -20 ? '악재가 우세해요' : g.score >= 20 ? '호재가 우세해요' : '뚜렷한 쪽이 없어요';
-  return `<a class="card world" href="#/global">
-    <div><div class="k">국제 정세</div><div class="big num ${sgn(g.score)}">${plus(g.score)}</div><div class="muted small">${mood} · 뉴스 ${g.headlines.length}건</div></div>
-    <div><ul>${lines.map((h) => `<li><span class="dot ${h.score > 0 ? 'up' : 'down'}" style="flex:none"></span><span>${esc(tt(h))}</span></li>`).join('')}</ul>
-      <div class="muted small" style="text-align:right;margin-top:6px">자세히 보기 <span class="chev">›</span></div></div>
-  </a>`;
+  const g = d.globalNews, hl = g.headlines.filter((h) => h.score).concat(g.headlines.filter((h) => !h.score)).slice(0, 4);
+  return `<div class="card world"><h2>국제 정세</h2>
+    <div class="world-now"><b>${moodOf(g.score)}</b><span class="num ${sgn(g.score)}">${plus(g.score)}</span></div>
+    ${scale(50 + g.score / 2)}<div class="scale-ends"><span>악재</span><span>중립</span><span>호재</span></div>
+    <ul>${hl.map((h) => `<li>${tone(h.score)}<span>${esc(tt(h))}</span></li>`).join('')}</ul>
+    <a class="more-btn" href="#/global">뉴스 ${g.headlines.length}건과 해외 지표 보기</a></div>`;
 }
-// ---------- 락업(보호예수) 해제 ----------
 const fmtSh = (n) => (n >= 1e8 ? +(n / 1e8).toFixed(n >= 1e9 ? 1 : 2) + "억 주" : Math.round(n / 1e4).toLocaleString("ko-KR") + "만 주");
 const dayStr = (tz) => new Date().toLocaleDateString("en-CA", { timeZone: tz || "America/New_York" });
 const dDay = (date, tz) => Math.round((new Date(date + "T00:00:00Z") - new Date(dayStr(tz) + "T00:00:00Z")) / 86400000);
@@ -436,30 +484,28 @@ function lockupCard(s) {
 
 // ---------- 왜 올랐나 / 내렸나 보고서 ----------
 const STR = { 큼: 3, 보통: 2, 작음: 1 };
-const strDots = (s, dir) => `<span class="str ${dir > 0 ? "up" : "down"}" title="영향 ${s}">${[1, 2, 3].map((k) => `<i class="${k <= STR[s] ? "on" : ""}"></i>`).join("")}</span>`;
+const strDots = (s, dir) => `<span class="str ${dir > 0 ? 'up' : 'down'}" role="img" aria-label="영향 ${s}" title="영향 ${s}">${[1, 2, 3].map((k) => `<i class="${k <= STR[s] ? 'on' : ''}"></i>`).join('')}</span>`;
 function reportCard(s) {
-  const m = s.move; if (!m) return "";
-  const title = m.dir > 0 ? "왜 올랐을까" : m.dir < 0 ? "왜 내렸을까" : "오늘의 움직임";
+  const m = s.move; if (!m) return '';
+  const title = m.dir > 0 ? '왜 올랐을까' : m.dir < 0 ? '왜 내렸을까' : '오늘의 움직임';
+  const k = lockInfo(s), nx = k?.nextDated;
   return `<div class="card report" id="report">
-    <div class="rep-head"><h2>${title} <span class="muted" style="font-weight:400;font-size:14px">${+m.date.slice(5, 7)}월 ${+m.date.slice(8)}일 · <span class="${sgn(m.changePct)}">${plus(m.changePct.toFixed(2))}%</span></span></h2>
-      <button class="copy" data-copy="${esc(s.id)}">요약 복사</button></div>
-    <p class="sum">${esc(m.summary)}</p>
-    ${m.reasons.length ? `<div class="rs">${m.reasons.map((r) => `<div class="reason"><span class="kind">${esc(r.kind)}</span><span>${esc(r.text)}${r.top ? `<span class="top">“${esc(r.top)}”</span>` : ""}</span>${strDots(r.strength, m.dir)}</div>`).join("")}</div>` : ""}
-    ${m.news.length ? `<div style="margin-top:6px">${newsList(m.news.map((n) => ({ ...n, score: m.dir })), "mv-" + s.id)}</div>` : ""}
-    ${(() => { const k = lockInfo(s); if (!k) return ""; const nx = k.nextDated; return `<div class="reason" style="border-top:.5px solid var(--sep)"><span class="kind">다음 락업</span><span>${nx ? `${nx.date.replaceAll("-", ".")} (D-${dDay(nx.date, s.exchangeTz)}) 최대 ${fmtSh(nx.shares)}` : "정해진 날짜 없음"}${k.undated[0] ? `<span class="top">날짜 미정: ${esc(k.undated[0].cond)} 최대 ${fmtSh(k.undated[0].shares)}</span>` : ""}</span><a class="chev" href="#/${s.id}/lockup" style="text-decoration:none">›</a></div>`; })()}
-    <p class="faint tiny" style="margin:10px 0 0">해외 시장, 차트, 뉴스에서 같은 방향의 근거를 찾아 영향이 큰 순서로 정리한 자동 보고서예요. 원인을 단정하진 못해요.</p>
+    <div class="rep-head"><h2>${title}<span class="num ${sgn(m.changePct)}">${pc(m.changePct)}</span></h2><button class="copy" data-copy="${esc(s.id)}">요약 복사</button></div>
+    <p class="sum">${esc(m.summary).replace(/ -(\d)/g, ' −$1')}</p>
+    ${m.reasons.map((r) => `<div class="reason"><span class="kind">${esc(r.kind)}</span><span>${esc(r.text)}${r.top ? `<span class="top">“${esc(r.top)}”</span>` : ''}</span>${strDots(r.strength, m.dir)}</div>`).join('')}
+    ${k ? `<a class="reason" href="#/${s.id}/lockup" style="text-decoration:none"><span class="kind">다음 락업</span><span>${nx ? `${nx.date.replaceAll('-', '.')} (D-${dDay(nx.date, s.exchangeTz)}) 최대 ${fmtSh(nx.shares)}` : '정해진 날짜 없음'}${k.undated[0] ? `<span class="top">날짜 미정: ${esc(k.undated[0].cond)} 최대 ${fmtSh(k.undated[0].shares)}</span>` : ''}</span>${CHEV}</a>` : ''}
+    ${m.news.length ? newsList(m.news.map((n) => ({ ...n, score: m.dir })), 'mv-' + s.id) : ''}
+    <p class="note">해외 시장, 차트, 뉴스에서 같은 방향의 근거를 찾아 영향이 큰 순서로 정리한 자동 보고서예요. 원인을 단정하진 못해요.</p>
   </div>`;
 }
 function moversCard(d) {
   const ok = d.stocks.filter((s) => s.move && !s.error);
   const ups = ok.filter((s) => s.move.dir > 0).sort((a, b) => b.move.changePct - a.move.changePct);
   const downs = ok.filter((s) => s.move.dir < 0).sort((a, b) => a.move.changePct - b.move.changePct);
-  return `<div class="sec">왜 올랐을까 <small>오른 종목 ${ups.length}개</small></div>
-    ${ups.length ? `<div class="list movers">${ups.map((s) => `<a class="rowl" href="#/${s.id}/report">
-      <div><div class="r-name">${esc(s.short || s.name)} <span class="up num" style="font-size:15px">${plus(s.move.changePct.toFixed(2))}%</span></div>
-      <div class="why1">${esc(s.move.reasons[0] ? s.move.reasons[0].text : "뚜렷한 이유를 못 찾았어요")}</div></div><span class="chev">›</span></a>`).join("")}</div>`
-      : `<div class="card muted">오늘은 오른 종목이 없어요.</div>`}
-    ${downs.length ? `<div class="chips">내린 종목 ${downs.map((s) => `<a class="pill down" href="#/${s.id}/report">${esc(s.short || s.name)} ${plus(s.move.changePct.toFixed(2))}%</a>`).join("")}</div>` : ""}`;
+  const block = (title, arr) => (arr.length ? `<div class="sec">${title} <small>${arr.length}종목</small></div><div class="card movers">${arr.map((s) => `<a class="mv" href="#/${s.id}/report">
+      <div><div class="t"><span>${nm(s)}</span><span class="num ${sgn(s.move.changePct)}">${pc(s.move.changePct)}</span></div>
+      <div class="w">${esc(s.move.reasons[0] ? s.move.reasons[0].text : '뚜렷한 이유를 못 찾았어요')}</div></div>${CHEV}</a>`).join('')}</div>` : '');
+  return block('왜 올랐을까', ups) + block('왜 내렸을까', downs);
 }
 function copyReport(id) {
   const s = DATA.stocks.find((x) => x.id === id); if (!s?.move) return;
@@ -468,31 +514,35 @@ function copyReport(id) {
   navigator.clipboard?.writeText(txt).then(() => { const b = document.querySelector(`[data-copy="${id}"]`); if (b) { b.textContent = "복사했어요"; setTimeout(() => { b.textContent = "요약 복사"; }, 1600); } });
 }
 function summaryView(d) {
-  const sections = GROUPS.filter((g) => FILTER === 'all' || FILTER === g.key)
-    .map((g) => ({ ...g, items: d.stocks.filter((s) => g.groups.includes(s.group)) })).filter((g) => g.items.length);
-  return `<div class="hero"><div class="hero-txt"><div class="tag">짹짹! 오늘의 주가 예보</div><h1><span>짹짹이 뱁새의</span> <span>주식에 미쳐브럿어</span></h1><div class="date">${today()}</div>${stampHTML()}</div><img class="hero-bird" src="img/bird-hero.jpg" alt="안경 쓰고 주식 차트 보는 귀여운 뱁새" onclick="this.classList.remove('hop');void this.offsetWidth;this.classList.add('hop')"></div>
-    ${worldCard(d)}
-    ${moversCard(d)}
-    <div class="sec" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">관심 종목
-      ${seg('filter', [['all', '전체'], ['kr', '한국'], ['us', '미국'], ['cm', '원자재']], FILTER)}</div>
-    ${sections.map((g, k) => `${FILTER === 'all' ? `<div class="muted small" style="margin:${k ? 22 : 4}px 20px 8px">${g.name}</div>` : ''}<div class="list">${g.items.map(row).join('')}</div>`).join('')}`;
+  return `<section class="hero"><div class="hero-txt"><div class="date">${today()}</div><h1><span>짹짹이 뱁새의</span> <span>주식에 미쳐브럿어</span></h1><p>${headline(d)}</p></div>
+      <img class="hero-bird" src="img/bird-hero.jpg" width="440" height="348" alt="안경 쓰고 주식 차트를 가리키는 뱁새" onclick="this.classList.remove('hop');void this.offsetWidth;this.classList.add('hop')"></section>
+    <section class="only-m">${stampHTML()}<div class="m-head" style="margin-top:22px"><h2 class="sec">관심 종목</h2>${filterSeg()}</div><div class="card">${watchlist(d)}</div><div class="gap"></div></section>
+    <div class="grid2">${forecastCard(d)}${worldCard(d)}</div>
+    ${moversCard(d)}`;
 }
 
 // ---------- 종목 상세: 큰 차트 ----------
 let RANGE = +ls('range', 66), MODE = ls('mode', 'line');
+function niceTicks(lo, hi, want) {
+  const raw = (hi - lo) / want, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map((k) => k * mag).find((x) => x >= raw);
+  const out = []; for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) out.push(v);
+  return { out, step };
+}
 function bigChart(s) {
   const d = s.chart.slice(-RANGE), n = d.length;
-  const W = 1000, H = 300, VH = 46, top = 8, bot = H - VH - 14;
-  const keys = MODE === 'candle' ? ['high', 'low', 'bbU', 'bbL'] : ['close'];
+  const W = 1000, H = 300, VH = 40, top = 8, bot = H - VH - 16;
+  const keys = MODE === 'candle' ? ['high', 'low', 'bbU', 'bbL', 'ma20', 'ma60'] : ['close'];
   const vals = d.flatMap((r) => keys.map((k) => r[k]).filter((x) => x != null));
   let lo = Math.min(...vals), hi = Math.max(...vals); const padv = (hi - lo) * 0.06 || 1; lo -= padv; hi += padv;
-  const x = (i) => (n === 1 ? W / 2 : (i / (n - 1)) * W);
+  const bw = W / n, x = (i) => (i + 0.5) * bw;
   const y = (v) => top + (1 - (v - lo) / (hi - lo)) * (bot - top);
-  const first = d[0].close, last = d[n - 1].close, rising = last >= first;
-  const col = rising ? 'var(--up)' : 'var(--down)';
-  const vmax = Math.max(...d.map((r) => r.volume)) || 1, bw = W / n;
-  const vols = d.map((r, i) => `<rect x="${(x(i) - bw * 0.32).toFixed(1)}" y="${(H - (r.volume / vmax) * VH).toFixed(1)}" width="${(bw * 0.64).toFixed(1)}" height="${((r.volume / vmax) * VH).toFixed(1)}" rx="1" fill="var(--label3)" opacity=".4"/>`).join('');
+  const first = d[0].close, last = d[n - 1].close, col = last >= first ? 'var(--up)' : 'var(--down)';
+  const vmax = Math.max(...d.map((r) => r.volume || 0)) || 1;
+  const vols = d.map((r, i) => { const h = ((r.volume || 0) / vmax) * VH; return `<rect x="${(x(i) - bw * 0.32).toFixed(1)}" y="${(H - h).toFixed(1)}" width="${(bw * 0.64).toFixed(1)}" height="${h.toFixed(1)}" fill="var(--label3)" opacity=".45"/>`; }).join('');
   const path = (k) => d.map((r, i) => (r[k] == null ? null : `${x(i).toFixed(1)},${y(r[k]).toFixed(1)}`)).filter(Boolean).join(' ');
+  const tk = niceTicks(lo, hi, 4), dec = s.currency === 'KRW' || tk.step >= 1 ? 0 : 2;
+  const gridl = tk.out.map((v) => `<line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--sep)" vector-effect="non-scaling-stroke"/>`).join('');
+  const ylab = tk.out.map((v) => `<span style="top:${(y(v) / H * 100).toFixed(2)}%">${v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec })}</span>`).join('');
   let body = '';
   if (MODE === 'candle') {
     const band = d.map((r, i) => [i, r]).filter(([, r]) => r.bbU != null);
@@ -500,29 +550,29 @@ function bigChart(s) {
     body = `<polygon points="${bandPath}" fill="var(--fill2)"/>` + d.map((r, i) => {
       const c = r.close >= r.open ? 'var(--up)' : 'var(--down)';
       const t = y(Math.max(r.open, r.close)), b = y(Math.min(r.open, r.close));
-      return `<line x1="${x(i)}" x2="${x(i)}" y1="${y(r.high)}" y2="${y(r.low)}" stroke="${c}" stroke-width="1" vector-effect="non-scaling-stroke"/><rect x="${x(i) - bw * 0.34}" y="${t}" width="${bw * 0.68}" height="${Math.max(1, b - t)}" rx="1" fill="${c}"/>`;
+      return `<line x1="${x(i)}" x2="${x(i)}" y1="${y(r.high)}" y2="${y(r.low)}" stroke="${c}" stroke-width="1" vector-effect="non-scaling-stroke"/><rect x="${x(i) - bw * 0.34}" y="${t}" width="${bw * 0.68}" height="${Math.max(1, b - t)}" fill="${c}"/>`;
     }).join('') +
       `<polyline points="${path('ma20')}" fill="none" stroke="var(--orange)" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
        <polyline points="${path('ma60')}" fill="none" stroke="var(--purple)" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`;
   } else {
     const line = path('close');
-    body = `<defs><linearGradient id="fillg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".28"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
-      <polygon points="0,${bot} ${line} ${W},${bot}" fill="url(#fillg)"/>
-      <polyline points="${line}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+    body = `<defs><linearGradient id="fillg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".26"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
+      <polygon points="${x(0)},${bot} ${line} ${x(n - 1)},${bot}" fill="url(#fillg)"/>
+      <polyline points="${line}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`;
   }
-  const base = `<line x1="0" x2="${W}" y1="${y(first)}" y2="${y(first)}" stroke="var(--label3)" stroke-dasharray="2 4" vector-effect="non-scaling-stroke"/>`;
-  const chg = (last / first - 1) * 100;
-  const label = RANGE <= 22 ? '1개월' : RANGE <= 66 ? '3개월' : '6개월';
-  return `<div class="card chart-card">
+  const chg = (last / first - 1) * 100, short = n < RANGE;
+  const label = short ? '상장 후' : RANGE <= 22 ? '1개월' : RANGE <= 66 ? '3개월' : '6개월';
+  const md = (r) => +r.date.slice(5, 7) + '월 ' + +r.date.slice(8) + '일';
+  return `<section>
     <div class="chart-bar">${seg('range', [['22', '1개월'], ['66', '3개월'], ['130', '6개월']], String(RANGE))}${seg('mode', [['line', '선'], ['candle', '캔들']], MODE)}</div>
-    <div class="readout num" id="readout">${label} <b class="${sgn(chg)}">${plus(chg.toFixed(2))}%</b></div>
-    <div class="cwrap" id="cwrap" data-n="${n}" data-lo="${lo}" data-hi="${hi}" data-top="${top}" data-bot="${bot}" data-h="${H}">
-      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="${esc(s.name)} ${label} 차트">${base}${body}${vols}</svg>
+    <div class="readout num" id="readout"><span>${label} 동안</span><b class="${sgn(chg)}">${pc(chg)}</b></div>
+    <div class="plot"><div class="cwrap" id="cwrap" data-lo="${lo}" data-hi="${hi}" data-top="${top}" data-bot="${bot}" data-h="${H}">
+      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(s.name)} ${label} 차트">${gridl}${body}${vols}</svg>
       <div class="cursor" id="ccur"></div><div class="knob" id="cknob" style="background:${col}"></div>
-    </div>
-    <div class="axis num"><span>${d[0].date.slice(5).replace('-', '.')}</span><span>${d[Math.floor(n / 2)].date.slice(5).replace('-', '.')}</span><span>${d[n - 1].date.slice(5).replace('-', '.')}</span></div>
-    ${MODE === 'candle' ? `<div class="legend"><span><i style="background:var(--orange)"></i>20일선</span><span><i style="background:var(--purple)"></i>60일선</span><span><i style="background:var(--fill);height:8px"></i>볼린저밴드</span><span>아래 막대는 거래량</span></div>` : ''}
-  </div>`;
+    </div><div class="yax num" aria-hidden="true">${ylab}</div></div>
+    <div class="axis num"><span>${md(d[0])}</span><span>${md(d[Math.floor(n / 2)])}</span><span>${md(d[n - 1])}</span></div>
+    ${MODE === 'candle' ? `<div class="legend"><span><i style="background:var(--orange)"></i>20일선</span><span><i style="background:var(--purple)"></i>60일선</span><span><i style="background:var(--fill);height:9px"></i>볼린저밴드</span><span>아래 막대는 거래량</span></div>` : ''}
+  </section>`;
 }
 // 차트 위를 손가락/마우스로 훑으면 그날 가격을 보여줌
 function wireChart(s) {
@@ -532,92 +582,93 @@ function wireChart(s) {
   const { lo, hi, top, bot, h } = Object.fromEntries(Object.entries(el.dataset).map(([k, v]) => [k, +v]));
   const show = (cx) => {
     const r = el.getBoundingClientRect();
-    const i = Math.max(0, Math.min(n - 1, Math.round(((cx - r.left) / r.width) * (n - 1))));
-    const px = n === 1 ? r.width / 2 : (i / (n - 1)) * r.width;
-    const sh = el.querySelector('svg').getBoundingClientRect().height;
-    const py = (top + (1 - (d[i].close - lo) / (hi - lo)) * (bot - top)) / h * sh;
+    const i = Math.max(0, Math.min(n - 1, Math.floor(((cx - r.left) / r.width) * n)));
+    const px = ((i + 0.5) / n) * r.width, py = (top + (1 - (d[i].close - lo) / (hi - lo)) * (bot - top)) / h * r.height;
     cur.style.display = knob.style.display = 'block';
     cur.style.left = px + 'px'; knob.style.left = px + 'px'; knob.style.top = py + 'px';
     const c = (d[i].close / d[0].close - 1) * 100;
-    ro.innerHTML = `${d[i].date.replaceAll('-', '.')} · <b>${money(d[i].close, s, false)}</b> <span class="${sgn(c)}">${plus(c.toFixed(2))}%</span> · 거래량 ${Math.round(d[i].volume).toLocaleString('ko-KR')}`;
+    ro.innerHTML = `<span>${d[i].date.replaceAll('-', '.')}</span><b>${money(d[i].close, s, false)}</b><b class="${sgn(c)}">${pc(c)}</b><span>거래량 ${Math.round(d[i].volume || 0).toLocaleString('ko-KR')}</span>`;
   };
   const hide = () => { cur.style.display = knob.style.display = 'none'; ro.innerHTML = keep; };
   el.addEventListener('pointermove', (e) => show(e.clientX));
   el.addEventListener('pointerdown', (e) => show(e.clientX));
   el.addEventListener('pointerleave', hide);
+  el.addEventListener('pointercancel', hide);
   el.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') hide(); });
 }
+const fmtVol = (v) => (!v ? '-' : v >= 1e8 ? (v / 1e8).toFixed(1) + '억' : v >= 1e4 ? Math.round(v / 1e4).toLocaleString('ko-KR') + '만' : Math.round(v).toLocaleString('ko-KR'));
+function facts(s) {
+  const r = s.chart[s.chart.length - 1], per = s.chart.length >= 120 ? '6개월' : '상장 후';
+  const m = (v) => (v == null ? '-' : money(v, s, false));
+  return `<div class="facts num">${[['시가', m(r.open)], ['고가', m(r.high)], ['저가', m(r.low)], ['거래량', fmtVol(r.volume)], [per + ' 최고', m(Math.max(...s.chart.map((x) => x.high ?? x.close)))], [per + ' 최저', m(Math.min(...s.chart.map((x) => x.low ?? x.close)))]]
+    .map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>`;
+}
 
-function ringSVG(p, color) {
-  const r = 52, c = 2 * Math.PI * r;
-  return `<svg viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="${r}" fill="none" stroke="var(--fill)" stroke-width="13"/>
-    <circle class="arc" cx="66" cy="66" r="${r}" fill="none" stroke="${color}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${RING_ANIM ? c : c * (1 - p / 100)}" data-off="${c * (1 - p / 100)}"/></svg>`;
+// 확률 계기판: 왼쪽 파랑(내림) - 오른쪽 빨강(오름), 점이 오를 확률
+function gauge(p) {
+  const deg = (p / 100) * 180;
+  return `<svg viewBox="0 0 240 132" aria-hidden="true"><defs><linearGradient id="gg" gradientUnits="userSpaceOnUse" x1="14" x2="226" y1="0" y2="0"><stop offset="0" stop-color="#0a84ff"/><stop offset=".3" stop-color="#6fb3f5"/><stop offset=".5" stop-color="#9a9aa0"/><stop offset=".7" stop-color="#f59a93"/><stop offset="1" stop-color="#ff453a"/></linearGradient></defs>
+    <path d="M14 120a106 106 0 0 1 212 0" fill="none" stroke="url(#gg)" stroke-width="12" stroke-linecap="round"/>
+    <g class="hand" data-deg="${deg}" style="transform:rotate(${GAUGE_ANIM ? 90 : deg}deg)"><circle cx="14" cy="120" r="11" fill="var(--hand)" stroke="var(--surface)" stroke-width="5"/></g></svg>`;
 }
 function factor(p) {
-  const r = p.val / p.max, w = Math.abs(r) * 50, left = r >= 0 ? 50 : 50 - w;
+  const r = p.val / p.max, w = Math.min(50, Math.abs(r) * 50), left = r >= 0 ? 50 : 50 - w, v = Math.round(p.val);
   return `<div class="factor"><div class="f-top"><span>${esc(p.key)}</span>
     <div class="f-bar"><div style="left:${left}%;width:${w}%;background:${r >= 0 ? 'var(--up)' : 'var(--down)'}"></div></div>
-    <span class="f-val num ${sgn(Math.round(p.val))}">${plus(Math.round(p.val))}</span></div>
-    <div class="f-why">${esc(p.why)}${p.weight != null ? ` · 이 종목 가중치 ${plus(p.weight)}` : ''}</div></div>`;
+    <span class="f-val num ${sgn(v)}">${plus(v)}</span></div>
+    <div class="f-why">${esc(p.why)}${p.weight != null ? `, 이 종목 가중치 ${plus(p.weight)}` : ''}</div></div>`;
 }
 const SHOW_NEWS = {};
 function newsList(arr, key) {
   const all = SHOW_NEWS[key], list = all ? arr : arr.slice(0, 6);
-  return `<ul class="news">${list.map((h) => `<li><span class="tone ${h.score > 0 ? 'p' : h.score < 0 ? 'n' : ''}" title="${h.score > 0 ? '호재' : h.score < 0 ? '악재' : '중립'}"></span>
-    <div><a href="${esc(h.link)}" target="_blank" rel="noopener">${esc(tt(h))}</a>${h.ko ? `<div class="orig">${esc(h.title)}</div>` : ''}
-    <div class="src">${esc(h.source)} · ${ago(h.time)}${h.ko ? ' · 번역' : ''}${h.score ? ` · <span class="${h.score > 0 ? 'up' : 'down'}">${h.score > 0 ? '호재' : '악재'}</span>` : ''}</div></div></li>`).join('')}</ul>
+  return `<ul class="news">${list.map((h) => `<li>${tone(h.score)}
+    <div><a href="${esc(h.link)}" target="_blank" rel="noopener">${esc(tt(h))}</a>${h.ko ? `<div class="orig" title="${esc(h.title)}">${esc(h.title)}</div>` : ''}
+    <div class="src"><span>${srcName(h.source)}</span><span>${ago(h.time)}</span>${h.ko ? '<span>번역</span>' : ''}</div></div></li>`).join('')}</ul>
     ${arr.length > 6 ? `<button class="more-btn" data-more="${key}">${all ? '접기' : `${arr.length - 6}건 더 보기`}</button>` : ''}`;
 }
 
 function detailView(s, d) {
-  if (s.error) return `<div class="card err">데이터를 못 가져왔어요: ${esc(s.error)}</div>`;
+  if (s.error) return `<div class="card err">${esc(s.name)} 데이터를 못 가져왔어요: ${esc(s.error)}. 새로고침을 눌러 주세요.</div>`;
   const m = s.tech.model, w = s.week, rec = s.record;
   const mk = s.market?.used === 'in-tech' ? '차트에 포함' : s.market?.used ? plus(Math.round(s.market.score)) : s.market?.name ? '새 정보 없음' : '-';
-  const upP = s.probUp, callP = s.call === '하락' ? 100 - upP : upP;
-  const ringCol = s.call === '상승' ? 'var(--up)' : s.call === '하락' ? 'var(--down)' : 'var(--flat)';
   const nUp = s.headlines.filter((h) => h.score > 0).length, nDn = s.headlines.filter((h) => h.score < 0).length;
-  return `<div class="d-head">
-      <h1>${esc(s.name)}</h1><div class="sym">${esc(s.symbol)} · ${esc(s.kind || '')}</div>
-      <div class="d-price"><span class="p num">${money(s.price, s)}</span><span class="c num ${sgn(s.changePct)}">${chgText(s)}</span></div>
-      <div class="d-meta">${s.asOf ? when(s.asOf) + ' 기준' : s.date + ' 기준'} ${marketStatus(s)}</div>
-      ${stampHTML()}
+  const test = (k, v) => `<div class="test"><span>${k}</span><span class="b"><i style="width:${Math.round(v * 100)}%"></i></span><span class="v num">${pct(v)}</span></div>`;
+  return `<header class="d-head"><div>
+      <h1>${esc(s.name)}</h1><div class="sym">${esc(s.symbol)}</div>
+      <div class="d-price num"><span class="p">${money(s.price, s)}</span><button class="c ${sgn(s.changePct)}" data-chg style="border:0;background:none;padding:0;cursor:pointer" title="누르면 퍼센트와 금액이 바뀌어요">${chgText(s)}</button></div></div>
+      <div class="d-meta">${marketStatus(s)}<span>${s.asOf ? when(s.asOf) : s.date} 기준</span></div>
+    </header>
+    ${bigChart(s)}${facts(s)}
+    <div class="card pred">
+      <div><div class="gauge" role="img" aria-label="다음 거래일 ${s.call}, 오를 확률 ${s.probUp}%">${gauge(s.probUp)}<div class="mid"><div class="call ${cls(s.call)}">${s.call}</div><span class="num">오를 확률 ${s.probUp}%</span></div></div>
+        <div class="g-ends"><span>내릴 쪽</span><span>오를 쪽</span></div></div>
+      <div><h2>다음 거래일 예보</h2>
+        <div class="stat"><span class="k">신뢰도</span><span class="v ${s.confidence === '높음' ? '' : 'muted'}">${s.confidence}</span></div>
+        <div class="stat"><span class="k">종합 점수</span><span class="v num ${sgn(s.final)}">${plus(s.final)}</span></div>
+        <div class="stat"><span class="k">차트 (${s.tech.mode === 'learned' ? '맞춤 학습' : '기본 규칙'})</span><span class="v num ${sgn(Math.round(s.tech.score))}">${plus(Math.round(s.tech.score))}</span></div>
+        <div class="stat"><span class="k">뉴스와 국제 정세</span><span class="v num ${sgn(s.newsScore)}">${plus(s.newsScore)}</span></div>
+        <div class="stat"><span class="k">${esc(s.market?.name || '시장 선행지표')}${s.market?.changePct != null ? ' ' + plus(s.market.changePct) + '%' : ''}</span><span class="v num">${mk}</span></div>
+        <div class="stat"><span class="k">1주 뒤</span><span class="v num ${cls(w.call)}">${w.call}${w.probUp != null ? ` ${w.probUp}%` : ''}</span></div>
+      </div>
     </div>
     ${reportCard(s)}
-    <div class="gap"></div>
-    ${bigChart(s)}
-    <div class="gap"></div>
+    <h2 class="sec">왜 이렇게 예보했나</h2>
     <div class="grid2">
-      <div class="card pred">
-        <div class="ring">${ringSVG(callP, ringCol)}<div class="mid"><b class="num">${callP}%</b><span>${s.call === '관망' ? '상승 확률' : s.call + ' 확률'}</span></div></div>
-        <div><div class="k">다음 거래일</div><div class="call ${cls(s.call)}">${s.call}</div>
-          <div class="pills"><span class="pill ${confCls(s.confidence)}">신뢰도 ${s.confidence}</span><span class="pill">종합 ${plus(s.final)}</span></div></div>
-      </div>
-      <div class="card stats">
-        <div class="stat"><div class="k">차트 ${s.tech.mode === 'learned' ? '맞춤 학습' : '기본 규칙'}</div><div class="v num ${sgn(Math.round(s.tech.score))}">${plus(Math.round(s.tech.score))}</div></div>
-        <div class="stat"><div class="k">뉴스 · 국제 정세 포함</div><div class="v num ${sgn(s.newsScore)}">${plus(s.newsScore)}</div></div>
-        <div class="stat"><div class="k">${esc(s.market?.name || '시장 선행지표')}${s.market?.changePct != null ? ' ' + plus(s.market.changePct) + '%' : ''}</div><div class="v" style="font-size:${/^[+-]?\d+$/.test(mk) ? 22 : 16}px">${mk}</div></div>
-        <div class="stat"><div class="k">1주 뒤</div><div class="v ${cls(w.call)}">${w.call}${w.probUp != null ? ` <small class="num">${w.probUp}%</small>` : ''}</div></div>
-      </div>
-    </div>
-    <div class="sec">왜 이렇게 예측했나</div>
-    <div class="grid2">
-      <div class="card"><h2>차트 신호</h2><p class="lead">오른쪽은 오를 근거, 왼쪽은 내릴 근거예요.</p>${s.tech.parts.map(factor).join('')}</div>
-      <div class="card"><h2>이 예측, 얼마나 믿을 만할까</h2><p class="lead">${esc(m.reason)}. 학습에 안 쓴 최근 120거래일로 시험한 성적이에요.</p>
-        ${m.testAcc != null ? `<div class="tests">
-          <div class="test"><div class="k">학습 모델</div><div class="v num">${pct(m.testAcc)}</div></div>
-          <div class="test"><div class="k">기본 규칙</div><div class="v num">${pct(m.ruleAcc)}</div></div>
-          <div class="test"><div class="k">그냥 찍기</div><div class="v num">${pct(m.baseline)}</div></div></div>` : '<p class="muted small">상장한 지 얼마 안 돼 시험 성적이 아직 없어요.</p>'}
-        ${w.note ? `<p class="muted small" style="margin:14px 0 0">${esc(w.note)}</p>` : ''}
-        <div style="margin-top:18px;display:flex;justify-content:space-between;align-items:baseline"><h2>실제 적중</h2><span class="score-big num">${rec.hit}<span class="faint" style="font-size:18px">/${rec.total}</span></span></div>
-        ${rec.recent.slice(0, 6).map((e) => `<div class="rec"><span class="num">${e.baseDate.slice(5).replace('-', '.')} <span class="${cls(e.call)}" style="font-weight:600;margin-left:6px">${e.call}</span> <span class="muted">${e.probUp}%</span></span>
-          <span class="res num">${e.result ? `<span class="${cls(e.result.actual)}">${e.result.actual} ${plus(e.result.changePct)}%</span>` : '<span class="muted">결과 대기</span>'}</span>
-          <span class="mark ${e.result ? (e.result.hit == null ? 'wait' : e.result.hit ? 'ok' : 'no') : 'wait'}" title="${e.result ? (e.result.hit == null ? '관망(채점 제외)' : e.result.hit ? '적중' : '빗나감') : '대기'}">${e.result ? (e.result.hit == null ? '–' : e.result.hit ? '✓' : '✕') : '·'}</span></div>`).join('')}
-        <p class="faint tiny" style="margin:10px 0 0">다음 거래일 종가가 나오면 자동으로 채점해요. 관망은 채점에서 빠져요.</p>
+      <div class="card"><h2>차트 신호</h2><p class="lead">막대가 오른쪽이면 오를 근거, 왼쪽이면 내릴 근거예요.</p>${s.tech.parts.map(factor).join('')}</div>
+      <div class="stack">
+        <div class="card"><h2>얼마나 믿을 만할까</h2><p class="lead">${esc(m.reason)}. 학습에 안 쓴 최근 120거래일로 시험한 적중률이에요.</p>
+          ${m.testAcc != null ? `<div class="tests">${test('학습 모델', m.testAcc)}${test('기본 규칙', m.ruleAcc)}${test('그냥 찍기', m.baseline)}</div>` : '<p class="muted">상장한 지 얼마 안 돼 시험 성적이 아직 없어요.</p>'}
+          ${w.note ? `<p class="note">${esc(w.note)}.</p>` : ''}</div>
+        <div class="card"><div class="rec-h"><h2>실제 적중</h2><span class="score-big num">${rec.total ? `${rec.total}번 중 ${rec.hit}번` : '채점 전'}</span></div>
+          ${rec.recent.slice(0, 7).map((e) => `<div class="rec num"><span class="muted">${e.baseDate.slice(5).replace('-', '.')}</span><span><b class="${cls(e.call)}">${e.call}</b><span class="muted">${e.probUp}%</span></span>
+            <span>${e.result ? `<span class="${cls(e.result.actual)}">${e.result.actual} ${pc(+e.result.changePct)}</span>` : '<span class="muted">결과 대기</span>'}</span>
+            <span class="mark ${e.result ? (e.result.hit == null ? 'wait' : e.result.hit ? 'ok' : 'no') : 'wait'}" title="${e.result ? (e.result.hit == null ? '관망(채점 제외)' : e.result.hit ? '적중' : '빗나감') : '대기'}">${e.result ? (e.result.hit == null ? '–' : e.result.hit ? '✓' : '✕') : '·'}</span></div>`).join('')}
+          <p class="note">다음 거래일 종가가 나오면 자동으로 채점해요. 관망은 채점에서 빠져요.</p></div>
       </div>
     </div>
     ${lockupCard(s)}
-    <div class="sec">뉴스 <small>호재 ${nUp} · 악재 ${nDn}</small></div>
-    <div class="card">${newsList(s.headlines, s.id)}</div>`;
+    <h2 class="sec">뉴스 <small>호재 ${nUp}건, 악재 ${nDn}건</small></h2>
+    <div class="card">${s.headlines.length ? newsList(s.headlines, s.id) : '<p class="muted">최근 4일 안에 나온 뉴스가 없어요.</p>'}</div>`;
 }
 
 function globalView(d) {
@@ -629,50 +680,50 @@ function globalView(d) {
   }
   const inds = [...byName.values()].map((x) => ({ ...x, users: d.stocks.filter((o) => o.globals?.used.includes(x.name)).map((o) => o.short || o.name) }));
   const nUp = g.headlines.filter((h) => h.score > 0).length, nDn = g.headlines.filter((h) => h.score < 0).length;
-  return `<div class="d-head"><h1>국제 정세</h1><div class="sym">금리, 관세, 전쟁과 지정학, 미중 반도체 규제, 외국인 수급</div>
-      <div class="d-price"><span class="p num ${sgn(g.score)}">${plus(g.score)}</span><span class="c muted">${g.score <= -20 ? '악재 우세' : g.score >= 20 ? '호재 우세' : '중립'}</span></div>
-      <div class="d-meta">뉴스 ${g.headlines.length}건 · 모든 종목의 뉴스 점수에 ${Math.round(g.weight * 100)}% 반영</div>${stampHTML()}</div>
-    <div class="grid2">
-      <div class="card"><h2>해외 시장 지표</h2><p class="lead">최근 하루 변화예요. 과거 2년 데이터로 실제로 맞았던 지표만 종목별로 골라 써요.</p>
-        ${inds.map((x) => `<div class="ind"><div>${esc(x.name)}<div class="muted tiny">${x.users.length ? esc(x.users.join(', ')) + '에 반영' : '효과가 낮아 안 씀'}</div></div><div class="num" style="text-align:right">${x.v == null ? '<span class="faint">아직 새 값 없음</span>' : `<span class="${sgn(parseFloat(x.why))}">${esc((x.why || '').split(' (')[0].replace(/^(\d)/, '+$1'))}</span>`}</div></div>`).join('')}</div>
+  return `<header class="d-head"><div><h1>국제 정세</h1><div class="sym">금리, 관세, 전쟁과 지정학, 미중 반도체 규제, 외국인 수급</div>
+      <div class="d-price"><span class="p">${moodOf(g.score)}</span><span class="c num ${sgn(g.score)}">${plus(g.score)}</span></div></div></header>
+    <div class="card g-card">${scale(50 + g.score / 2)}<div class="scale-ends"><span>악재 −100</span><span>중립 0</span><span>호재 +100</span></div>
+      <p class="note">뉴스 ${g.headlines.length}건을 읽고 매긴 점수예요. 모든 종목의 뉴스 점수에 ${Math.round(g.weight * 100)}% 반영돼요.</p></div>
+    <div class="grid2" style="align-items:start">
       <div class="card"><h2>국제 정세 뉴스</h2><p class="lead">호재 ${nUp}건, 악재 ${nDn}건</p>${newsList(g.headlines, 'global')}</div>
+      <div class="card"><h2>해외 시장 지표</h2><p class="lead">최근 하루 변화예요. 과거 2년 동안 실제로 맞았던 지표만 종목별로 골라 써요.</p>
+        ${inds.map((x) => `<div class="ind"><div>${esc(x.name)}<div class="muted small">${x.users.length ? esc(x.users.join(', ')) + '에 반영' : '효과가 낮아 안 씀'}</div></div><div class="num">${x.v == null ? '<span class="faint small">새 값 없음</span>' : `<span class="${sgn(parseFloat(x.why))}">${esc((x.why || '').split(' (')[0].replace(/^(\d)/, '+$1').replace(/^-/, '−'))}</span>`}</div></div>`).join('')}</div>
     </div>`;
 }
 
 // ---------- 화면 그리기 ----------
-let lastRoute = null, RING_ANIM = true;
+let lastKey = null, GAUGE_ANIM = true;
 function render(keepScroll, quiet) {
   if (!DATA) return;
   const [id, sub] = location.hash.replace(/^#\/?/, '').split('/');
   const st = DATA.stocks.find((s) => s.id === id);
-  const route = id === 'global' ? 'global' : st ? 'stock' : 'home';
-  const view = $('#view');
-  RING_ANIM = !quiet;
+  const route = id === 'global' ? 'global' : st ? 'stock' : 'home', key = route + (st ? st.id : '');
+  const view = $('#view'), side = $('#side'), top = side.scrollTop;
+  GAUGE_ANIM = !quiet;
   view.innerHTML = route === 'global' ? globalView(DATA) : st ? detailView(st, DATA) : summaryView(DATA);
-  $('#nav').classList.toggle('detail', route !== 'home');
-  $('#navTitle').textContent = route === 'global' ? '국제 정세' : st ? (st.short || st.name) : '짹짹이 뱁새의 주식에 미쳐브럿어';
-  document.title = (st ? st.name + ' · ' : route === 'global' ? '국제 정세 · ' : '') + '짹짹이 뱁새의 주식에 미쳐브럿어';
-  if (!quiet && lastRoute && lastRoute !== route) { view.classList.remove('push', 'pop'); void view.offsetWidth; view.classList.add(route === 'home' ? 'pop' : 'push'); }
-  lastRoute = route;
+  side.innerHTML = sideView(DATA, route, st?.id); side.scrollTop = top;
+  document.body.classList.toggle('detail', route !== 'home');
+  $('#navTitle').textContent = route === 'global' ? '국제 정세' : st ? (st.short || st.name) : '';
+  document.title = (st ? st.name + ' - ' : route === 'global' ? '국제 정세 - ' : '') + '짹짹이 뱁새의 주식에 미쳐브럿어';
+  if (!quiet && lastKey && lastKey !== key) { view.classList.remove('push'); void view.offsetWidth; view.classList.add('push'); }
+  lastKey = key;
   if (!keepScroll) window.scrollTo(0, 0);
   wire(st);
-  if (!keepScroll && (sub === 'report' || sub === 'lockup')) { const r = $('#' + sub); if (r) window.scrollTo(0, r.getBoundingClientRect().top + scrollY - 64); }
+  if (!keepScroll && (sub === 'report' || sub === 'lockup')) { const r = $('#' + sub); if (r) window.scrollTo(0, r.getBoundingClientRect().top + scrollY - 72); }
 }
 function wire(st) {
-  document.querySelectorAll('[data-past]').forEach((b) => b.addEventListener('click', () => { SHOW_PAST[b.dataset.past] = !SHOW_PAST[b.dataset.past]; render(true, true); }));
-  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => copyReport(b.dataset.copy)));
-  document.querySelectorAll('[data-chg]').forEach((b) => b.addEventListener('click', toggleChg));
-  document.querySelectorAll('[data-more]').forEach((b) => b.addEventListener('click', () => { SHOW_NEWS[b.dataset.more] = !SHOW_NEWS[b.dataset.more]; render(true, true); }));
+  const on = (sel, fn) => document.querySelectorAll(sel).forEach((b) => b.addEventListener('click', (e) => fn(b, e)));
+  on('[data-past]', (b) => { SHOW_PAST[b.dataset.past] = !SHOW_PAST[b.dataset.past]; render(true, true); });
+  on('[data-copy]', (b) => copyReport(b.dataset.copy));
+  on('[data-chg]', (b, e) => toggleChg(e));
+  on('[data-more]', (b) => { SHOW_NEWS[b.dataset.more] = !SHOW_NEWS[b.dataset.more]; render(true, true); });
   const segs = { filter: (v) => { FILTER = v; lsSet('filter', v); }, range: (v) => { RANGE = +v; lsSet('range', v); }, mode: (v) => { MODE = v; lsSet('mode', v); } };
-  for (const [id, set] of Object.entries(segs)) {
-    const el = document.getElementById(id); if (!el) continue;
-    el.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => {
-      el.querySelector('.thumb').style.transform = `translateX(${i * 100}%)`;
-      setTimeout(() => { set(b.dataset.v); render(true, true); }, 180);
-    }));
-  }
+  document.querySelectorAll('[data-seg]').forEach((el) => el.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => {
+    el.querySelector('.thumb').style.transform = `translateX(${i * 100}%)`;
+    setTimeout(() => { segs[el.dataset.seg](b.dataset.v); render(true, true); }, 180);
+  })));
   if (st && !st.error) wireChart(st);
-  requestAnimationFrame(() => document.querySelectorAll('.ring .arc').forEach((a) => { a.style.strokeDashoffset = a.dataset.off; }));
+  requestAnimationFrame(() => document.querySelectorAll('.gauge .hand').forEach((a) => { a.style.transform = `rotate(${a.dataset.deg}deg)`; }));
 }
 
 // 실시간 중계 서버 (구글 앱스 스크립트): 브라우저가 직접 못 부르는 야후 시세·구글 뉴스를 대신 받아 줌
@@ -682,7 +733,7 @@ async function fetchBatch(urls) {
   if (!r.ok) throw new Error('중계 서버 ' + r.status);
   return (await r.json()).data || {};
 }
-let loadSeq = 0, LIVE_ERR = null;
+let loadSeq = 0, LIVE_ERR = null; document.body.classList.remove('stale');
 function footer() {
   const liveMsg = SOURCE === 'api' ? '내 컴퓨터에서 실행 중이에요. 새로고침하면 바로 다시 분석해요.'
     : '새로고침할 때마다 지금 시세, 뉴스, 해외 지표로 차트와 정세를 다시 분석해요. 종목별 학습 모델은 한 시간마다 새로 만들어요.';
@@ -691,7 +742,7 @@ function footer() {
 }
 async function load(refresh) {
   const seq = ++loadSeq;
-  document.body.classList.add('loading'); setStamp('불러오는 중');
+  document.body.classList.add('busy'); setStamp('불러오는 중');
   try {
     let r = null;
     if (SOURCE !== 'static') { try { r = await fetch('/api/predict' + (refresh ? '?refresh=1' : '')); if (!r.ok || !(r.headers.get('content-type') || '').includes('json')) r = null; else SOURCE = 'api'; } catch { r = null; } }
@@ -715,13 +766,13 @@ async function load(refresh) {
         DATA = live; setStamp('실시간 · ' + whenShort(Date.now()) + ' 업데이트');
       } catch (e) {
         if (seq !== loadSeq) return;
-        LIVE_ERR = e.message || String(e); DATA = base;
+        LIVE_ERR = e.message || String(e); document.body.classList.add('stale'); DATA = base;
         setStamp('자동 분석 · ' + when(new Date(DATA.generatedAt).getTime()));
       }
       footer(); render(true, true);
     }
-  } catch (e) { $('#view').innerHTML = `<div class="loading err">불러오지 못했어요: ${esc(e.message)}. 새로고침을 눌러 다시 시도해 주세요.</div>`; }
-  if (seq === loadSeq) document.body.classList.remove('loading');
+  } catch (e) { $('#view').innerHTML = `<div class="card err">불러오지 못했어요: ${esc(e.message)}. 새로고침을 눌러 다시 시도해 주세요.</div>`; }
+  if (seq === loadSeq) document.body.classList.remove('busy');
 }
 
 // 다크/라이트: 처음엔 기기 설정을 따르고, 누르면 바꿔서 기억
@@ -744,8 +795,7 @@ $('#brand').onclick = () => {
 };
 $('#back').onclick = () => { location.hash = '#/'; };
 $('#refresh').onclick = () => load(true);
-// 스크롤하면 상단 바에 경계선 + 작은 제목
-const onScroll = () => $('#nav').classList.toggle('scrolled', window.scrollY > 40);
+const onScroll = () => document.body.classList.toggle('scrolled', window.scrollY > 60);
 window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 window.addEventListener('hashchange', () => render());
 load(false);
