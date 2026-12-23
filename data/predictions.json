@@ -1082,9 +1082,9 @@
   "baseDate": "2026-12-22",
   "basePrice": 150.35,
   "call": "관망",
-  "final": 6,
-  "probUp": 51,
-  "madeAt": "2026-12-23T10:00:06.043Z"
+  "final": 2,
+  "probUp": 50,
+  "madeAt": "2026-12-23T11:20:09.427Z"
  },
  {
   "symbol": "TSLA",
@@ -1092,9 +1092,9 @@
   "baseDate": "2026-12-22",
   "basePrice": 392.16,
   "call": "하락",
-  "final": -46,
-  "probUp": 36,
-  "madeAt": "2026-12-23T10:00:06.043Z"
+  "final": -49,
+  "probUp": 35,
+  "madeAt": "2026-12-23T11:20:09.427Z"
  },
  {
   "symbol": "ANT",
@@ -1102,9 +1102,9 @@
   "baseDate": "2026-12-22",
   "basePrice": 137.85,
   "call": "관망",
-  "final": 8,
-  "probUp": 51,
-  "madeAt": "2026-12-23T10:00:06.043Z"
+  "final": 4,
+  "probUp": 50,
+  "madeAt": "2026-12-23T11:20:09.427Z"
  },
  {
   "symbol": "000660.KS",
@@ -1112,9 +1112,9 @@
   "baseDate": "2026-12-23",
   "basePrice": 1177000,
   "call": "관망",
-  "final": 9,
-  "probUp": 53,
-  "madeAt": "2026-12-23T10:00:06.043Z"
+  "final": 7,
+  "probUp": 52,
+  "madeAt": "2026-12-23T11:20:09.427Z"
  },
  {
   "symbol": "005930.KS",
@@ -1122,9 +1122,9 @@
   "baseDate": "2026-12-23",
   "basePrice": 180800,
   "call": "관망",
-  "final": -3,
-  "probUp": 49,
-  "madeAt": "2026-12-23T10:00:06.043Z"
+  "final": -7,
+  "probUp": 48,
+  "madeAt": "2026-12-23T11:20:09.427Z"
  },
  {
   "symbol": "491010.KS",
@@ -1133,27 +1133,27 @@
   "basePrice": 18140,
   "call": "하락",
   "final": -22,
-  "probUp": 43,
-  "madeAt": "2026-12-23T10:00:06.043Z"
+  "probUp": 44,
+  "madeAt": "2026-12-23T11:20:09.427Z"
  },
  {
   "symbol": "GC=F",
   "name": "금",
   "baseDate": "2026-12-23",
-  "basePrice": 3618.6,
+  "basePrice": 3622.1,
   "call": "관망",
-  "final": 0,
+  "final": -1,
   "probUp": 50,
-  "madeAt": "2026-12-23T10:00:06.043Z"
+  "madeAt": "2026-12-23T11:20:09.427Z"
  },
  {
   "symbol": "SI=F",
   "name": "은",
   "baseDate": "2026-12-23",
-  "basePrice": 41.5,
+  "basePrice": 41.645,
   "call": "관망",
-  "final": -23,
+  "final": -25,
   "probUp": 49,
-  "madeAt": "2026-12-23T10:00:06.043Z"
+  "madeAt": "2026-12-23T11:20:09.427Z"
  }
 ]
