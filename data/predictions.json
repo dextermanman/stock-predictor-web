@@ -1082,9 +1082,9 @@
   "baseDate": "2026-12-22",
   "basePrice": 150.35,
   "call": "관망",
-  "final": -4,
-  "probUp": 50,
-  "madeAt": "2026-12-23T07:10:33.142Z"
+  "final": 8,
+  "probUp": 51,
+  "madeAt": "2026-12-23T08:39:52.259Z"
  },
  {
   "symbol": "TSLA",
@@ -1092,9 +1092,9 @@
   "baseDate": "2026-12-22",
   "basePrice": 392.16,
   "call": "하락",
-  "final": -49,
-  "probUp": 35,
-  "madeAt": "2026-12-23T07:10:33.142Z"
+  "final": -45,
+  "probUp": 36,
+  "madeAt": "2026-12-23T08:39:52.259Z"
  },
  {
   "symbol": "ANT",
@@ -1102,9 +1102,9 @@
   "baseDate": "2026-12-22",
   "basePrice": 137.85,
   "call": "관망",
-  "final": 3,
-  "probUp": 50,
-  "madeAt": "2026-12-23T07:10:33.142Z"
+  "final": 10,
+  "probUp": 51,
+  "madeAt": "2026-12-23T08:39:52.259Z"
  },
  {
   "symbol": "000660.KS",
@@ -1112,9 +1112,9 @@
   "baseDate": "2026-12-23",
   "basePrice": 1177000,
   "call": "관망",
-  "final": 12,
+  "final": 11,
   "probUp": 53,
-  "madeAt": "2026-12-23T07:10:33.142Z"
+  "madeAt": "2026-12-23T08:39:52.259Z"
  },
  {
   "symbol": "005930.KS",
@@ -1122,9 +1122,9 @@
   "baseDate": "2026-12-23",
   "basePrice": 180800,
   "call": "관망",
-  "final": -5,
-  "probUp": 48,
-  "madeAt": "2026-12-23T07:10:33.142Z"
+  "final": -3,
+  "probUp": 49,
+  "madeAt": "2026-12-23T08:39:52.259Z"
  },
  {
   "symbol": "491010.KS",
@@ -1132,28 +1132,28 @@
   "baseDate": "2026-12-23",
   "basePrice": 18140,
   "call": "하락",
-  "final": -23,
-  "probUp": 43,
-  "madeAt": "2026-12-23T07:10:33.142Z"
+  "final": -21,
+  "probUp": 44,
+  "madeAt": "2026-12-23T08:39:52.259Z"
  },
  {
   "symbol": "GC=F",
   "name": "금",
   "baseDate": "2026-12-23",
-  "basePrice": 3609.2,
+  "basePrice": 3619.8,
   "call": "관망",
-  "final": 17,
-  "probUp": 54,
-  "madeAt": "2026-12-23T07:10:33.142Z"
+  "final": 7,
+  "probUp": 51,
+  "madeAt": "2026-12-23T08:39:52.259Z"
  },
  {
   "symbol": "SI=F",
   "name": "은",
   "baseDate": "2026-12-23",
-  "basePrice": 41.2,
+  "basePrice": 41.455,
   "call": "관망",
-  "final": -21,
+  "final": -16,
   "probUp": 49,
-  "madeAt": "2026-12-23T07:10:33.142Z"
+  "madeAt": "2026-12-23T08:39:52.259Z"
  }
 ]
