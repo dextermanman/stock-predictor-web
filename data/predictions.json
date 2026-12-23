@@ -1046,21 +1046,21 @@
   "symbol": "GC=F",
   "name": "금",
   "baseDate": "2026-12-22",
-  "basePrice": 3614.9,
+  "basePrice": 3600.6,
   "call": "관망",
-  "final": -9,
-  "probUp": 48,
-  "madeAt": "2026-12-23T03:39:50.482Z"
+  "final": -6,
+  "probUp": 49,
+  "madeAt": "2026-12-23T04:59:51.505Z"
  },
  {
   "symbol": "SI=F",
   "name": "은",
   "baseDate": "2026-12-22",
-  "basePrice": 41.445,
+  "basePrice": 41.155,
   "call": "관망",
-  "final": -12,
-  "probUp": 49,
-  "madeAt": "2026-12-23T03:39:50.482Z"
+  "final": -4,
+  "probUp": 50,
+  "madeAt": "2026-12-23T04:59:51.505Z"
  },
  {
   "symbol": "SPCX",
@@ -1070,7 +1070,7 @@
   "call": "관망",
   "final": 3,
   "probUp": 50,
-  "madeAt": "2026-12-23T03:39:50.482Z"
+  "madeAt": "2026-12-23T04:59:51.504Z"
  },
  {
   "symbol": "TSLA",
@@ -1078,9 +1078,9 @@
   "baseDate": "2026-12-22",
   "basePrice": 392.16,
   "call": "하락",
-  "final": -47,
-  "probUp": 36,
-  "madeAt": "2026-12-23T03:39:50.482Z"
+  "final": -49,
+  "probUp": 35,
+  "madeAt": "2026-12-23T04:59:51.504Z"
  },
  {
   "symbol": "ANT",
@@ -1090,36 +1090,36 @@
   "call": "관망",
   "final": 12,
   "probUp": 51,
-  "madeAt": "2026-12-23T03:39:50.482Z"
+  "madeAt": "2026-12-23T04:59:51.505Z"
  },
  {
   "symbol": "000660.KS",
   "name": "SK하이닉스",
   "baseDate": "2026-12-23",
-  "basePrice": 1183000,
+  "basePrice": 1180000,
   "call": "관망",
-  "final": 9,
-  "probUp": 52,
-  "madeAt": "2026-12-23T03:39:50.482Z"
+  "final": 10,
+  "probUp": 53,
+  "madeAt": "2026-12-23T04:59:51.504Z"
  },
  {
   "symbol": "005930.KS",
   "name": "삼성전자",
   "baseDate": "2026-12-23",
-  "basePrice": 180100,
+  "basePrice": 180200,
   "call": "관망",
   "final": -6,
   "probUp": 48,
-  "madeAt": "2026-12-23T03:39:50.482Z"
+  "madeAt": "2026-12-23T04:59:51.504Z"
  },
  {
   "symbol": "491010.KS",
   "name": "TIGER 글로벌AI전력인프라",
   "baseDate": "2026-12-23",
-  "basePrice": 18120,
+  "basePrice": 18145,
   "call": "하락",
-  "final": -16,
+  "final": -17,
   "probUp": 45,
-  "madeAt": "2026-12-23T03:39:50.482Z"
+  "madeAt": "2026-12-23T04:59:51.505Z"
  }
 ]
