@@ -1218,19 +1218,19 @@
   "baseDate": "2026-12-23",
   "basePrice": 154.91,
   "call": "관망",
-  "final": 25,
+  "final": 24,
   "probUp": 52,
-  "madeAt": "2026-12-24T06:41:06.169Z"
+  "madeAt": "2026-12-24T07:10:40.269Z"
  },
  {
   "symbol": "TSLA",
   "name": "테슬라",
   "baseDate": "2026-12-23",
   "basePrice": 394.02,
-  "call": "상승",
-  "final": 16,
-  "probUp": 55,
-  "madeAt": "2026-12-24T06:41:06.169Z"
+  "call": "관망",
+  "final": 14,
+  "probUp": 54,
+  "madeAt": "2026-12-24T07:10:40.269Z"
  },
  {
   "symbol": "ANT",
@@ -1238,29 +1238,29 @@
   "baseDate": "2026-12-23",
   "basePrice": 152.91,
   "call": "관망",
-  "final": 38,
+  "final": 36,
   "probUp": 54,
-  "madeAt": "2026-12-24T06:41:06.169Z"
+  "madeAt": "2026-12-24T07:10:40.269Z"
  },
  {
   "symbol": "000660.KS",
   "name": "SK하이닉스",
   "baseDate": "2026-12-24",
-  "basePrice": 1181000,
+  "basePrice": 1178000,
   "call": "상승",
   "final": 23,
   "probUp": 57,
-  "madeAt": "2026-12-24T06:41:06.169Z"
+  "madeAt": "2026-12-24T07:10:40.269Z"
  },
  {
   "symbol": "005930.KS",
   "name": "삼성전자",
   "baseDate": "2026-12-24",
-  "basePrice": 184600,
+  "basePrice": 183700,
   "call": "관망",
-  "final": -5,
-  "probUp": 48,
-  "madeAt": "2026-12-24T06:41:06.169Z"
+  "final": -4,
+  "probUp": 49,
+  "madeAt": "2026-12-24T07:10:40.269Z"
  },
  {
   "symbol": "491010.KS",
@@ -1270,26 +1270,26 @@
   "call": "관망",
   "final": 4,
   "probUp": 51,
-  "madeAt": "2026-12-24T06:41:06.169Z"
+  "madeAt": "2026-12-24T07:10:40.269Z"
  },
  {
   "symbol": "GC=F",
   "name": "금",
   "baseDate": "2026-12-24",
-  "basePrice": 3670.7,
+  "basePrice": 3670.4,
   "call": "관망",
-  "final": -15,
+  "final": -16,
   "probUp": 49,
-  "madeAt": "2026-12-24T06:41:06.169Z"
+  "madeAt": "2026-12-24T07:10:40.269Z"
  },
  {
   "symbol": "SI=F",
   "name": "은",
   "baseDate": "2026-12-24",
-  "basePrice": 42.715,
+  "basePrice": 42.66,
   "call": "관망",
-  "final": -40,
-  "probUp": 48,
-  "madeAt": "2026-12-24T06:41:06.169Z"
+  "final": -41,
+  "probUp": 47,
+  "madeAt": "2026-12-24T07:10:40.269Z"
  }
 ]
