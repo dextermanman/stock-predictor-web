@@ -1182,21 +1182,21 @@
   "symbol": "GC=F",
   "name": "금",
   "baseDate": "2026-12-23",
-  "basePrice": 3629.4,
+  "basePrice": 3638,
   "call": "관망",
-  "final": 13,
-  "probUp": 53,
-  "madeAt": "2026-12-24T01:00:37.583Z"
+  "final": 8,
+  "probUp": 52,
+  "madeAt": "2026-12-24T02:20:59.083Z"
  },
  {
   "symbol": "SI=F",
   "name": "은",
   "baseDate": "2026-12-23",
-  "basePrice": 42.1,
+  "basePrice": 42.225,
   "call": "관망",
-  "final": -10,
-  "probUp": 50,
-  "madeAt": "2026-12-24T01:00:37.583Z"
+  "final": -12,
+  "probUp": 49,
+  "madeAt": "2026-12-24T02:20:59.083Z"
  },
  {
   "symbol": "SPCX",
@@ -1204,9 +1204,9 @@
   "baseDate": "2026-12-23",
   "basePrice": 154.91,
   "call": "관망",
-  "final": 24,
+  "final": 19,
   "probUp": 52,
-  "madeAt": "2026-12-24T01:00:37.583Z"
+  "madeAt": "2026-12-24T02:20:59.083Z"
  },
  {
   "symbol": "TSLA",
@@ -1214,48 +1214,48 @@
   "baseDate": "2026-12-23",
   "basePrice": 394.02,
   "call": "하락",
-  "final": -20,
-  "probUp": 44,
-  "madeAt": "2026-12-24T01:00:37.583Z"
+  "final": -42,
+  "probUp": 38,
+  "madeAt": "2026-12-24T02:20:59.083Z"
  },
  {
   "symbol": "ANT",
   "name": "앤트로픽",
   "baseDate": "2026-12-23",
   "basePrice": 152.91,
-  "call": "상승",
-  "final": 48,
-  "probUp": 55,
-  "madeAt": "2026-12-24T01:00:37.583Z"
+  "call": "관망",
+  "final": 43,
+  "probUp": 54,
+  "madeAt": "2026-12-24T02:20:59.083Z"
  },
  {
   "symbol": "000660.KS",
   "name": "SK하이닉스",
   "baseDate": "2026-12-24",
-  "basePrice": 1188000,
+  "basePrice": 1183000,
   "call": "상승",
-  "final": 25,
+  "final": 22,
   "probUp": 57,
-  "madeAt": "2026-12-24T01:00:37.583Z"
+  "madeAt": "2026-12-24T02:20:59.083Z"
  },
  {
   "symbol": "005930.KS",
   "name": "삼성전자",
   "baseDate": "2026-12-24",
-  "basePrice": 183100,
+  "basePrice": 183300,
   "call": "관망",
-  "final": -5,
+  "final": -6,
   "probUp": 48,
-  "madeAt": "2026-12-24T01:00:37.583Z"
+  "madeAt": "2026-12-24T02:20:59.083Z"
  },
  {
   "symbol": "491010.KS",
   "name": "TIGER 글로벌AI전력인프라",
   "baseDate": "2026-12-24",
-  "basePrice": 18570,
+  "basePrice": 18590,
   "call": "관망",
-  "final": 5,
-  "probUp": 51,
-  "madeAt": "2026-12-24T01:00:37.583Z"
+  "final": 7,
+  "probUp": 52,
+  "madeAt": "2026-12-24T02:20:59.083Z"
  }
 ]
