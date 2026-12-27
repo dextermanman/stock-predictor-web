@@ -1269,9 +1269,9 @@
   "baseDate": "2026-12-24",
   "basePrice": 1178000,
   "call": "상승",
-  "final": 20,
-  "probUp": 56,
-  "madeAt": "2026-12-27T22:10:47.859Z"
+  "final": 22,
+  "probUp": 57,
+  "madeAt": "2026-12-27T23:25:15.488Z"
  },
  {
   "symbol": "005930.KS",
@@ -1279,9 +1279,9 @@
   "baseDate": "2026-12-24",
   "basePrice": 183700,
   "call": "하락",
-  "final": -38,
+  "final": -36,
   "probUp": 39,
-  "madeAt": "2026-12-27T22:10:47.859Z"
+  "madeAt": "2026-12-27T23:25:15.488Z"
  },
  {
   "symbol": "491010.KS",
@@ -1289,9 +1289,9 @@
   "baseDate": "2026-12-24",
   "basePrice": 18580,
   "call": "하락",
-  "final": -33,
+  "final": -32,
   "probUp": 40,
-  "madeAt": "2026-12-27T22:10:47.859Z"
+  "madeAt": "2026-12-27T23:25:15.488Z"
  },
  {
   "symbol": "GC=F",
@@ -1301,7 +1301,14 @@
   "call": "관망",
   "final": -6,
   "probUp": 50,
-  "madeAt": "2026-12-27T22:10:47.859Z"
+  "madeAt": "2026-12-27T22:10:47.859Z",
+  "result": {
+   "date": "2026-12-27",
+   "close": 3644.6,
+   "changePct": -0.19,
+   "actual": "보합",
+   "hit": null
+  }
  },
  {
   "symbol": "SI=F",
@@ -1311,7 +1318,14 @@
   "call": "관망",
   "final": -54,
   "probUp": 47,
-  "madeAt": "2026-12-27T22:10:47.859Z"
+  "madeAt": "2026-12-27T22:10:47.859Z",
+  "result": {
+   "date": "2026-12-27",
+   "close": 42.76,
+   "changePct": -0.12,
+   "actual": "보합",
+   "hit": null
+  }
  },
  {
   "symbol": "SPCX",
@@ -1319,9 +1333,9 @@
   "baseDate": "2026-12-24",
   "basePrice": 155.15,
   "call": "관망",
-  "final": 9,
+  "final": 6,
   "probUp": 51,
-  "madeAt": "2026-12-27T22:10:47.859Z"
+  "madeAt": "2026-12-27T23:25:15.488Z"
  },
  {
   "symbol": "TSLA",
@@ -1329,9 +1343,9 @@
   "baseDate": "2026-12-24",
   "basePrice": 393.52,
   "call": "하락",
-  "final": -35,
-  "probUp": 41,
-  "madeAt": "2026-12-27T22:10:47.859Z"
+  "final": -29,
+  "probUp": 42,
+  "madeAt": "2026-12-27T23:25:15.488Z"
  },
  {
   "symbol": "ANT",
@@ -1339,8 +1353,28 @@
   "baseDate": "2026-12-24",
   "basePrice": 157.05,
   "call": "관망",
-  "final": 15,
+  "final": 11,
   "probUp": 51,
-  "madeAt": "2026-12-27T22:10:47.859Z"
+  "madeAt": "2026-12-27T23:25:15.488Z"
+ },
+ {
+  "symbol": "GC=F",
+  "name": "금",
+  "baseDate": "2026-12-27",
+  "basePrice": 3644.6,
+  "call": "관망",
+  "final": -3,
+  "probUp": 50,
+  "madeAt": "2026-12-27T23:25:15.488Z"
+ },
+ {
+  "symbol": "SI=F",
+  "name": "은",
+  "baseDate": "2026-12-27",
+  "basePrice": 42.76,
+  "call": "관망",
+  "final": 8,
+  "probUp": 50,
+  "madeAt": "2026-12-27T23:25:15.488Z"
  }
 ]
