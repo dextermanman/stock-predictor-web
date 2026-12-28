@@ -1356,7 +1356,7 @@
   "call": "관망",
   "final": -6,
   "probUp": 49,
-  "madeAt": "2026-12-28T07:10:44.208Z"
+  "madeAt": "2026-12-28T08:25:39.578Z"
  },
  {
   "symbol": "TSLA",
@@ -1364,9 +1364,9 @@
   "baseDate": "2026-12-24",
   "basePrice": 393.52,
   "call": "하락",
-  "final": -24,
-  "probUp": 44,
-  "madeAt": "2026-12-28T07:10:44.208Z"
+  "final": -26,
+  "probUp": 43,
+  "madeAt": "2026-12-28T08:25:39.578Z"
  },
  {
   "symbol": "ANT",
@@ -1374,9 +1374,9 @@
   "baseDate": "2026-12-24",
   "basePrice": 157.05,
   "call": "관망",
-  "final": 5,
+  "final": -1,
   "probUp": 50,
-  "madeAt": "2026-12-28T07:10:44.208Z"
+  "madeAt": "2026-12-28T08:25:39.578Z"
  },
  {
   "symbol": "GC=F",
@@ -1404,9 +1404,9 @@
   "baseDate": "2026-12-28",
   "basePrice": 1134000,
   "call": "하락",
-  "final": -32,
-  "probUp": 41,
-  "madeAt": "2026-12-28T07:10:44.208Z"
+  "final": -35,
+  "probUp": 40,
+  "madeAt": "2026-12-28T08:25:39.578Z"
  },
  {
   "symbol": "005930.KS",
@@ -1414,38 +1414,38 @@
   "baseDate": "2026-12-28",
   "basePrice": 178700,
   "call": "관망",
-  "final": 13,
-  "probUp": 54,
-  "madeAt": "2026-12-28T07:10:44.208Z"
+  "final": 11,
+  "probUp": 53,
+  "madeAt": "2026-12-28T08:25:39.578Z"
  },
  {
   "symbol": "491010.KS",
   "name": "TIGER 글로벌AI전력인프라",
   "baseDate": "2026-12-28",
   "basePrice": 18250,
-  "call": "상승",
-  "final": 21,
-  "probUp": 56,
-  "madeAt": "2026-12-28T07:10:44.208Z"
+  "call": "관망",
+  "final": 12,
+  "probUp": 54,
+  "madeAt": "2026-12-28T08:25:39.578Z"
  },
  {
   "symbol": "GC=F",
   "name": "금",
   "baseDate": "2026-12-28",
-  "basePrice": 3617.7,
+  "basePrice": 3612.9,
   "call": "관망",
-  "final": -4,
-  "probUp": 49,
-  "madeAt": "2026-12-28T07:10:44.208Z"
+  "final": -3,
+  "probUp": 50,
+  "madeAt": "2026-12-28T08:25:39.578Z"
  },
  {
   "symbol": "SI=F",
   "name": "은",
   "baseDate": "2026-12-28",
-  "basePrice": 42.195,
+  "basePrice": 41.9,
   "call": "관망",
-  "final": -27,
+  "final": -30,
   "probUp": 47,
-  "madeAt": "2026-12-28T07:10:44.208Z"
+  "madeAt": "2026-12-28T08:25:39.578Z"
  }
 ]
