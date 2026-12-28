@@ -1271,7 +1271,14 @@
   "call": "상승",
   "final": 23,
   "probUp": 57,
-  "madeAt": "2026-12-27T23:44:27.303Z"
+  "madeAt": "2026-12-27T23:44:27.303Z",
+  "result": {
+   "date": "2026-12-28",
+   "close": 1159000,
+   "changePct": -1.61,
+   "actual": "하락",
+   "hit": false
+  }
  },
  {
   "symbol": "005930.KS",
@@ -1281,7 +1288,14 @@
   "call": "하락",
   "final": -36,
   "probUp": 39,
-  "madeAt": "2026-12-27T23:44:27.303Z"
+  "madeAt": "2026-12-27T23:44:27.303Z",
+  "result": {
+   "date": "2026-12-28",
+   "close": 181000,
+   "changePct": -1.47,
+   "actual": "하락",
+   "hit": true
+  }
  },
  {
   "symbol": "491010.KS",
@@ -1291,7 +1305,14 @@
   "call": "하락",
   "final": -32,
   "probUp": 40,
-  "madeAt": "2026-12-27T23:44:27.303Z"
+  "madeAt": "2026-12-27T23:44:27.303Z",
+  "result": {
+   "date": "2026-12-28",
+   "close": 18485,
+   "changePct": -0.51,
+   "actual": "하락",
+   "hit": true
+  }
  },
  {
   "symbol": "GC=F",
@@ -1333,9 +1354,9 @@
   "baseDate": "2026-12-24",
   "basePrice": 155.15,
   "call": "관망",
-  "final": 7,
-  "probUp": 51,
-  "madeAt": "2026-12-27T23:44:27.303Z"
+  "final": 1,
+  "probUp": 50,
+  "madeAt": "2026-12-28T01:05:16.488Z"
  },
  {
   "symbol": "TSLA",
@@ -1343,9 +1364,9 @@
   "baseDate": "2026-12-24",
   "basePrice": 393.52,
   "call": "하락",
-  "final": -30,
+  "final": -28,
   "probUp": 42,
-  "madeAt": "2026-12-27T23:44:27.303Z"
+  "madeAt": "2026-12-28T01:05:16.488Z"
  },
  {
   "symbol": "ANT",
@@ -1353,28 +1374,58 @@
   "baseDate": "2026-12-24",
   "basePrice": 157.05,
   "call": "관망",
-  "final": 11,
-  "probUp": 51,
-  "madeAt": "2026-12-27T23:44:27.303Z"
+  "final": 3,
+  "probUp": 50,
+  "madeAt": "2026-12-28T01:05:16.488Z"
  },
  {
   "symbol": "GC=F",
   "name": "금",
   "baseDate": "2026-12-27",
-  "basePrice": 3638.2,
+  "basePrice": 3639.1,
   "call": "관망",
-  "final": -4,
+  "final": -2,
   "probUp": 50,
-  "madeAt": "2026-12-27T23:44:27.304Z"
+  "madeAt": "2026-12-28T01:05:16.488Z"
  },
  {
   "symbol": "SI=F",
   "name": "은",
   "baseDate": "2026-12-27",
-  "basePrice": 42.67,
+  "basePrice": 42.78,
   "call": "관망",
-  "final": 8,
+  "final": 6,
   "probUp": 50,
-  "madeAt": "2026-12-27T23:44:27.304Z"
+  "madeAt": "2026-12-28T01:05:16.488Z"
+ },
+ {
+  "symbol": "000660.KS",
+  "name": "SK하이닉스",
+  "baseDate": "2026-12-28",
+  "basePrice": 1159000,
+  "call": "하락",
+  "final": -42,
+  "probUp": 38,
+  "madeAt": "2026-12-28T01:05:16.488Z"
+ },
+ {
+  "symbol": "005930.KS",
+  "name": "삼성전자",
+  "baseDate": "2026-12-28",
+  "basePrice": 181000,
+  "call": "관망",
+  "final": 10,
+  "probUp": 53,
+  "madeAt": "2026-12-28T01:05:16.488Z"
+ },
+ {
+  "symbol": "491010.KS",
+  "name": "TIGER 글로벌AI전력인프라",
+  "baseDate": "2026-12-28",
+  "basePrice": 18485,
+  "call": "상승",
+  "final": 15,
+  "probUp": 55,
+  "madeAt": "2026-12-28T01:05:16.488Z"
  }
 ]
