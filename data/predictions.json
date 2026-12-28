@@ -1425,78 +1425,78 @@
   "baseDate": "2026-12-28",
   "basePrice": 1134000,
   "call": "하락",
-  "final": -58,
-  "probUp": 33,
-  "madeAt": "2026-12-28T17:55:27.563Z"
+  "final": -50,
+  "probUp": 35,
+  "madeAt": "2026-12-28T19:06:16.527Z"
  },
  {
   "symbol": "005930.KS",
   "name": "삼성전자",
   "baseDate": "2026-12-28",
   "basePrice": 178700,
-  "call": "하락",
-  "final": -22,
-  "probUp": 43,
-  "madeAt": "2026-12-28T17:55:27.563Z"
+  "call": "관망",
+  "final": -6,
+  "probUp": 48,
+  "madeAt": "2026-12-28T19:06:16.527Z"
  },
  {
   "symbol": "491010.KS",
   "name": "TIGER 글로벌AI전력인프라",
   "baseDate": "2026-12-28",
   "basePrice": 18250,
-  "call": "하락",
-  "final": -36,
-  "probUp": 39,
-  "madeAt": "2026-12-28T17:55:27.563Z"
+  "call": "관망",
+  "final": -12,
+  "probUp": 47,
+  "madeAt": "2026-12-28T19:06:16.527Z"
  },
  {
   "symbol": "GC=F",
   "name": "금",
   "baseDate": "2026-12-28",
-  "basePrice": 3601.5,
+  "basePrice": 3598,
   "call": "관망",
-  "final": 5,
-  "probUp": 51,
-  "madeAt": "2026-12-28T17:55:27.563Z"
+  "final": 3,
+  "probUp": 50,
+  "madeAt": "2026-12-28T19:06:16.527Z"
  },
  {
   "symbol": "SI=F",
   "name": "은",
   "baseDate": "2026-12-28",
-  "basePrice": 41.865,
+  "basePrice": 41.855,
   "call": "관망",
   "final": -30,
   "probUp": 47,
-  "madeAt": "2026-12-28T17:55:27.563Z"
+  "madeAt": "2026-12-28T19:06:16.527Z"
  },
  {
   "symbol": "SPCX",
   "name": "스페이스X",
   "baseDate": "2026-12-28",
-  "basePrice": 154.515,
+  "basePrice": 154.573,
   "call": "관망",
   "final": 10,
   "probUp": 51,
-  "madeAt": "2026-12-28T17:55:27.563Z"
+  "madeAt": "2026-12-28T19:06:16.527Z"
  },
  {
   "symbol": "TSLA",
   "name": "테슬라",
   "baseDate": "2026-12-28",
-  "basePrice": 383.245,
+  "basePrice": 384.37,
   "call": "관망",
-  "final": -4,
-  "probUp": 49,
-  "madeAt": "2026-12-28T17:55:27.563Z"
+  "final": -7,
+  "probUp": 48,
+  "madeAt": "2026-12-28T19:06:16.527Z"
  },
  {
   "symbol": "ANT",
   "name": "앤트로픽",
   "baseDate": "2026-12-28",
-  "basePrice": 154.12,
+  "basePrice": 154.5,
   "call": "관망",
   "final": 12,
   "probUp": 51,
-  "madeAt": "2026-12-28T17:55:27.563Z"
+  "madeAt": "2026-12-28T19:06:16.527Z"
  }
 ]
