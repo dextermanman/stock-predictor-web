@@ -1561,9 +1561,9 @@
   "baseDate": "2026-12-29",
   "basePrice": 1157000,
   "call": "하락",
-  "final": -61,
+  "final": -62,
   "probUp": 32,
-  "madeAt": "2026-12-29T22:10:45.986Z"
+  "madeAt": "2026-12-29T23:27:29.757Z"
  },
  {
   "symbol": "005930.KS",
@@ -1571,9 +1571,9 @@
   "baseDate": "2026-12-29",
   "basePrice": 181100,
   "call": "하락",
-  "final": -61,
-  "probUp": 32,
-  "madeAt": "2026-12-29T22:10:45.986Z"
+  "final": -64,
+  "probUp": 31,
+  "madeAt": "2026-12-29T23:27:29.757Z"
  },
  {
   "symbol": "491010.KS",
@@ -1581,29 +1581,29 @@
   "baseDate": "2026-12-29",
   "basePrice": 18635,
   "call": "하락",
-  "final": -32,
+  "final": -33,
   "probUp": 40,
-  "madeAt": "2026-12-29T22:10:45.986Z"
+  "madeAt": "2026-12-29T23:27:29.757Z"
  },
  {
   "symbol": "GC=F",
   "name": "금",
   "baseDate": "2026-12-29",
-  "basePrice": 3556.2,
+  "basePrice": 3555.2,
   "call": "관망",
-  "final": -1,
+  "final": 1,
   "probUp": 50,
-  "madeAt": "2026-12-29T22:10:45.986Z"
+  "madeAt": "2026-12-29T23:27:29.757Z"
  },
  {
   "symbol": "SI=F",
   "name": "은",
   "baseDate": "2026-12-29",
-  "basePrice": 41.395,
+  "basePrice": 41.3,
   "call": "관망",
-  "final": -44,
+  "final": -38,
   "probUp": 48,
-  "madeAt": "2026-12-29T22:10:45.986Z"
+  "madeAt": "2026-12-29T23:27:29.757Z"
  },
  {
   "symbol": "SPCX",
@@ -1611,9 +1611,9 @@
   "baseDate": "2026-12-29",
   "basePrice": 154.5,
   "call": "관망",
-  "final": 29,
+  "final": 32,
   "probUp": 53,
-  "madeAt": "2026-12-29T22:10:45.986Z"
+  "madeAt": "2026-12-29T23:27:29.757Z"
  },
  {
   "symbol": "TSLA",
@@ -1621,9 +1621,9 @@
   "baseDate": "2026-12-29",
   "basePrice": 384.24,
   "call": "관망",
-  "final": -12,
-  "probUp": 47,
-  "madeAt": "2026-12-29T22:10:45.986Z"
+  "final": -10,
+  "probUp": 48,
+  "madeAt": "2026-12-29T23:27:29.757Z"
  },
  {
   "symbol": "ANT",
@@ -1631,8 +1631,8 @@
   "baseDate": "2026-12-29",
   "basePrice": 150.34,
   "call": "관망",
-  "final": 15,
+  "final": 14,
   "probUp": 51,
-  "madeAt": "2026-12-29T22:10:45.986Z"
+  "madeAt": "2026-12-29T23:27:29.757Z"
  }
 ]
