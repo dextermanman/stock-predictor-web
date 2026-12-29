@@ -1474,21 +1474,21 @@
   "symbol": "GC=F",
   "name": "금",
   "baseDate": "2026-12-28",
-  "basePrice": 3614.5,
+  "basePrice": 3623,
   "call": "관망",
   "final": 9,
   "probUp": 51,
-  "madeAt": "2026-12-29T03:46:43.339Z"
+  "madeAt": "2026-12-29T04:14:09.668Z"
  },
  {
   "symbol": "SI=F",
   "name": "은",
   "baseDate": "2026-12-28",
-  "basePrice": 42.38,
+  "basePrice": 42.565,
   "call": "관망",
-  "final": -17,
-  "probUp": 48,
-  "madeAt": "2026-12-29T03:46:43.339Z"
+  "final": -47,
+  "probUp": 46,
+  "madeAt": "2026-12-29T04:14:09.668Z"
  },
  {
   "symbol": "SPCX",
@@ -1498,7 +1498,7 @@
   "call": "관망",
   "final": 13,
   "probUp": 51,
-  "madeAt": "2026-12-29T03:46:43.339Z"
+  "madeAt": "2026-12-29T04:14:09.668Z"
  },
  {
   "symbol": "TSLA",
@@ -1506,9 +1506,9 @@
   "baseDate": "2026-12-28",
   "basePrice": 385.83,
   "call": "관망",
-  "final": 14,
+  "final": 13,
   "probUp": 53,
-  "madeAt": "2026-12-29T03:46:43.339Z"
+  "madeAt": "2026-12-29T04:14:09.668Z"
  },
  {
   "symbol": "ANT",
@@ -1516,19 +1516,19 @@
   "baseDate": "2026-12-28",
   "basePrice": 154.16,
   "call": "관망",
-  "final": 7,
-  "probUp": 51,
-  "madeAt": "2026-12-29T03:46:43.339Z"
+  "final": 5,
+  "probUp": 50,
+  "madeAt": "2026-12-29T04:14:09.668Z"
  },
  {
   "symbol": "000660.KS",
   "name": "SK하이닉스",
   "baseDate": "2026-12-29",
-  "basePrice": 1170000,
+  "basePrice": 1168000,
   "call": "하락",
-  "final": -18,
+  "final": -16,
   "probUp": 45,
-  "madeAt": "2026-12-29T03:46:43.339Z"
+  "madeAt": "2026-12-29T04:14:09.668Z"
  },
  {
   "symbol": "005930.KS",
@@ -1536,18 +1536,18 @@
   "baseDate": "2026-12-29",
   "basePrice": 180500,
   "call": "상승",
-  "final": 17,
+  "final": 16,
   "probUp": 55,
-  "madeAt": "2026-12-29T03:46:43.339Z"
+  "madeAt": "2026-12-29T04:14:09.668Z"
  },
  {
   "symbol": "491010.KS",
   "name": "TIGER 글로벌AI전력인프라",
   "baseDate": "2026-12-29",
-  "basePrice": 18520,
+  "basePrice": 18550,
   "call": "상승",
   "final": 32,
   "probUp": 60,
-  "madeAt": "2026-12-29T03:46:43.339Z"
+  "madeAt": "2026-12-29T04:14:09.668Z"
  }
 ]
