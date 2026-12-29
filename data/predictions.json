@@ -1510,19 +1510,19 @@
   "baseDate": "2026-12-28",
   "basePrice": 154.47,
   "call": "관망",
-  "final": 14,
+  "final": 12,
   "probUp": 51,
-  "madeAt": "2026-12-29T08:13:37.759Z"
+  "madeAt": "2026-12-29T09:26:53.780Z"
  },
  {
   "symbol": "TSLA",
   "name": "테슬라",
   "baseDate": "2026-12-28",
   "basePrice": 385.83,
-  "call": "상승",
-  "final": 20,
-  "probUp": 55,
-  "madeAt": "2026-12-29T08:13:37.759Z"
+  "call": "관망",
+  "final": 17,
+  "probUp": 54,
+  "madeAt": "2026-12-29T09:26:53.780Z"
  },
  {
   "symbol": "ANT",
@@ -1530,9 +1530,9 @@
   "baseDate": "2026-12-28",
   "basePrice": 154.16,
   "call": "관망",
-  "final": 11,
-  "probUp": 51,
-  "madeAt": "2026-12-29T08:13:37.759Z"
+  "final": 2,
+  "probUp": 50,
+  "madeAt": "2026-12-29T09:26:53.780Z"
  },
  {
   "symbol": "000660.KS",
@@ -1540,9 +1540,9 @@
   "baseDate": "2026-12-29",
   "basePrice": 1157000,
   "call": "하락",
-  "final": -27,
-  "probUp": 42,
-  "madeAt": "2026-12-29T08:13:37.759Z"
+  "final": -31,
+  "probUp": 41,
+  "madeAt": "2026-12-29T09:26:53.780Z"
  },
  {
   "symbol": "005930.KS",
@@ -1552,7 +1552,7 @@
   "call": "관망",
   "final": -8,
   "probUp": 48,
-  "madeAt": "2026-12-29T08:13:37.759Z"
+  "madeAt": "2026-12-29T09:26:53.780Z"
  },
  {
   "symbol": "491010.KS",
@@ -1562,26 +1562,26 @@
   "call": "상승",
   "final": 59,
   "probUp": 68,
-  "madeAt": "2026-12-29T08:13:37.759Z"
+  "madeAt": "2026-12-29T09:26:53.780Z"
  },
  {
   "symbol": "GC=F",
   "name": "금",
   "baseDate": "2026-12-29",
-  "basePrice": 3626.2,
+  "basePrice": 3627.3,
   "call": "관망",
-  "final": -5,
+  "final": -8,
   "probUp": 49,
-  "madeAt": "2026-12-29T08:13:37.759Z"
+  "madeAt": "2026-12-29T09:26:53.780Z"
  },
  {
   "symbol": "SI=F",
   "name": "은",
   "baseDate": "2026-12-29",
-  "basePrice": 42.69,
+  "basePrice": 42.905,
   "call": "관망",
   "final": 14,
   "probUp": 51,
-  "madeAt": "2026-12-29T08:13:37.759Z"
+  "madeAt": "2026-12-29T09:26:53.780Z"
  }
 ]
