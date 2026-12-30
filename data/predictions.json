@@ -1610,21 +1610,21 @@
   "symbol": "GC=F",
   "name": "금",
   "baseDate": "2026-12-29",
-  "basePrice": 3565,
+  "basePrice": 3564.1,
   "call": "관망",
-  "final": -1,
+  "final": -4,
   "probUp": 50,
-  "madeAt": "2026-12-30T02:07:43.613Z"
+  "madeAt": "2026-12-30T02:42:40.553Z"
  },
  {
   "symbol": "SI=F",
   "name": "은",
   "baseDate": "2026-12-29",
-  "basePrice": 41.495,
+  "basePrice": 41.405,
   "call": "관망",
   "final": -44,
   "probUp": 48,
-  "madeAt": "2026-12-30T02:07:43.613Z"
+  "madeAt": "2026-12-30T02:42:40.553Z"
  },
  {
   "symbol": "SPCX",
@@ -1632,19 +1632,19 @@
   "baseDate": "2026-12-29",
   "basePrice": 154.5,
   "call": "관망",
-  "final": 30,
+  "final": 31,
   "probUp": 53,
-  "madeAt": "2026-12-30T02:07:43.613Z"
+  "madeAt": "2026-12-30T02:42:40.553Z"
  },
  {
   "symbol": "TSLA",
   "name": "테슬라",
   "baseDate": "2026-12-29",
   "basePrice": 384.24,
-  "call": "상승",
-  "final": 30,
-  "probUp": 57,
-  "madeAt": "2026-12-30T02:07:43.613Z"
+  "call": "관망",
+  "final": -1,
+  "probUp": 50,
+  "madeAt": "2026-12-30T02:42:40.553Z"
  },
  {
   "symbol": "ANT",
@@ -1652,38 +1652,38 @@
   "baseDate": "2026-12-29",
   "basePrice": 150.34,
   "call": "관망",
-  "final": 9,
+  "final": 8,
   "probUp": 51,
-  "madeAt": "2026-12-30T02:07:43.613Z"
+  "madeAt": "2026-12-30T02:42:40.553Z"
  },
  {
   "symbol": "000660.KS",
   "name": "SK하이닉스",
   "baseDate": "2026-12-30",
-  "basePrice": 1119000,
+  "basePrice": 1115000,
   "call": "관망",
-  "final": 11,
-  "probUp": 53,
-  "madeAt": "2026-12-30T02:07:43.613Z"
+  "final": 12,
+  "probUp": 54,
+  "madeAt": "2026-12-30T02:42:40.553Z"
  },
  {
   "symbol": "005930.KS",
   "name": "삼성전자",
   "baseDate": "2026-12-30",
-  "basePrice": 175900,
+  "basePrice": 175700,
   "call": "관망",
-  "final": 8,
+  "final": 10,
   "probUp": 52,
-  "madeAt": "2026-12-30T02:07:43.613Z"
+  "madeAt": "2026-12-30T02:42:40.553Z"
  },
  {
   "symbol": "491010.KS",
   "name": "TIGER 글로벌AI전력인프라",
   "baseDate": "2026-12-30",
-  "basePrice": 18440,
+  "basePrice": 18395,
   "call": "상승",
-  "final": 19,
-  "probUp": 56,
-  "madeAt": "2026-12-30T02:07:43.613Z"
+  "final": 22,
+  "probUp": 57,
+  "madeAt": "2026-12-30T02:42:40.553Z"
  }
 ]
