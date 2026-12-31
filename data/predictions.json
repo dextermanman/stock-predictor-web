@@ -1697,9 +1697,9 @@
   "baseDate": "2026-12-30",
   "basePrice": 1124000,
   "call": "하락",
-  "final": -44,
+  "final": -43,
   "probUp": 37,
-  "madeAt": "2026-12-31T18:09:22.103Z"
+  "madeAt": "2026-12-31T18:38:18.308Z"
  },
  {
   "symbol": "005930.KS",
@@ -1707,9 +1707,9 @@
   "baseDate": "2026-12-30",
   "basePrice": 176100,
   "call": "하락",
-  "final": -32,
+  "final": -33,
   "probUp": 42,
-  "madeAt": "2026-12-31T18:09:22.103Z"
+  "madeAt": "2026-12-31T18:38:18.308Z"
  },
  {
   "symbol": "491010.KS",
@@ -1719,7 +1719,7 @@
   "call": "관망",
   "final": -2,
   "probUp": 49,
-  "madeAt": "2026-12-31T18:09:22.103Z"
+  "madeAt": "2026-12-31T18:38:18.308Z"
  },
  {
   "symbol": "GC=F",
@@ -1810,21 +1810,21 @@
   "symbol": "GC=F",
   "name": "금",
   "baseDate": "2026-12-31",
-  "basePrice": 3593.7,
+  "basePrice": 3590.8,
   "call": "관망",
-  "final": -33,
+  "final": -34,
   "probUp": 48,
-  "madeAt": "2026-12-31T18:09:22.103Z"
+  "madeAt": "2026-12-31T18:38:18.308Z"
  },
  {
   "symbol": "SI=F",
   "name": "은",
   "baseDate": "2026-12-31",
-  "basePrice": 42.77,
+  "basePrice": 42.585,
   "call": "관망",
-  "final": -41,
-  "probUp": 47,
-  "madeAt": "2026-12-31T18:09:22.103Z"
+  "final": -44,
+  "probUp": 46,
+  "madeAt": "2026-12-31T18:38:18.308Z"
  },
  {
   "symbol": "GOOGL",
@@ -1847,40 +1847,40 @@
   "symbol": "SPCX",
   "name": "스페이스X",
   "baseDate": "2026-12-31",
-  "basePrice": 150.535,
+  "basePrice": 150.645,
   "call": "관망",
-  "final": 7,
+  "final": 6,
   "probUp": 51,
-  "madeAt": "2026-12-31T18:09:22.103Z"
+  "madeAt": "2026-12-31T18:38:18.308Z"
  },
  {
   "symbol": "TSLA",
   "name": "테슬라",
   "baseDate": "2026-12-31",
-  "basePrice": 385.706,
+  "basePrice": 385.955,
   "call": "관망",
   "final": 5,
   "probUp": 51,
-  "madeAt": "2026-12-31T18:09:22.103Z"
+  "madeAt": "2026-12-31T18:38:18.308Z"
  },
  {
   "symbol": "ANT",
   "name": "앤트로픽",
   "baseDate": "2026-12-31",
-  "basePrice": 142.615,
+  "basePrice": 143.7,
   "call": "관망",
-  "final": -2,
+  "final": -4,
   "probUp": 50,
-  "madeAt": "2026-12-31T18:09:22.103Z"
+  "madeAt": "2026-12-31T18:38:18.308Z"
  },
  {
   "symbol": "GOOGL",
   "name": "구글 알파벳",
   "baseDate": "2026-12-31",
-  "basePrice": 278.73,
+  "basePrice": 278.92,
   "call": "관망",
-  "final": -29,
+  "final": -27,
   "probUp": 48,
-  "madeAt": "2026-12-31T18:09:22.103Z"
+  "madeAt": "2026-12-31T18:38:18.308Z"
  }
 ]
