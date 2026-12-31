@@ -42,6 +42,13 @@ export const STOCKS = [
       { sym: '^VIX', name: '공포지수(VIX)', scale: 0.10, sign: -1, max: 10, lead: 'same' },
     ],
     news: [{ q: 'Anthropic stock ANT', lang: 'en' }, { q: '앤트로픽 주가', lang: 'ko' }] },
+  { id: 'google', name: '구글 알파벳', symbol: 'GOOGL', currency: 'USD', group: 'us', kind: '주식', market: 'NQ=F', marketName: '나스닥100 선물',
+    ext: [
+      { sym: '^N225', name: '닛케이(아시아장)', scale: 0.015, sign: 1, max: 10, lead: 'next' },
+      { sym: '000001.SS', name: '상해(아시아장)', scale: 0.015, sign: 1, max: 10, lead: 'next' },
+      { sym: '^VIX', name: '공포지수(VIX)', scale: 0.10, sign: -1, max: 10, lead: 'same' },
+    ],
+    news: [{ q: 'Alphabet Google stock GOOGL', lang: 'en' }, { q: '구글 알파벳 주가', lang: 'ko' }] },
   { id: 'tigerai', name: 'TIGER 글로벌AI전력인프라', short: 'TIGER AI전력', symbol: '491010.KS', currency: 'KRW', group: 'kretf', kind: 'ETF', leadMarket: true,
     market: '^IXIC', marketName: '나스닥',
     ext: [
