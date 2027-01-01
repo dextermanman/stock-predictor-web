@@ -1697,9 +1697,9 @@
   "baseDate": "2026-12-30",
   "basePrice": 1124000,
   "call": "하락",
-  "final": -45,
-  "probUp": 36,
-  "madeAt": "2027-01-01T02:45:35.357Z"
+  "final": -44,
+  "probUp": 37,
+  "madeAt": "2027-01-01T04:09:47.188Z"
  },
  {
   "symbol": "005930.KS",
@@ -1707,9 +1707,9 @@
   "baseDate": "2026-12-30",
   "basePrice": 176100,
   "call": "하락",
-  "final": -28,
+  "final": -27,
   "probUp": 43,
-  "madeAt": "2027-01-01T02:45:35.357Z"
+  "madeAt": "2027-01-01T04:09:47.188Z"
  },
  {
   "symbol": "491010.KS",
@@ -1719,7 +1719,7 @@
   "call": "관망",
   "final": -2,
   "probUp": 49,
-  "madeAt": "2027-01-01T02:45:35.357Z"
+  "madeAt": "2027-01-01T04:09:47.188Z"
  },
  {
   "symbol": "GC=F",
@@ -1812,9 +1812,9 @@
   "baseDate": "2026-12-31",
   "basePrice": 3588.9,
   "call": "관망",
-  "final": -38,
+  "final": -40,
   "probUp": 48,
-  "madeAt": "2027-01-01T02:45:35.357Z"
+  "madeAt": "2027-01-01T04:09:47.188Z"
  },
  {
   "symbol": "SI=F",
@@ -1822,9 +1822,9 @@
   "baseDate": "2026-12-31",
   "basePrice": 42.54,
   "call": "관망",
-  "final": -48,
+  "final": -49,
   "probUp": 46,
-  "madeAt": "2027-01-01T02:45:35.357Z"
+  "madeAt": "2027-01-01T04:09:47.188Z"
  },
  {
   "symbol": "GOOGL",
@@ -1849,9 +1849,9 @@
   "baseDate": "2026-12-31",
   "basePrice": 152.34,
   "call": "관망",
-  "final": 8,
+  "final": 7,
   "probUp": 51,
-  "madeAt": "2027-01-01T02:45:35.357Z"
+  "madeAt": "2027-01-01T04:09:47.188Z"
  },
  {
   "symbol": "TSLA",
@@ -1859,9 +1859,9 @@
   "baseDate": "2026-12-31",
   "basePrice": 389.99,
   "call": "관망",
-  "final": 1,
-  "probUp": 50,
-  "madeAt": "2027-01-01T02:45:35.357Z"
+  "final": 3,
+  "probUp": 51,
+  "madeAt": "2027-01-01T04:09:47.188Z"
  },
  {
   "symbol": "ANT",
@@ -1869,9 +1869,9 @@
   "baseDate": "2026-12-31",
   "basePrice": 144.7,
   "call": "관망",
-  "final": -8,
+  "final": -7,
   "probUp": 49,
-  "madeAt": "2027-01-01T02:45:35.357Z"
+  "madeAt": "2027-01-01T04:09:47.188Z"
  },
  {
   "symbol": "GOOGL",
@@ -1879,8 +1879,8 @@
   "baseDate": "2026-12-31",
   "basePrice": 281.25,
   "call": "관망",
-  "final": -24,
+  "final": -25,
   "probUp": 48,
-  "madeAt": "2027-01-01T02:45:35.357Z"
+  "madeAt": "2027-01-01T04:09:47.188Z"
  }
 ]
