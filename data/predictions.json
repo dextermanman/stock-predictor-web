@@ -1697,9 +1697,9 @@
   "baseDate": "2026-12-30",
   "basePrice": 1124000,
   "call": "하락",
-  "final": -46,
+  "final": -45,
   "probUp": 36,
-  "madeAt": "2027-01-01T00:20:59.902Z"
+  "madeAt": "2027-01-01T01:49:43.746Z"
  },
  {
   "symbol": "005930.KS",
@@ -1707,9 +1707,9 @@
   "baseDate": "2026-12-30",
   "basePrice": 176100,
   "call": "하락",
-  "final": -31,
-  "probUp": 42,
-  "madeAt": "2027-01-01T00:20:59.902Z"
+  "final": -29,
+  "probUp": 43,
+  "madeAt": "2027-01-01T01:49:43.746Z"
  },
  {
   "symbol": "491010.KS",
@@ -1719,7 +1719,7 @@
   "call": "관망",
   "final": -2,
   "probUp": 49,
-  "madeAt": "2027-01-01T00:20:59.902Z"
+  "madeAt": "2027-01-01T01:49:43.746Z"
  },
  {
   "symbol": "GC=F",
@@ -1812,19 +1812,19 @@
   "baseDate": "2026-12-31",
   "basePrice": 3588.9,
   "call": "관망",
-  "final": -44,
+  "final": -39,
   "probUp": 48,
-  "madeAt": "2027-01-01T00:20:59.902Z"
+  "madeAt": "2027-01-01T01:49:43.746Z"
  },
  {
   "symbol": "SI=F",
   "name": "은",
   "baseDate": "2026-12-31",
   "basePrice": 42.54,
-  "call": "하락",
-  "final": -59,
-  "probUp": 45,
-  "madeAt": "2027-01-01T00:20:59.902Z"
+  "call": "관망",
+  "final": -46,
+  "probUp": 46,
+  "madeAt": "2027-01-01T01:49:43.746Z"
  },
  {
   "symbol": "GOOGL",
@@ -1851,7 +1851,7 @@
   "call": "관망",
   "final": 9,
   "probUp": 51,
-  "madeAt": "2027-01-01T00:20:59.902Z"
+  "madeAt": "2027-01-01T01:49:43.746Z"
  },
  {
   "symbol": "TSLA",
@@ -1859,9 +1859,9 @@
   "baseDate": "2026-12-31",
   "basePrice": 389.99,
   "call": "관망",
-  "final": 3,
-  "probUp": 51,
-  "madeAt": "2027-01-01T00:20:59.902Z"
+  "final": 1,
+  "probUp": 50,
+  "madeAt": "2027-01-01T01:49:43.746Z"
  },
  {
   "symbol": "ANT",
@@ -1869,9 +1869,9 @@
   "baseDate": "2026-12-31",
   "basePrice": 144.7,
   "call": "관망",
-  "final": -6,
+  "final": -8,
   "probUp": 49,
-  "madeAt": "2027-01-01T00:20:59.902Z"
+  "madeAt": "2027-01-01T01:49:43.746Z"
  },
  {
   "symbol": "GOOGL",
@@ -1881,6 +1881,6 @@
   "call": "관망",
   "final": -24,
   "probUp": 48,
-  "madeAt": "2027-01-01T00:20:59.902Z"
+  "madeAt": "2027-01-01T01:49:43.746Z"
  }
 ]
