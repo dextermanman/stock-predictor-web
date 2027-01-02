@@ -1697,9 +1697,9 @@
   "baseDate": "2026-12-30",
   "basePrice": 1124000,
   "call": "하락",
-  "final": -43,
-  "probUp": 37,
-  "madeAt": "2027-01-02T00:10:49.449Z"
+  "final": -46,
+  "probUp": 36,
+  "madeAt": "2027-01-02T01:30:48.733Z"
  },
  {
   "symbol": "005930.KS",
@@ -1709,7 +1709,7 @@
   "call": "하락",
   "final": -24,
   "probUp": 44,
-  "madeAt": "2027-01-02T00:10:49.449Z"
+  "madeAt": "2027-01-02T01:30:48.733Z"
  },
  {
   "symbol": "491010.KS",
@@ -1717,9 +1717,9 @@
   "baseDate": "2026-12-30",
   "basePrice": 18490,
   "call": "관망",
-  "final": -1,
+  "final": 1,
   "probUp": 50,
-  "madeAt": "2027-01-02T00:10:49.449Z"
+  "madeAt": "2027-01-02T01:30:48.733Z"
  },
  {
   "symbol": "GC=F",
@@ -1812,9 +1812,9 @@
   "baseDate": "2026-12-31",
   "basePrice": 3588.9,
   "call": "관망",
-  "final": -32,
+  "final": -30,
   "probUp": 48,
-  "madeAt": "2027-01-02T00:10:49.449Z"
+  "madeAt": "2027-01-02T01:30:48.733Z"
  },
  {
   "symbol": "SI=F",
@@ -1824,7 +1824,7 @@
   "call": "관망",
   "final": -4,
   "probUp": 50,
-  "madeAt": "2027-01-02T00:10:49.449Z"
+  "madeAt": "2027-01-02T01:30:48.733Z"
  },
  {
   "symbol": "GOOGL",
@@ -1849,9 +1849,9 @@
   "baseDate": "2026-12-31",
   "basePrice": 152.34,
   "call": "관망",
-  "final": 12,
+  "final": 14,
   "probUp": 51,
-  "madeAt": "2027-01-02T00:10:49.449Z"
+  "madeAt": "2027-01-02T01:30:48.733Z"
  },
  {
   "symbol": "TSLA",
@@ -1859,9 +1859,9 @@
   "baseDate": "2026-12-31",
   "basePrice": 389.99,
   "call": "관망",
-  "final": 7,
-  "probUp": 52,
-  "madeAt": "2027-01-02T00:10:49.449Z"
+  "final": 9,
+  "probUp": 53,
+  "madeAt": "2027-01-02T01:30:48.733Z"
  },
  {
   "symbol": "ANT",
@@ -1871,7 +1871,7 @@
   "call": "관망",
   "final": -4,
   "probUp": 50,
-  "madeAt": "2027-01-02T00:10:49.449Z"
+  "madeAt": "2027-01-02T01:30:48.733Z"
  },
  {
   "symbol": "GOOGL",
@@ -1879,8 +1879,8 @@
   "baseDate": "2026-12-31",
   "basePrice": 281.25,
   "call": "관망",
-  "final": -24,
+  "final": -23,
   "probUp": 48,
-  "madeAt": "2027-01-02T00:10:49.449Z"
+  "madeAt": "2027-01-02T01:30:48.733Z"
  }
 ]
